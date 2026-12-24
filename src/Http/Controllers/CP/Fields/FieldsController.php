@@ -85,7 +85,7 @@ class FieldsController extends CpController
 
         $extraRules = [
             'handle' => [
-                function ($attribute, $value, $fail) use ($request) {
+                function ($attribute, $value, $fail) use ($request): void {
                     $existingFieldWithHandle = collect($request->fields ?? [])
                         ->when($request->has('id'), fn ($collection) => $collection->reject(fn ($field) => $field['_id'] === $request->id))
                         ->flatMap(function (array $field) {

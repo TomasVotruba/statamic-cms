@@ -1563,7 +1563,7 @@ class EntryTest extends TestCase
             $this->mock(\Spatie\Blink\Blink::class)->shouldReceive('forget')->with('a')->once()->getMock()
         );
         $mock->shouldReceive('store')->with('structure-entries')->twice()->andReturn(
-            tap($this->mock(\Spatie\Blink\Blink::class), function ($m) {
+            tap($this->mock(\Spatie\Blink\Blink::class), function ($m): void {
                 $m->shouldReceive('forget')->with('a')->once();
                 $m->shouldReceive('put')->once();
             })
@@ -1585,12 +1585,12 @@ class EntryTest extends TestCase
         $callbackOneRan = 0;
         $callbackTwoRan = 0;
 
-        $return = $entry->afterSave(function ($arg) use (&$callbackOneRan, $entry) {
+        $return = $entry->afterSave(function ($arg) use (&$callbackOneRan, $entry): void {
             $this->assertSame($entry, $arg);
             $arg->set('result', 'one');
             $callbackOneRan++;
         });
-        $entry->afterSave(function ($arg) use (&$callbackTwoRan, $entry) {
+        $entry->afterSave(function ($arg) use (&$callbackTwoRan, $entry): void {
             $this->assertSame($entry, $arg);
             $arg->set('result', 'two');
             $callbackTwoRan++;
@@ -2077,7 +2077,7 @@ class EntryTest extends TestCase
             ->id('en-2-1')
             ->locale('en')
             ->collection($collection)
-            ->afterSave(function ($entry) {
+            ->afterSave(function ($entry): void {
                 $entry->collection()->structure()->in('en')->appendTo('en-2', $entry)->save();
             });
 
@@ -2871,19 +2871,19 @@ class EntryTest extends TestCase
     {
         $eventsHandled = 0;
 
-        Event::listen(function (EntryCreating $event) use (&$eventsHandled) {
+        Event::listen(function (EntryCreating $event) use (&$eventsHandled): void {
             $eventsHandled++;
             $this->assertTrue($event->entry->isDirty());
         });
-        Event::listen(function (EntrySaving $event) use (&$eventsHandled) {
+        Event::listen(function (EntrySaving $event) use (&$eventsHandled): void {
             $eventsHandled++;
             $this->assertTrue($event->entry->isDirty());
         });
-        Event::listen(function (EntryCreated $event) use (&$eventsHandled) {
+        Event::listen(function (EntryCreated $event) use (&$eventsHandled): void {
             $eventsHandled++;
             $this->assertTrue($event->entry->isDirty());
         });
-        Event::listen(function (EntrySaved $event) use (&$eventsHandled) {
+        Event::listen(function (EntrySaved $event) use (&$eventsHandled): void {
             $eventsHandled++;
             $this->assertTrue($event->entry->isDirty());
         });
@@ -3054,7 +3054,7 @@ class EntryTest extends TestCase
 
         // Avoid using a fake so we can use a real listener.
         $events = collect();
-        Event::listen(function (EntrySaved $event) use ($five, &$events) {
+        Event::listen(function (EntrySaved $event) use ($five, &$events): void {
             $events[] = $event;
 
             // Save unrelated entry during the localization recursion.

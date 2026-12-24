@@ -46,7 +46,7 @@ class SitesTest extends TestCase
     #[Test]
     public function gets_all_sites()
     {
-        tap($this->sites->all(), function ($sites) {
+        tap($this->sites->all(), function ($sites): void {
             $this->assertInstanceOf(Collection::class, $sites);
             $this->assertEquals(3, $sites->count());
             $this->assertInstanceOf(Site::class, $sites->first());
@@ -71,7 +71,7 @@ class SitesTest extends TestCase
         \Statamic\Facades\Site::shouldReceive('multiEnabled')->andReturnTrue();
         \Statamic\Facades\Site::shouldReceive('all')->andReturn(collect()); // CorePermissions calls this. It's irrelevant to this test.
 
-        tap($this->sites->authorized(), function ($sites) {
+        tap($this->sites->authorized(), function ($sites): void {
             $this->assertInstanceOf(Collection::class, $sites);
             $this->assertEquals(2, $sites->count());
             $this->assertInstanceOf(Site::class, $sites->first());
@@ -131,7 +131,7 @@ class SitesTest extends TestCase
     #[Test]
     public function gets_site_by_handle()
     {
-        tap($this->sites->get('en'), function ($site) {
+        tap($this->sites->get('en'), function ($site): void {
             $this->assertInstanceOf(Site::class, $site);
             $this->assertEquals('en', $site->handle());
         });
@@ -140,7 +140,7 @@ class SitesTest extends TestCase
     #[Test]
     public function it_gets_the_default_site()
     {
-        tap($this->sites->default(), function ($site) {
+        tap($this->sites->default(), function ($site): void {
             $this->assertInstanceOf(Site::class, $site);
             $this->assertEquals('en', $site->handle());
         });

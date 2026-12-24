@@ -42,14 +42,14 @@ class UserRepositoryTest extends TestCase
     #[Test]
     public function it_gets_a_user_by_id()
     {
-        tap($this->repo->find('users-john'), function ($user) {
+        tap($this->repo->find('users-john'), function ($user): void {
             $this->assertInstanceOf(User::class, $user);
             $this->assertEquals('users-john', $user->id());
             $this->assertEquals('john@example.com', $user->email());
             $this->assertEquals('John Smith', $user->get('name'));
         });
 
-        tap($this->repo->find('users-jane'), function ($user) {
+        tap($this->repo->find('users-jane'), function ($user): void {
             $this->assertInstanceOf(User::class, $user);
             $this->assertEquals('users-jane', $user->id());
             $this->assertEquals('jane@example.com', $user->email());

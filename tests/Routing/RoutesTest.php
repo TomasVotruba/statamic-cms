@@ -31,7 +31,7 @@ class RoutesTest extends TestCase
     {
         parent::resolveApplicationConfiguration($app);
 
-        $app->booted(function () {
+        $app->booted(function (): void {
             Route::statamic('/basic-route');
 
             Route::statamic('/basic-route-with-data', 'test', ['hello' => 'world']);
@@ -132,7 +132,7 @@ class RoutesTest extends TestCase
                 'content_type' => 'json',
             ]);
 
-            Route::middleware(\Illuminate\Routing\Middleware\SubstituteBindings::class)->group(function () {
+            Route::middleware(\Illuminate\Routing\Middleware\SubstituteBindings::class)->group(function (): void {
 
                 Route::get('/bindings/entry/{entry}', function ($entry) {
                     return ['title' => $entry->get('title')];

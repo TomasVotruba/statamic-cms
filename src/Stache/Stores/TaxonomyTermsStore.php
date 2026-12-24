@@ -181,7 +181,7 @@ class TaxonomyTermsStore extends ChildStore
 
         Taxonomy::findByHandle($this->childKey())
             ->collections()
-            ->each(function ($collection) {
+            ->each(function ($collection): void {
                 Stache::store('entries')->store($collection->handle())->handleFileChanges();
             });
 

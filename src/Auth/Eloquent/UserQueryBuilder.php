@@ -12,7 +12,7 @@ class UserQueryBuilder extends EloquentQueryBuilder
     public function whereGroup($value, $operator = '=', $boolean = 'and')
     {
         $method = $boolean == 'or' ? 'orWhereExists' : 'whereExists';
-        $this->$method(function ($query) use ($operator, $value) {
+        $this->$method(function ($query) use ($operator, $value): void {
             $query->select(DB::raw(1))
                 ->from($this->groupsTable())
                 ->where('group_id', $operator, $value)
@@ -32,7 +32,7 @@ class UserQueryBuilder extends EloquentQueryBuilder
     public function whereGroupIn($groups, $boolean = 'and')
     {
         $method = $boolean == 'or' ? 'orWhereExists' : 'whereExists';
-        $this->$method(function ($query) use ($groups) {
+        $this->$method(function ($query) use ($groups): void {
             $query->select(DB::raw(1))
                 ->from($this->groupsTable())
                 ->whereIn('group_id', $groups)
@@ -52,7 +52,7 @@ class UserQueryBuilder extends EloquentQueryBuilder
     public function whereRole($value, $operator = '=', $boolean = 'and')
     {
         $method = $boolean == 'or' ? 'orWhereExists' : 'whereExists';
-        $this->$method(function ($query) use ($operator, $value) {
+        $this->$method(function ($query) use ($operator, $value): void {
             $query->select(DB::raw(1))
                 ->from($this->rolesTable())
                 ->where('role_id', $operator, $value)
@@ -72,7 +72,7 @@ class UserQueryBuilder extends EloquentQueryBuilder
     public function whereRoleIn($roles, $boolean = 'and')
     {
         $method = $boolean == 'or' ? 'orWhereExists' : 'whereExists';
-        $this->$method(function ($query) use ($roles) {
+        $this->$method(function ($query) use ($roles): void {
             $query->select(DB::raw(1))
                 ->from($this->rolesTable())
                 ->whereIn('role_id', $roles)

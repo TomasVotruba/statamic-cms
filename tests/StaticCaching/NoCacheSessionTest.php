@@ -176,11 +176,11 @@ class NoCacheSessionTest extends TestCase
             ->withArgs(fn ($arg) => str_starts_with($arg, 'nocache::region.'))
             ->twice();
 
-        tap(new Session('/'), function ($session) {
+        tap(new Session('/'), function ($session): void {
             $session->pushRegion('test', [], '.html');
         })->write();
 
-        tap(new Session('/foo'), function ($session) {
+        tap(new Session('/foo'), function ($session): void {
             $session->pushRegion('test', [], '.html');
         })->write();
     }

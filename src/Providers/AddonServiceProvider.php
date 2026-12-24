@@ -217,7 +217,7 @@ abstract class AddonServiceProvider extends ServiceProvider
 
     public function boot()
     {
-        Statamic::booted(function () {
+        Statamic::booted(function (): void {
             if (! $this->getAddon()) {
                 return;
             }
@@ -266,7 +266,7 @@ abstract class AddonServiceProvider extends ServiceProvider
 
     public function bootEvents()
     {
-        $this->getEventListeners()->each(function ($listeners, $event) {
+        $this->getEventListeners()->each(function ($listeners, $event): void {
             foreach ($listeners as $listener) {
                 Event::listen($event, $listener);
             }
@@ -663,7 +663,7 @@ abstract class AddonServiceProvider extends ServiceProvider
      */
     public function registerWebRoutes($routes)
     {
-        Statamic::pushWebRoutes(function () use ($routes) {
+        Statamic::pushWebRoutes(function () use ($routes): void {
             Route::namespace($this->routeNamespace())->group($routes);
         });
     }
@@ -676,7 +676,7 @@ abstract class AddonServiceProvider extends ServiceProvider
      */
     public function registerCpRoutes($routes)
     {
-        Statamic::pushCpRoutes(function () use ($routes) {
+        Statamic::pushCpRoutes(function () use ($routes): void {
             Route::namespace($this->routeNamespace())->group($routes);
         });
     }
@@ -689,7 +689,7 @@ abstract class AddonServiceProvider extends ServiceProvider
      */
     public function registerActionRoutes($routes)
     {
-        Statamic::pushActionRoutes(function () use ($routes) {
+        Statamic::pushActionRoutes(function () use ($routes): void {
             Route::namespace($this->routeNamespace())
                 ->prefix($this->getAddon()->slug())
                 ->group($routes);
@@ -854,7 +854,7 @@ abstract class AddonServiceProvider extends ServiceProvider
             return $this;
         }
 
-        Statamic::afterInstalled(function ($command) {
+        Statamic::afterInstalled(function ($command): void {
             $command->call('vendor:publish', [
                 '--tag' => $this->getAddon()->slug(),
                 '--force' => true,

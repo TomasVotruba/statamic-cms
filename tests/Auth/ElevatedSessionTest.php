@@ -41,7 +41,7 @@ class ElevatedSessionTest extends TestCase
     {
         parent::resolveApplicationConfiguration($app);
 
-        $app->booted(function () {
+        $app->booted(function (): void {
             Route::get('/requires-elevated-session', function () {
                 return 'ok';
             })->middleware(Middleware\RequireElevatedSession::class);

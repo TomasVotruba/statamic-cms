@@ -9,7 +9,7 @@ class BroadcastServiceProvider extends ServiceProvider
 {
     public function boot()
     {
-        $this->app->booted(function () {
+        $this->app->booted(function (): void {
             $variables = $this->enabled() ? $this->variables() : ['enabled' => false];
             Statamic::provideToScript(['broadcasting' => $variables]);
         });

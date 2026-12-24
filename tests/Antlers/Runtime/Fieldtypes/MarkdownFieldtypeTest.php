@@ -34,7 +34,7 @@ class MarkdownFieldtypeTest extends ParserTestCase
 Just some content
 EOT;
 
-        $cascade = $this->mock(Cascade::class, function ($m) use ($markdown, $value) {
+        $cascade = $this->mock(Cascade::class, function ($m) use ($markdown, $value): void {
             $m->shouldReceive('get')->with('settings')->andReturn([
                 'field_name' => new Value('{{ now format="Y" }}', 'field_name', $markdown),
                 'another_field' => new Value($value, 'another_field', $markdown),

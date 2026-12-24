@@ -147,7 +147,7 @@ class SiteClear extends Command
         $path = base_path('content/assets');
 
         if ($this->files->exists($path)) {
-            collect($this->files->files($path))->each(function ($container) {
+            collect($this->files->files($path))->each(function ($container): void {
                 $this->removeAssetContainerDisk($container);
             });
         }

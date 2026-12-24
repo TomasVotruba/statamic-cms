@@ -52,7 +52,7 @@ class MakeUserTest extends TestCase
 
         Schema::table('users', fn (Blueprint $table) => $table->string('name')->nullable()->change());
 
-        collect(['role', 'group'])->each(fn ($type) => Schema::create("{$type}_user", function (Blueprint $table) use ($type) {
+        collect(['role', 'group'])->each(fn ($type) => Schema::create("{$type}_user", function (Blueprint $table) use ($type): void {
             $table->id();
             $table->foreignId('user_id');
             $table->string("{$type}_id");

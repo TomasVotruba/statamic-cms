@@ -504,7 +504,7 @@ class TermsTest extends TestCase
         $fieldtype = $this->fieldtype(['taxonomies' => 'tags']);
 
         $queries = 0;
-        Event::listen(QueryExecuted::class, function () use (&$queries) {
+        Event::listen(QueryExecuted::class, function () use (&$queries): void {
             $queries++;
         });
 

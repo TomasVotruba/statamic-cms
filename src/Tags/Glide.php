@@ -269,7 +269,7 @@ class Glide extends Tags
     {
         $manipulator = Image::manipulate($this->normalizeItem($item));
 
-        $this->getManipulationParams()->each(function ($value, $param) use ($manipulator) {
+        $this->getManipulationParams()->each(function ($value, $param) use ($manipulator): void {
             $manipulator->$param($value);
         });
 

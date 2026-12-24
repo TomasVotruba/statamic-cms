@@ -208,7 +208,7 @@ class EntryTitleFormatTest extends TestCase
             ->data(['title' => 'Michael Aerni', 'first_name' => 'Michael', 'last_name' => 'Aerni'])
             ->create();
 
-        tap($entry->makeWorkingCopy(), function ($copy) {
+        tap($entry->makeWorkingCopy(), function ($copy): void {
             $attrs = $copy->attributes();
             $attrs['data']['last_name'] = 'Muster';
             $copy->attributes($attrs);

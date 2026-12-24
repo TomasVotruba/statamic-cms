@@ -16,7 +16,7 @@ class NoCacheDatabaseSessionTest extends TestCase
     {
         parent::setUp();
 
-        Schema::create('nocache_regions', function (Blueprint $table) {
+        Schema::create('nocache_regions', function (Blueprint $table): void {
             $table->string('key')->index()->primary();
             $table->string('url')->index();
             $table->longText('region');

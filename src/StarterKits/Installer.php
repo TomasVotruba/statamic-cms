@@ -248,7 +248,7 @@ final class Installer
         $error = null;
 
         spin(
-            function () use (&$error) {
+            function () use (&$error): void {
                 $version = $this->branch;
 
                 // Allow dev stability when installing from VCS repo without tagged releases
@@ -552,7 +552,7 @@ EOT;
     protected function reticulateSplines(): self
     {
         spin(
-            function () {
+            function (): void {
                 if (config('app.env') !== 'testing') {
                     usleep(500000);
                 }
@@ -573,7 +573,7 @@ EOT;
         }
 
         spin(
-            function () {
+            function (): void {
                 if (Composer::isInstalled($this->package)) {
                     Composer::withoutQueue()->throwOnFailure(false)->remove($this->package);
                 }

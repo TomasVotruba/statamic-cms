@@ -184,7 +184,7 @@ class UpdateScriptTest extends TestCase
 
         // The fake update script will call this closure.
         $callbackRan = false;
-        app()->instance('version-assertions', function ($newVersion, $oldVersion) use (&$callbackRan) {
+        app()->instance('version-assertions', function ($newVersion, $oldVersion) use (&$callbackRan): void {
             $this->assertEquals('3.1.8.0', $newVersion);
             $this->assertEquals('3.0.25.0-alpha2', $oldVersion);
             $callbackRan = true;
@@ -298,7 +298,7 @@ class UpdateScriptTest extends TestCase
 
         $this->register(UpdatePermissions::class);
 
-        $console = $this->mock(Command::class, function ($mock) {
+        $console = $this->mock(Command::class, function ($mock): void {
             $mock->shouldReceive('info')->once()->with('Running update script <comment>['.UpdatePermissions::class.']</comment>');
             $mock->shouldReceive('success')->times(2);
         });
@@ -380,7 +380,7 @@ class UpdatePermissions extends UpdateScript
 
     public function update()
     {
-        Facades\User::all()->map->email()->each(function ($user) {
+        Facades\User::all()->map->email()->each(function ($user): void {
             $this->console()->success("User [{$user}] permission updated successfully!");
         });
 

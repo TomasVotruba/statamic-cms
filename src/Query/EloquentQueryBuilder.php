@@ -461,7 +461,7 @@ abstract class EloquentQueryBuilder implements Builder
 
     protected function addArrayOfWheres($column, $boolean, $method = 'where')
     {
-        $this->whereNested(function ($query) use ($column, $method, $boolean) {
+        $this->whereNested(function ($query) use ($column, $method, $boolean): void {
             foreach ($column as $key => $value) {
                 if (is_numeric($key) && is_array($value)) {
                     $query->{$method}(...array_values($value));

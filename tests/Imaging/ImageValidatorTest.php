@@ -10,7 +10,7 @@ class ImageValidatorTest extends TestCase
 {
     public function tearDown(): void
     {
-        (function () {
+        (function (): void {
             static::$extensionSupport = [];
         })->call(new \Statamic\Imaging\ImageValidator(\Mockery::mock(\Intervention\Image\Interfaces\DriverInterface::class)));
 

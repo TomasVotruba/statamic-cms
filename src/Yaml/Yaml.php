@@ -147,7 +147,7 @@ class Yaml
 
         File::put($path, $string);
 
-        app()->terminating(function () use ($path) {
+        app()->terminating(function () use ($path): void {
             File::delete($path);
         });
 

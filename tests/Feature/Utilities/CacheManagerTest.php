@@ -593,7 +593,7 @@ class CacheManagerTest extends TestCase
             }
         }
 
-        Event::listen(CacheHit::class, function ($event) {
+        Event::listen(CacheHit::class, function ($event): void {
             $this->assertStringNotContainsString('static-cache:responses:', $event->key);
         });
 

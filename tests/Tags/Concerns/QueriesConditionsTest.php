@@ -493,7 +493,7 @@ class QueriesConditionsTest extends TestCase
         $this->assertCount(4, $this->getEntries(['website:is_url' => true]));
         $this->assertCount(5, $this->getEntries(['website:is_url' => false]));
 
-        $this->getEntries(['website:is_url' => true])->map->get('website')->each(function ($url) {
+        $this->getEntries(['website:is_url' => true])->map->get('website')->each(function ($url): void {
             $this->assertStringContainsString('domain.tld', $url);
         });
     }
@@ -520,7 +520,7 @@ class QueriesConditionsTest extends TestCase
         $this->assertCount(6, $this->getEntries(['video:is_embeddable' => true]));
         $this->assertCount(6, $this->getEntries(['video:is_embeddable' => false]));
 
-        $this->getEntries(['video:is_embeddable' => true])->map->get('video')->each(function ($url) {
+        $this->getEntries(['video:is_embeddable' => true])->map->get('video')->each(function ($url): void {
             $this->assertStringContainsString('http', $url);
             $this->assertStringContainsString('/id', $url);
         });
@@ -539,7 +539,7 @@ class QueriesConditionsTest extends TestCase
         $this->assertCount(2, $this->getEntries(['email:is_email' => true]));
         $this->assertCount(3, $this->getEntries(['email:is_email' => false]));
 
-        $this->getEntries(['email:is_email' => true])->map->get('email')->each(function ($email) {
+        $this->getEntries(['email:is_email' => true])->map->get('email')->each(function ($email): void {
             $this->assertStringContainsString('.com', $email);
         });
     }

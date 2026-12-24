@@ -155,14 +155,14 @@ class LicenseManagerTest extends TestCase
 
         $this->assertFalse($this->managerWithResponse(['statamic' => ['valid' => true]])->requestFailed());
 
-        tap($this->managerWithResponse(['error' => 0]), function ($licenses) {
+        tap($this->managerWithResponse(['error' => 0]), function ($licenses): void {
             $this->assertTrue($licenses->requestFailed());
             $this->assertEquals(0, $licenses->requestErrorCode());
             $this->assertFalse($licenses->outpostIsOffline());
             $this->assertNull($licenses->licensingAlert());
         });
 
-        tap($this->managerWithResponse(['error' => 500]), function ($licenses) {
+        tap($this->managerWithResponse(['error' => 500]), function ($licenses): void {
             $this->assertTrue($licenses->requestFailed());
             $this->assertEquals(500, $licenses->requestErrorCode());
             $this->assertFalse($licenses->requestRateLimited());
@@ -174,7 +174,7 @@ class LicenseManagerTest extends TestCase
         tap($this->managerWithResponse([
             'error' => 422,
             'errors' => ['foo' => ['one'], 'bar' => ['two']],
-        ]), function ($licenses) {
+        ]), function ($licenses): void {
             $this->assertTrue($licenses->requestFailed());
             $this->assertEquals(422, $licenses->requestErrorCode());
             $this->assertFalse($licenses->requestRateLimited());
@@ -186,7 +186,7 @@ class LicenseManagerTest extends TestCase
         tap($this->managerWithResponse([
             'error' => 429,
             'expiry' => now()->addSeconds(10)->timestamp,
-        ]), function ($licenses) {
+        ]), function ($licenses): void {
             $this->assertTrue($licenses->requestFailed());
             $this->assertEquals(429, $licenses->requestErrorCode());
             $this->assertTrue($licenses->requestRateLimited());

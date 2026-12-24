@@ -427,7 +427,7 @@ class EntriesController extends CpController
 
         if ($structure && ! $collection->orderable()) {
             $parent = $request->_parent;
-            $entry->afterSave(function ($entry) use ($parent, $tree) {
+            $entry->afterSave(function ($entry) use ($parent, $tree): void {
                 if ($parent && optional($tree->find($parent))->isRoot()) {
                     $parent = null;
                 }

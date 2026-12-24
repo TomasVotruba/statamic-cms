@@ -75,7 +75,7 @@ class UpdateTermReferences extends Subscriber implements ShouldQueue
 
         $this
             ->getItemsContainingData()
-            ->each(function ($item) use ($taxonomy, $originalSlug, $newSlug, &$hasUpdatedItems) {
+            ->each(function ($item) use ($taxonomy, $originalSlug, $newSlug, &$hasUpdatedItems): void {
                 $updated = TermReferenceUpdater::item($item)
                     ->filterByTaxonomy($taxonomy)
                     ->updateReferences($originalSlug, $newSlug);

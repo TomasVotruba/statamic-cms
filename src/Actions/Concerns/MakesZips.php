@@ -15,7 +15,7 @@ trait MakesZips
             sendHttpHeaders: true,
         );
 
-        return tap($zip, function ($zip) use ($files) {
+        return tap($zip, function ($zip) use ($files): void {
             $files->each(fn ($stream, $path) => $zip->addFileFromStream($path, $stream));
         });
     }

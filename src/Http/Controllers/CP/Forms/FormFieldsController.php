@@ -113,7 +113,7 @@ class FormFieldsController extends CpController
 
         $fields->validate([
             'handle' => [
-                function ($attribute, $value, $fail) use ($siblingHandles, $handle) {
+                function ($attribute, $value, $fail) use ($siblingHandles, $handle): void {
                     if ($siblingHandles->contains($handle)) {
                         $fail(__('statamic::validation.duplicate_field_handle', ['handle' => $value]));
                     }

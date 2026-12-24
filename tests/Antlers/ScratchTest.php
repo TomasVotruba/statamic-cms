@@ -116,7 +116,7 @@ EOT;
         try {
             GlobalRuntimeState::$isEvaluatingUserData = false;
 
-            $throwingValue = new Value(function () {
+            $throwingValue = new Value(function (): void {
                 throw new \RuntimeException('Intentional field value failure');
             });
 
@@ -157,7 +157,7 @@ class TriggerValueExceptionTag extends \Statamic\Tags\Tags
 {
     public function index()
     {
-        $throwingValue = new Value(function () {
+        $throwingValue = new Value(function (): void {
             throw new \RuntimeException('Intentional field value failure');
         });
 

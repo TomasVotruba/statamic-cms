@@ -230,7 +230,7 @@ class DataCollection extends IlluminateCollection
 
     public function preProcessForIndex()
     {
-        return $this->each(function ($item) {
+        return $this->each(function ($item): void {
             $blueprint = $item->blueprint();
             foreach ($item->values() as $key => $value) {
                 if ($field = $blueprint->field($key)) {

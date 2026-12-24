@@ -48,7 +48,7 @@ class GlobalSetInterface extends InterfaceType
 
     public static function addTypes()
     {
-        GraphQL::addTypes(GlobalSet::all()->each(function ($globals) {
+        GraphQL::addTypes(GlobalSet::all()->each(function ($globals): void {
             optional($globals->blueprint())->addGqlTypes();
         })->mapInto(GlobalSetType::class)->all());
     }

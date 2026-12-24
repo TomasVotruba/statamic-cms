@@ -161,7 +161,7 @@ class Email extends Mailable
 
         $this->getRenderableFieldData(Arr::except($this->submissionData, ['id', 'date', 'form']))
             ->filter(fn ($field) => in_array($field['fieldtype'], ['assets', 'files', 'form_upload']))
-            ->each(function ($field) {
+            ->each(function ($field): void {
                 $field['value'] = $field['value']->value();
 
                 $isStoredAsAsset = $field['fieldtype'] === 'assets'

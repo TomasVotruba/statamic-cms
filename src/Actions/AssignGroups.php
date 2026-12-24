@@ -45,7 +45,7 @@ class AssignGroups extends Action
 
     public function run($users, $values)
     {
-        $users->each(function ($user) use ($values) {
+        $users->each(function ($user) use ($values): void {
             foreach ($values['groups'] as $group) {
                 $user->addToGroup($group);
             }

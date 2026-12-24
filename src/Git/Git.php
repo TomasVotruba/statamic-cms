@@ -79,7 +79,7 @@ class Git
      */
     public function commit($message = null)
     {
-        $this->groupTrackedContentPathsByRepo()->each(function ($paths, $gitRoot) use ($message) {
+        $this->groupTrackedContentPathsByRepo()->each(function ($paths, $gitRoot) use ($message): void {
             $this->runConfiguredCommands($gitRoot, $paths, $message ?? __('Content saved'));
         });
     }
@@ -229,7 +229,7 @@ class Git
      */
     protected function runConfiguredCommands($gitRoot, $paths, $message)
     {
-        $this->getParsedCommands($paths, $message)->each(function ($command) use ($gitRoot) {
+        $this->getParsedCommands($paths, $message)->each(function ($command) use ($gitRoot): void {
             GitProcess::create($gitRoot)->run($command);
         });
 

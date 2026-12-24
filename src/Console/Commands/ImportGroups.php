@@ -71,7 +71,7 @@ class ImportGroups extends Command
         progress(
             label: 'Importing groups...',
             steps: $groups,
-            callback: function ($group, $progress) {
+            callback: function ($group, $progress): void {
                 $eloquentGroup = UserGroup::make()
                     ->handle($group->handle())
                     ->title($group->title())

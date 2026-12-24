@@ -102,7 +102,7 @@ class PreferencesTest extends TestCase
         $preferences = new Preferences;
         $callbackRan = false;
 
-        $preferences->extend(function ($preference) use (&$callbackRan, $preferences) {
+        $preferences->extend(function ($preference) use (&$callbackRan, $preferences): void {
             $this->assertEquals($preferences, $preference);
             $callbackRan = true;
         });
@@ -122,7 +122,7 @@ class PreferencesTest extends TestCase
         $preferences->register('one');
         $preferences->register('two');
 
-        $preferences->extend(function ($preference) {
+        $preferences->extend(function ($preference): void {
             $preference->register('three');
         });
 

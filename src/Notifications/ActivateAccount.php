@@ -51,7 +51,7 @@ class ActivateAccount extends PasswordReset
         return (new MailMessage)
             ->subject(static::$subject ?? __('statamic::messages.activate_account_notification_subject'))
             ->greeting(static::$greeting)
-            ->when(true, function ($mailMessage) {
+            ->when(true, function ($mailMessage): void {
                 collect(explode("\n", static::$body ?? __('statamic::messages.activate_account_notification_body')))
                     ->filter()
                     ->each(fn ($line) => $mailMessage->line($line));

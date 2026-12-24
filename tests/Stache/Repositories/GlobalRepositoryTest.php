@@ -49,14 +49,14 @@ class GlobalRepositoryTest extends TestCase
     #[Test]
     public function it_gets_a_global_set_by_id()
     {
-        tap($this->repo->find('global'), function ($set) {
+        tap($this->repo->find('global'), function ($set): void {
             $this->assertInstanceOf(GlobalSet::class, $set);
             $this->assertEquals('global', $set->id());
             $this->assertEquals('global', $set->handle());
             $this->assertEquals('General', $set->title());
         });
 
-        tap($this->repo->find('contact'), function ($set) {
+        tap($this->repo->find('contact'), function ($set): void {
             $this->assertInstanceOf(GlobalSet::class, $set);
             $this->assertEquals('contact', $set->id());
             $this->assertEquals('contact', $set->handle());
@@ -69,14 +69,14 @@ class GlobalRepositoryTest extends TestCase
     #[Test]
     public function it_gets_a_global_set_by_handle()
     {
-        tap($this->repo->findByHandle('global'), function ($set) {
+        tap($this->repo->findByHandle('global'), function ($set): void {
             $this->assertInstanceOf(GlobalSet::class, $set);
             $this->assertEquals('global', $set->id());
             $this->assertEquals('global', $set->handle());
             $this->assertEquals('General', $set->title());
         });
 
-        tap($this->repo->findByHandle('contact'), function ($set) {
+        tap($this->repo->findByHandle('contact'), function ($set): void {
             $this->assertInstanceOf(GlobalSet::class, $set);
             $this->assertEquals('contact', $set->id());
             $this->assertEquals('contact', $set->handle());

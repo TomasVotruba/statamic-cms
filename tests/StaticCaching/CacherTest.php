@@ -312,10 +312,10 @@ class CacherTest extends TestCase
 
         $cache->shouldReceive('get')->with('static-cache:domains', [])->andReturn([]);
         $cache->shouldReceive('get')->with($urlsKey = 'static-cache:'.md5('http://example.com').'.urls', [])->andReturn([]);
-        $cache->shouldReceive('forever')->with('static-cache:domains', ['http://example.com'])->once()->andReturnUsing(function () use ($locked) {
+        $cache->shouldReceive('forever')->with('static-cache:domains', ['http://example.com'])->once()->andReturnUsing(function () use ($locked): void {
             $this->assertTrue($locked->value, 'Domains were written outside the lock.');
         });
-        $cache->shouldReceive('forever')->with($urlsKey, ['one' => '/one'])->once()->andReturnUsing(function () use ($locked) {
+        $cache->shouldReceive('forever')->with($urlsKey, ['one' => '/one'])->once()->andReturnUsing(function () use ($locked): void {
             $this->assertTrue($locked->value, 'URLs were written outside the lock.');
         });
 
@@ -329,7 +329,7 @@ class CacherTest extends TestCase
         $cacher = Mockery::mock(AbstractCacher::class, [$cache, ['base_url' => 'http://example.com']])->makePartial();
 
         $cache->shouldReceive('get')->with($urlsKey = 'static-cache:'.md5('http://example.com').'.urls', [])->andReturn(['one' => '/one', 'two' => '/two']);
-        $cache->shouldReceive('forever')->with($urlsKey, ['two' => '/two'])->once()->andReturnUsing(function () use ($locked) {
+        $cache->shouldReceive('forever')->with($urlsKey, ['two' => '/two'])->once()->andReturnUsing(function () use ($locked): void {
             $this->assertTrue($locked->value, 'URLs were written outside the lock.');
         });
 

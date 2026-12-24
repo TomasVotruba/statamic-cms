@@ -74,7 +74,7 @@ class AssetsGeneratePresets extends Command
 
         AssetContainer::all()->filter(function ($container) use ($excludedContainers) {
             return ! in_array($container->handle(), $excludedContainers ?? []);
-        })->sortBy('title')->each(function ($container) use ($filterPreset) {
+        })->sortBy('title')->each(function ($container) use ($filterPreset): void {
             note('Generating presets for <comment>'.$container->title().'</comment>...');
             $this->generatePresets($container, $filterPreset);
             $this->newLine();
@@ -135,7 +135,7 @@ class AssetsGeneratePresets extends Command
             $errors = Arr::pull($counts, 'errors');
             collect($counts)
                 ->when($errors, fn ($counts) => $counts->put('errors', $errors))
-                ->each(function ($count, $preset) {
+                ->each(function ($count, $preset): void {
                     $preset = $preset === 'errors' ? '<fg=red>errors</>' : $preset;
                     $this->components->twoColumnDetail($preset, $count);
                 });

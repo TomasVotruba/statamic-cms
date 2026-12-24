@@ -107,7 +107,7 @@ class GitEventTest extends TestCase
 
         $collection = Facades\Collection::make('pages');
 
-        GitSubscriber::withoutListeners(function () use ($collection) {
+        GitSubscriber::withoutListeners(function () use ($collection): void {
             $collection->save();
         });
 

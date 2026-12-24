@@ -25,7 +25,7 @@ class RedirectTest extends TestCase
     {
         parent::resolveApplicationConfiguration($app);
 
-        $app->booted(function () {
+        $app->booted(function (): void {
             Route::statamic('/named-route', 'test')->name('named-route');
 
             Route::statamic('/route-with-params/{foo}/baz', 'test')->name('param-route');

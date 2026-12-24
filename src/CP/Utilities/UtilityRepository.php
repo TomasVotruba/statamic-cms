@@ -72,8 +72,8 @@ class UtilityRepository
 
     public function routes()
     {
-        Route::namespace('\\')->prefix('utilities')->name('utilities.')->group(function () {
-            $this->boot()->all()->each(function ($utility) {
+        Route::namespace('\\')->prefix('utilities')->name('utilities.')->group(function (): void {
+            $this->boot()->all()->each(function ($utility): void {
                 if ($utility->action()) {
                     Route::get($utility->slug(), $utility->action())
                         ->middleware("can:access {$utility->handle()} utility")
@@ -84,7 +84,7 @@ class UtilityRepository
                     Route::name($utility->slug().'.')
                         ->prefix($utility->slug())
                         ->middleware("can:access {$utility->handle()} utility")
-                        ->group(function () use ($routeClosure) {
+                        ->group(function () use ($routeClosure): void {
                             $routeClosure(Route::getFacadeRoot());
                         });
                 }

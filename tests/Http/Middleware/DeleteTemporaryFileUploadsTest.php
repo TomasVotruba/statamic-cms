@@ -91,7 +91,7 @@ class DeleteTemporaryFileUploadsTest extends TestCase
         $paths = collect([$spam->id(), $partial->id(), $finalized->id(), 'orphan'])
             ->map(fn ($id) => "statamic/form-uploads/{$id}/document/file.txt");
 
-        $paths->each(function ($path) use ($disk) {
+        $paths->each(function ($path) use ($disk): void {
             $disk->put($path, 'content');
             touch($disk->path($path), now()->subWeeks(2)->timestamp);
         });

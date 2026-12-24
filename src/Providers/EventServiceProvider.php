@@ -45,7 +45,7 @@ class EventServiceProvider extends ServiceProvider
 
     public function register()
     {
-        $this->booting(function () {
+        $this->booting(function (): void {
             foreach ($this->listen as $event => $listeners) {
                 foreach (array_unique($listeners, SORT_REGULAR) as $listener) {
                     Event::listen($event, $listener);
@@ -60,7 +60,7 @@ class EventServiceProvider extends ServiceProvider
 
     public function boot()
     {
-        Event::macro('forgetListener', function ($event, $handler) {
+        Event::macro('forgetListener', function ($event, $handler): void {
             $this->listeners[$event] = Arr::where($this->listeners[$event], function ($eventHandler) use ($handler) {
                 return $eventHandler != $handler;
             });

@@ -49,7 +49,7 @@ class ApplicationCacher extends AbstractCacher
         // re-store this entry using later requests' statuses and headers.
         $handled = false;
 
-        Event::listen(ResponsePrepared::class, function (ResponsePrepared $event) use ($url, $hash, $key, $generatedAtKey, $value, &$handled) {
+        Event::listen(ResponsePrepared::class, function (ResponsePrepared $event) use ($url, $hash, $key, $generatedAtKey, $value, &$handled): void {
             if ($handled) {
                 return;
             }
@@ -149,7 +149,7 @@ class ApplicationCacher extends AbstractCacher
             return $keys;
         });
 
-        $keys->each(function ($key) {
+        $keys->each(function ($key): void {
             $this->cache->forget($this->normalizeKey('responses:'.$key));
             $this->cache->forget($this->normalizeKey('generated-at:'.$key));
         });
@@ -210,7 +210,7 @@ class ApplicationCacher extends AbstractCacher
         $removed = [];
         $events = [];
 
-        $invalidate = function ($path, $domain) use (&$indexes, &$removed, &$events) {
+        $invalidate = function ($path, $domain) use (&$indexes, &$removed, &$events): void {
             foreach ($indexes[$domain]['paths'][$path] ?? [] as $key) {
                 $removed[$domain][$key] = true;
             }

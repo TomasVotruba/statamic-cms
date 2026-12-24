@@ -156,7 +156,7 @@ class Nav
 
         CoreNav::make();
 
-        collect($this->extensions)->each(function ($callback) {
+        collect($this->extensions)->each(function ($callback): void {
             $callback($this);
         });
 

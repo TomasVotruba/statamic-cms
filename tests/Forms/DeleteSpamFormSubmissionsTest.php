@@ -146,7 +146,7 @@ class DeleteSpamFormSubmissionsTest extends TestCase
         Carbon::setTestNow('2025-07-15 12:00:00');
 
         $saved = 0;
-        \Illuminate\Support\Facades\Event::listen(\Statamic\Events\SubmissionSaved::class, function () use (&$saved) {
+        \Illuminate\Support\Facades\Event::listen(\Statamic\Events\SubmissionSaved::class, function () use (&$saved): void {
             $saved++;
         });
 

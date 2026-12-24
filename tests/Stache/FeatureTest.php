@@ -29,7 +29,7 @@ class FeatureTest extends TestCase
         config(['cache.default' => 'file']);
         $this->artisan('cache:clear');
 
-        $this->stache = tap($this->app->make('stache'), function ($stache) {
+        $this->stache = tap($this->app->make('stache'), function ($stache): void {
             $dir = __DIR__.'/__fixtures__';
             $stache->store('taxonomies')->directory($dir.'/content/taxonomies');
             $stache->store('collections')->directory($dir.'/content/collections');
@@ -194,7 +194,7 @@ YAML);
 
         $this->stache->stores()
             ->flatMap(fn ($store) => $store instanceof \Statamic\Stache\Stores\AggregateStore ? $store->discoverStores() : [$store])
-            ->each(function ($store) {
+            ->each(function ($store): void {
                 $store->resetMemoizedState();
                 (fn () => $this->fileChangesHandled = false)->call($store);
             });

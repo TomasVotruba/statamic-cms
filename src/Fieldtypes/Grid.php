@@ -260,7 +260,7 @@ class Grid extends Fieldtype
     {
         GraphQL::addType($type = new GridItemType($this, $this->gqlItemTypeName()));
 
-        $this->fields()->all()->each(function ($field) {
+        $this->fields()->all()->each(function ($field): void {
             $field->fieldtype()->addGqlTypes();
         });
     }

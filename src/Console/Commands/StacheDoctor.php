@@ -44,7 +44,7 @@ class StacheDoctor extends Command
             return;
         }
 
-        $missing->each(function ($item, $key) {
+        $missing->each(function ($item, $key): void {
             $this->components->warn("Unconfigured indexes in [{$key}]:");
             $this->components->bulletList($item->all());
         });
@@ -76,7 +76,7 @@ class StacheDoctor extends Command
 
         $duplicates->flatMap(function ($duplicates) {
             return $duplicates;
-        })->each(function ($paths, $id) {
+        })->each(function ($paths, $id): void {
             $this->components->error("Duplicate ID [{$id}]:");
 
             $this->output->listing(collect($paths)->map(function ($path) {

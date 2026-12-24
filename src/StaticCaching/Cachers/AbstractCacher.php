@@ -162,7 +162,7 @@ abstract class AbstractCacher implements Cacher
      */
     public function flushUrls()
     {
-        $this->getDomains()->each(function ($domain) {
+        $this->getDomains()->each(function ($domain): void {
             $this->cache->forget($this->getUrlsCacheKey($domain));
         });
 
@@ -193,7 +193,7 @@ abstract class AbstractCacher implements Cacher
 
         $url = Str::removeLeft($url, $domain);
 
-        $this->withUrlsLock(function () use ($key, $url, $domain) {
+        $this->withUrlsLock(function () use ($key, $url, $domain): void {
             $this->cacheDomain($domain);
 
             $urls = $this->getUrls($domain)->put($key, $url);
@@ -226,7 +226,7 @@ abstract class AbstractCacher implements Cacher
             return;
         }
 
-        $this->withUrlsLock(function () use ($keys, $domain) {
+        $this->withUrlsLock(function () use ($keys, $domain): void {
             $urls = $this->getUrls($domain)->except($keys);
 
             $this->cache->forever($this->getUrlsCacheKey($domain), $urls->all());
@@ -260,7 +260,7 @@ abstract class AbstractCacher implements Cacher
 
         $this->getUrls($domain)->filter(function ($url) use ($wildcard) {
             return Str::startsWith($url, $wildcard);
-        })->each(function ($url) use ($domain) {
+        })->each(function ($url) use ($domain): void {
             $this->invalidateUrl($url, $domain);
         });
     }
@@ -273,7 +273,7 @@ abstract class AbstractCacher implements Cacher
      */
     public function invalidateUrls($urls)
     {
-        collect($urls)->each(function ($url) {
+        collect($urls)->each(function ($url): void {
             if (Str::contains($url, '*')) {
                 $this->invalidateWildcardUrl($url);
             } else {
@@ -290,7 +290,7 @@ abstract class AbstractCacher implements Cacher
      */
     public function refreshUrls($urls)
     {
-        collect($urls)->each(function ($url) {
+        collect($urls)->each(function ($url): void {
             if (Str::contains($url, '*')) {
                 $this->refreshWildcardUrl($url);
             } else {
@@ -310,7 +310,7 @@ abstract class AbstractCacher implements Cacher
     {
         $this->getUrls($domain)->filter(function ($value) use ($url) {
             return $value === $url || Str::startsWith($value, $url.'?');
-        })->each(function ($url, $key) use ($domain) {
+        })->each(function ($url, $key) use ($domain): void {
             // Warming an error response would just fail with the same error,
             // so invalidate it and let the next request cache a fresh copy.
             if ($this->hasCachedErrorResponse($key)) {
@@ -358,7 +358,7 @@ abstract class AbstractCacher implements Cacher
 
         $this->getUrls($domain)->filter(function ($url) use ($wildcard) {
             return Str::startsWith($url, $wildcard);
-        })->each(function ($url) use ($domain) {
+        })->each(function ($url) use ($domain): void {
             $this->refreshUrl($url, $domain);
         });
     }

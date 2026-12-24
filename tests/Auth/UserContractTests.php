@@ -603,11 +603,11 @@ trait UserContractTests
     {
         $eventsHandled = 0;
 
-        Event::listen(function (UserSaving $event) use (&$eventsHandled) {
+        Event::listen(function (UserSaving $event) use (&$eventsHandled): void {
             $eventsHandled++;
             $this->assertTrue($event->user->isDirty());
         });
-        Event::listen(function (UserSaved $event) use (&$eventsHandled) {
+        Event::listen(function (UserSaved $event) use (&$eventsHandled): void {
             $eventsHandled++;
             $this->assertTrue($event->user->isDirty());
         });

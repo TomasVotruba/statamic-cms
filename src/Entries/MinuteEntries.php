@@ -17,8 +17,8 @@ class MinuteEntries
         return Entry::query()
             ->whereIn('collection', Collection::all()->filter->dated()->map->handle()->all())
             ->whereDate('date', $this->minute->format('Y-m-d'))
-            ->where(function ($query) {
-                $query->where(function ($query) {
+            ->where(function ($query): void {
+                $query->where(function ($query): void {
                     $query
                         ->whereTime('date', '>=', $this->minute->format('H:i').':00')
                         ->whereTime('date', '<=', $this->minute->format('H:i').':59');

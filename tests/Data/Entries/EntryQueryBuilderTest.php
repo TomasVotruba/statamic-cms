@@ -545,10 +545,10 @@ class EntryQueryBuilderTest extends TestCase
         EntryFactory::id('6')->slug('post-6')->collection('posts')->data(['title' => 'Post 6'])->create();
 
         $entries = Entry::query()
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->where('title', 'Post 1');
             })
-            ->orWhere(function ($query) {
+            ->orWhere(function ($query): void {
                 $query->where('title', 'Post 3')->orWhere('title', 'Post 4');
             })
             ->orWhere('title', 'Post 6')
@@ -572,10 +572,10 @@ class EntryQueryBuilderTest extends TestCase
         EntryFactory::id('9')->slug('post-9')->collection('posts')->data(['title' => 'Post 9'])->create();
 
         $entries = Entry::query()
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->whereIn('title', ['Post 1', 'Post 2']);
             })
-            ->orWhere(function ($query) {
+            ->orWhere(function ($query): void {
                 $query->where('title', 'Post 4')->orWhereIn('title', ['Post 6', 'Post 7']);
             })
             ->orWhere('title', 'Post 9')
@@ -595,7 +595,7 @@ class EntryQueryBuilderTest extends TestCase
         EntryFactory::id('5')->slug('event-1')->collection('events')->data(['title' => 'Event 1'])->create();
 
         $entries = Entry::query()
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->where('collection', 'posts');
             })
             ->get();
@@ -604,7 +604,7 @@ class EntryQueryBuilderTest extends TestCase
         $this->assertEquals(['1', '2'], $entries->map->id()->all());
 
         $entries = Entry::query()
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->where('collection', 'posts')->orWhereIn('collection', ['events']);
             })
             ->orWhere('title', 'Page 2')
@@ -887,14 +887,14 @@ class EntryQueryBuilderTest extends TestCase
     {
         $this->createDummyCollectionAndEntries();
 
-        $entries = Entry::query()->when(true, function ($query) {
+        $entries = Entry::query()->when(true, function ($query): void {
             $query->where('title', 'Post 1');
         })->get();
 
         $this->assertCount(1, $entries);
         $this->assertEquals(['Post 1'], $entries->map->title->all());
 
-        $entries = Entry::query()->when(false, function ($query) {
+        $entries = Entry::query()->when(false, function ($query): void {
             $query->where('title', 'Post 1');
         })->get();
 
@@ -907,14 +907,14 @@ class EntryQueryBuilderTest extends TestCase
     {
         $this->createDummyCollectionAndEntries();
 
-        $entries = Entry::query()->unless(true, function ($query) {
+        $entries = Entry::query()->unless(true, function ($query): void {
             $query->where('title', 'Post 1');
         })->get();
 
         $this->assertCount(3, $entries);
         $this->assertEquals(['Post 1', 'Post 2', 'Post 3'], $entries->map->title->all());
 
-        $entries = Entry::query()->unless(false, function ($query) {
+        $entries = Entry::query()->unless(false, function ($query): void {
             $query->where('title', 'Post 1');
         })->get();
 
@@ -927,7 +927,7 @@ class EntryQueryBuilderTest extends TestCase
     {
         $this->createDummyCollectionAndEntries();
 
-        $entries = Entry::query()->tap(function ($query) {
+        $entries = Entry::query()->tap(function ($query): void {
             $query->where('title', 'Post 1');
         })->get();
 
@@ -1132,7 +1132,7 @@ class EntryQueryBuilderTest extends TestCase
         $this->assertCount(2, $entries);
         $this->assertEquals(['Post 1', 'Post 3'], $entries->map->title->all());
 
-        $entries = Entry::query()->whereHas('entries_field', function ($subquery) {
+        $entries = Entry::query()->whereHas('entries_field', function ($subquery): void {
             $subquery->where('title', 'Post 2');
         })
             ->get();
@@ -1140,7 +1140,7 @@ class EntryQueryBuilderTest extends TestCase
         $this->assertCount(1, $entries);
         $this->assertEquals(['Post 1'], $entries->map->title->all());
 
-        $entries = Entry::query()->whereDoesntHave('entries_field', function ($subquery) {
+        $entries = Entry::query()->whereDoesntHave('entries_field', function ($subquery): void {
             $subquery->where('title', 'Post 2');
         })
             ->get();
@@ -1174,7 +1174,7 @@ class EntryQueryBuilderTest extends TestCase
         $this->assertCount(2, $entries);
         $this->assertEquals(['Post 1', 'Post 3'], $entries->map->title->all());
 
-        $entries = Entry::query()->whereHas('entries_field', function ($subquery) {
+        $entries = Entry::query()->whereHas('entries_field', function ($subquery): void {
             $subquery->where('title', 'Post 2');
         })
             ->get();
@@ -1182,7 +1182,7 @@ class EntryQueryBuilderTest extends TestCase
         $this->assertCount(2, $entries);
         $this->assertEquals(['Post 1', 'Post 3'], $entries->map->title->all());
 
-        $entries = Entry::query()->whereDoesntHave('entries_field', function ($subquery) {
+        $entries = Entry::query()->whereDoesntHave('entries_field', function ($subquery): void {
             $subquery->where('title', 'Post 2');
         })
             ->get();
@@ -1264,7 +1264,7 @@ class EntryQueryBuilderTest extends TestCase
             'Über dem Meer',
             'über dem meer',
             'Ärger',
-        ])->each(function ($val, $i) {
+        ])->each(function ($val, $i): void {
             EntryFactory::id($i)
                 ->slug('post-'.$i)
                 ->collection('posts')
@@ -1312,7 +1312,7 @@ class EntryQueryBuilderTest extends TestCase
 
         $chunks = 0;
 
-        Entry::query()->chunk(2, function ($entries, $page) use (&$chunks) {
+        Entry::query()->chunk(2, function ($entries, $page) use (&$chunks): void {
             if ($page === 1) {
                 $this->assertCount(2, $entries);
                 $this->assertEquals(['Post 1', 'Post 2'], $entries->map->title->all());
@@ -1334,7 +1334,7 @@ class EntryQueryBuilderTest extends TestCase
 
         $chunks = 0;
 
-        Entry::query()->limit(2)->chunk(1, function ($entries, $page) use (&$chunks) {
+        Entry::query()->limit(2)->chunk(1, function ($entries, $page) use (&$chunks): void {
             if ($page === 1) {
                 $this->assertCount(1, $entries);
                 $this->assertEquals(['Post 1'], $entries->map->title->all());
@@ -1356,7 +1356,7 @@ class EntryQueryBuilderTest extends TestCase
 
         $chunks = 0;
 
-        Entry::query()->limit(10)->chunk(2, function ($entries, $page) use (&$chunks) {
+        Entry::query()->limit(10)->chunk(2, function ($entries, $page) use (&$chunks): void {
             if ($page === 1) {
                 $this->assertCount(2, $entries);
                 $this->assertEquals(['Post 1', 'Post 2'], $entries->map->title->all());
@@ -1380,7 +1380,7 @@ class EntryQueryBuilderTest extends TestCase
 
         $chunks = 0;
 
-        Entry::query()->offset(1)->chunk(2, function ($entries, $page) use (&$chunks) {
+        Entry::query()->offset(1)->chunk(2, function ($entries, $page) use (&$chunks): void {
             if ($page === 1) {
                 $this->assertCount(2, $entries);
                 $this->assertEquals(['Post 2', 'Post 3'], $entries->map->title->all());
@@ -1401,7 +1401,7 @@ class EntryQueryBuilderTest extends TestCase
 
         $chunks = 0;
 
-        Entry::query()->offset(3)->chunk(2, function ($entries, $page) use (&$chunks) {
+        Entry::query()->offset(3)->chunk(2, function ($entries, $page) use (&$chunks): void {
             $chunks++;
         });
 
@@ -1420,7 +1420,7 @@ class EntryQueryBuilderTest extends TestCase
 
         $chunks = 0;
 
-        Entry::query()->orderBy('id', 'asc')->offset(2)->limit(3)->chunk(2, function ($entries, $page) use (&$chunks) {
+        Entry::query()->orderBy('id', 'asc')->offset(2)->limit(3)->chunk(2, function ($entries, $page) use (&$chunks): void {
             if ($page === 1) {
                 $this->assertCount(2, $entries);
                 $this->assertEquals(['Post 3', 'Post 4'], $entries->map->title->all());

@@ -88,7 +88,7 @@ class AssetTest extends TestCase
         $asset = (new Asset)->container($this->container)->path('foo/test.txt');
 
         // Ensure nothing is hydrated to the asset's data yet
-        $asset->withoutHydrating(function ($asset) {
+        $asset->withoutHydrating(function ($asset): void {
             $this->assertNull($asset->get('one'));
         });
 
@@ -111,7 +111,7 @@ class AssetTest extends TestCase
         $asset = (new Asset)->container($this->container)->path('foo/test.txt');
 
         // Ensure nothing is hydrated to the asset's data yet
-        $asset->withoutHydrating(function ($asset) {
+        $asset->withoutHydrating(function ($asset): void {
             $this->assertEquals([], $asset->data()->all());
         });
 
@@ -135,7 +135,7 @@ class AssetTest extends TestCase
         $asset = (new Asset)->container($this->container)->path('foo/test.txt');
 
         // Ensure nothing is hydrated to the asset's data yet
-        $asset->withoutHydrating(function ($asset) {
+        $asset->withoutHydrating(function ($asset): void {
             $this->assertEquals([], $asset->data()->all());
         });
 
@@ -145,7 +145,7 @@ class AssetTest extends TestCase
         $this->assertEquals($asset, $return);
 
         // Assert data is correct without hydrating, to ensure the hydrate call happened when calling `set()` above
-        $asset->withoutHydrating(function ($asset) {
+        $asset->withoutHydrating(function ($asset): void {
             $this->assertEquals('new-foo', $asset->get('one'));
             $this->assertEquals('new-foo', Arr::get($asset->meta(), 'data.one'));
             $this->assertEquals('bar', $asset->get('two'));
@@ -172,7 +172,7 @@ class AssetTest extends TestCase
         $asset = (new Asset)->container($this->container)->path('foo/test.txt');
 
         // Ensure nothing is hydrated to the asset's data yet
-        $asset->withoutHydrating(function ($asset) {
+        $asset->withoutHydrating(function ($asset): void {
             $this->assertEquals([], $asset->data()->all());
         });
 
@@ -184,7 +184,7 @@ class AssetTest extends TestCase
         $this->assertEquals($asset, $return);
 
         // Assert data is correct without hydrating, to ensure the hydrate call happened when calling `merge()` above
-        $asset->withoutHydrating(function ($asset) {
+        $asset->withoutHydrating(function ($asset): void {
             $this->assertEquals('new-foo', $asset->get('one'));
             $this->assertEquals('new-foo', Arr::get($asset->meta(), 'data.one'));
             $this->assertEquals('bar', $asset->get('two'));
@@ -211,7 +211,7 @@ class AssetTest extends TestCase
         $asset = (new Asset)->container($this->container)->path('foo/test.txt');
 
         // Ensure nothing is hydrated to the asset's data yet
-        $asset->withoutHydrating(function ($asset) {
+        $asset->withoutHydrating(function ($asset): void {
             $this->assertEquals([], $asset->data()->all());
         });
 
@@ -223,7 +223,7 @@ class AssetTest extends TestCase
         $this->assertEquals($asset, $return);
 
         // Assert data is correct without hydrating, to ensure the hydrate call happened when setting with `data()` above
-        $asset->withoutHydrating(function ($asset) {
+        $asset->withoutHydrating(function ($asset): void {
             $this->assertNull($asset->get('one'));
             $this->assertFalse(Arr::has($asset->meta(), 'data.one'));
             $this->assertNull($asset->get('two'));
@@ -251,7 +251,7 @@ class AssetTest extends TestCase
         $asset = (new Asset)->container($this->container)->path('foo/test.txt');
 
         // Ensure nothing is hydrated to the asset's data yet
-        $asset->withoutHydrating(function ($asset) {
+        $asset->withoutHydrating(function ($asset): void {
             $this->assertEquals([], $asset->data()->all());
         });
 
@@ -259,7 +259,7 @@ class AssetTest extends TestCase
         $asset->three = 'qux';
 
         // Assert data is correct without hydrating, to ensure the hydrate call happened when setting magical property via `__set()`
-        $asset->withoutHydrating(function ($asset) {
+        $asset->withoutHydrating(function ($asset): void {
             $this->assertEquals('new-foo', $asset->get('one'));
             $this->assertEquals('new-foo', Arr::get($asset->meta(), 'data.one'));
             $this->assertEquals('bar', $asset->get('two'));
@@ -286,7 +286,7 @@ class AssetTest extends TestCase
         $asset = (new Asset)->container($this->container)->path('foo/test.txt');
 
         // Ensure nothing is hydrated to the asset's data yet
-        $asset->withoutHydrating(function ($asset) {
+        $asset->withoutHydrating(function ($asset): void {
             $this->assertEquals([], $asset->data()->all());
         });
 
@@ -297,7 +297,7 @@ class AssetTest extends TestCase
         $this->assertEquals($asset, $return);
 
         // Assert data is correct without hydrating, to ensure the hydrate call happened when calling `remove()` above
-        $asset->withoutHydrating(function ($asset) {
+        $asset->withoutHydrating(function ($asset): void {
             $this->assertNull($asset->get('one'));
             $this->assertFalse(Arr::has($asset->meta(), 'data.one'));
             $this->assertEquals('bar', $asset->get('two'));
@@ -327,7 +327,7 @@ class AssetTest extends TestCase
         $return = $asset->remove('one');
 
         $this->assertEquals($asset, $return);
-        $asset->withoutHydrating(function ($asset) {
+        $asset->withoutHydrating(function ($asset): void {
             $this->assertNull($asset->get('one'));
             $this->assertFalse(Arr::has($asset->meta(), 'data.one'));
             $this->assertEquals('bar', $asset->get('two'));
@@ -340,7 +340,7 @@ class AssetTest extends TestCase
 
         // Assert that newly added data isn't affected by lingering `removedData` state
         $this->assertEquals($asset, $return);
-        $asset->withoutHydrating(function ($asset) {
+        $asset->withoutHydrating(function ($asset): void {
             $this->assertEquals('new-foo', $asset->get('one'));
             $this->assertEquals('new-foo', Arr::get($asset->meta(), 'data.one'));
             $this->assertEquals('bar', $asset->get('two'));
@@ -2878,7 +2878,7 @@ class AssetTest extends TestCase
     {
         $eventsHandled = 0;
 
-        Event::listen(function (AssetSaved $event) use (&$eventsHandled) {
+        Event::listen(function (AssetSaved $event) use (&$eventsHandled): void {
             $eventsHandled++;
             $this->assertTrue($event->asset->isDirty());
         });

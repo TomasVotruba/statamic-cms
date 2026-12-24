@@ -105,7 +105,7 @@ class BlueprintTest extends TestCase
     public function it_gets_tabs()
     {
         $blueprint = new Blueprint;
-        tap($blueprint->tabs(), function ($tabs) {
+        tap($blueprint->tabs(), function ($tabs): void {
             $this->assertInstanceOf(Collection::class, $tabs);
             $this->assertCount(1, $tabs);
         });
@@ -123,7 +123,7 @@ class BlueprintTest extends TestCase
 
         $blueprint->setContents($contents);
 
-        tap($blueprint->tabs(), function ($tabs) {
+        tap($blueprint->tabs(), function ($tabs): void {
             $this->assertCount(2, $tabs);
             $this->assertEveryItemIsInstanceOf(Tab::class, $tabs);
             $this->assertEquals(['tab_one', 'tab_two'], $tabs->map->handle()->values()->all());
@@ -270,7 +270,7 @@ class BlueprintTest extends TestCase
     public function it_gets_fields()
     {
         $blueprint = new Blueprint;
-        tap($blueprint->fields(), function ($fields) {
+        tap($blueprint->fields(), function ($fields): void {
             $this->assertInstanceOf(Fields::class, $fields);
             $this->assertCount(0, $fields->all());
         });
@@ -310,9 +310,9 @@ class BlueprintTest extends TestCase
         $this->assertFalse($blueprint->hasField('three'));
         $this->assertNull($blueprint->field('three'));
 
-        tap($blueprint->fields(), function ($fields) {
+        tap($blueprint->fields(), function ($fields): void {
             $this->assertInstanceOf(Fields::class, $fields);
-            tap($fields->all(), function ($items) {
+            tap($fields->all(), function ($items): void {
                 $this->assertCount(2, $items);
                 $this->assertEveryItemIsInstanceOf(Field::class, $items);
                 $this->assertEquals(['one', 'two'], $items->map->handle()->values()->all());
@@ -354,9 +354,9 @@ class BlueprintTest extends TestCase
             ],
         ]);
 
-        tap($blueprint->columns(), function ($columns) {
+        tap($blueprint->columns(), function ($columns): void {
             $this->assertInstanceOf(Columns::class, $columns);
-            tap($columns, function ($items) {
+            tap($columns, function ($items): void {
                 $this->assertCount(2, $items);
                 $this->assertEveryItemIsInstanceOf(Column::class, $items);
                 $this->assertEquals(['one', 'two'], $items->map->field()->values()->all());
@@ -1430,7 +1430,7 @@ class BlueprintTest extends TestCase
 
         $this->assertEquals($blueprint, $return);
         $this->assertTrue($blueprint->hasField('three'));
-        tap($blueprint->fields()->all(), function ($items) {
+        tap($blueprint->fields()->all(), function ($items): void {
             $this->assertCount(3, $items);
             $this->assertEveryItemIsInstanceOf(Field::class, $items);
             $this->assertEquals(['three', 'one', 'two'], $items->map->handle()->values()->all());
@@ -1476,7 +1476,7 @@ class BlueprintTest extends TestCase
         $this->assertEquals($blueprint, $return);
         $this->assertTrue($blueprint->hasField('three'));
         $this->assertEquals(3, $blueprint->tabs()->count());
-        tap($blueprint->fields()->all(), function ($items) {
+        tap($blueprint->fields()->all(), function ($items): void {
             $this->assertCount(3, $items);
             $this->assertEveryItemIsInstanceOf(Field::class, $items);
             // $this->assertEquals(['one', 'two', 'three'], $items->map->handle()->values()->all());

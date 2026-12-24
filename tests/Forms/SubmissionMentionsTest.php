@@ -104,7 +104,7 @@ class SubmissionMentionsTest extends TestCase
     public function it_does_not_call_added_closures_when_building_options()
     {
         $called = false;
-        Form::addMention('shop.owner', 'Owner', function () use (&$called) {
+        Form::addMention('shop.owner', 'Owner', function () use (&$called): void {
             $called = true;
         });
 

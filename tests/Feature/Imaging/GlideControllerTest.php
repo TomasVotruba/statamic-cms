@@ -20,7 +20,7 @@ class GlideControllerTest extends TestCase
 
         $this->generatedParams = null;
 
-        $this->mock(ImageGenerator::class, function ($mock) {
+        $this->mock(ImageGenerator::class, function ($mock): void {
             $mock->shouldReceive('generateByPath')->andReturnUsing(function ($path, $params) {
                 $this->generatedParams = $params;
 

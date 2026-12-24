@@ -448,7 +448,7 @@ class UpdateTermReferencesTest extends TestCase
     {
         $dirty = null;
 
-        Event::listen(TermSaving::class, function ($event) use (&$dirty) {
+        Event::listen(TermSaving::class, function ($event) use (&$dirty): void {
             $dirty = $event->term->isDirty('title');
         });
 

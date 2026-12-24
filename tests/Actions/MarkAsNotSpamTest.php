@@ -99,7 +99,7 @@ class MarkAsNotSpamTest extends TestCase
 
         $events = [];
         foreach ([SubmissionCreating::class, SubmissionSaving::class, SubmissionCreated::class, SubmissionSaved::class, SubmissionFinalized::class, SubmissionDeleted::class] as $event) {
-            Event::listen($event, function () use (&$events, $event) {
+            Event::listen($event, function () use (&$events, $event): void {
                 $events[] = class_basename($event);
             });
         }

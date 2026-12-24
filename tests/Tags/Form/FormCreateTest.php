@@ -1350,7 +1350,7 @@ EOT
     {
         app(ExceptionHandler::class)->dontFlash('secret');
 
-        Event::listen(function (\Statamic\Events\FormSubmitted $event) {
+        Event::listen(function (\Statamic\Events\FormSubmitted $event): void {
             throw ValidationException::withMessages(['custom' => 'This is a custom message']);
         });
 
@@ -1547,7 +1547,7 @@ EOT
     #[Test]
     public function it_renders_and_submits_fields_added_by_a_form_blueprint_found_listener()
     {
-        Event::listen(function (FormBlueprintFound $event) {
+        Event::listen(function (FormBlueprintFound $event): void {
             $event->blueprint->ensureField('source', ['type' => 'text', 'display' => 'Source']);
         });
 
@@ -1855,7 +1855,7 @@ EOT
     #[Test]
     public function it_will_render_fake_success_when_a_listener_throws_a_bare_silent_failure_exception()
     {
-        Event::listen(\Statamic\Events\FormSubmitted::class, function () {
+        Event::listen(\Statamic\Events\FormSubmitted::class, function (): void {
             throw new \Statamic\Exceptions\SilentFormFailureException;
         });
 
@@ -1914,7 +1914,7 @@ EOT
     {
         $this->assertEmpty(Form::find('contact')->querySubmissions()->get());
 
-        Event::listen(function (\Statamic\Events\FormSubmitted $event) {
+        Event::listen(function (\Statamic\Events\FormSubmitted $event): void {
             throw ValidationException::withMessages(['custom' => 'This is a custom message']);
         });
 
@@ -2094,7 +2094,7 @@ EOT
         Storage::fake('avatars');
         AssetContainer::make('avatars')->disk('avatars')->save();
 
-        Event::listen(function (\Statamic\Events\FormSubmitted $event) {
+        Event::listen(function (\Statamic\Events\FormSubmitted $event): void {
             throw ValidationException::withMessages(['custom' => 'This is a custom message']);
         });
 
@@ -2285,7 +2285,7 @@ EOT
     #[Test]
     public function it_renders_exceptions_thrown_during_json_requests_as_standard_laravel_errors()
     {
-        Event::listen(function (\Statamic\Events\FormSubmitted $event) {
+        Event::listen(function (\Statamic\Events\FormSubmitted $event): void {
             throw ValidationException::withMessages(['some' => 'error']);
         });
 
@@ -2306,7 +2306,7 @@ EOT
     #[Test]
     public function it_renders_exceptions_thrown_during_xml_http_requests_in_statamic_error_format()
     {
-        Event::listen(function (\Statamic\Events\FormSubmitted $event) {
+        Event::listen(function (\Statamic\Events\FormSubmitted $event): void {
             throw ValidationException::withMessages(['some' => 'error']);
         });
 

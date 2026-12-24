@@ -268,7 +268,7 @@ class CacherTest extends TestCase
 
         $workerTwoIsWriting = false;
 
-        EventFacade::listen(WritingKey::class, function () use (&$workerTwoIsWriting, $workerTwo, $requestTwo) {
+        EventFacade::listen(WritingKey::class, function () use (&$workerTwoIsWriting, $workerTwo, $requestTwo): void {
             if ($workerTwoIsWriting) {
                 return;
             }

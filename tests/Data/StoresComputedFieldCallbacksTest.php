@@ -13,11 +13,11 @@ class StoresComputedFieldCallbacksTest extends TestCase
     {
         $repository = new FakeRepository;
 
-        $repository->computed('some_field', $closureA = function ($item, $value) {
+        $repository->computed('some_field', $closureA = function ($item, $value): void {
             //
         });
 
-        $repository->computed('another_field', $closureB = function ($item, $value) {
+        $repository->computed('another_field', $closureB = function ($item, $value): void {
             //
         });
 
@@ -33,10 +33,10 @@ class StoresComputedFieldCallbacksTest extends TestCase
         $repository = new FakeRepository;
 
         $repository->computed([
-            'some_field' => $closureA = function ($item, $value) {
+            'some_field' => $closureA = function ($item, $value): void {
                 //
             },
-            'another_field' => $closureB = function ($item, $value) {
+            'another_field' => $closureB = function ($item, $value): void {
                 //
             },
         ]);

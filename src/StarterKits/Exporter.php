@@ -153,7 +153,7 @@ class Exporter
             return $this;
         }
 
-        $this->preserveGitRepository(function () {
+        $this->preserveGitRepository(function (): void {
             $this->files->cleanDirectory($this->exportPath);
         });
 
@@ -210,7 +210,7 @@ class Exporter
             'modules',
         ];
 
-        $this->modules->each(function ($module) use ($normalizedModuleKeyOrder, &$config) {
+        $this->modules->each(function ($module) use ($normalizedModuleKeyOrder, &$config): void {
             foreach ($normalizedModuleKeyOrder as $key) {
                 $this->syncConfigWithIndividualModule($config, $module, $key);
             }

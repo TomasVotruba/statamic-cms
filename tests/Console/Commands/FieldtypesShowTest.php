@@ -151,7 +151,7 @@ class InspectionFieldtype extends Fieldtype
             ],
             'dynamic' => [
                 'type' => 'select',
-                'options' => function () {
+                'options' => function (): void {
                     throw new \RuntimeException('This callback must not run during inspection.');
                 },
             ],

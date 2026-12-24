@@ -250,7 +250,7 @@ class StoreEntryTest extends TestCase
         [$user, $collection] = $this->seedUserAndCollection();
         $collection->titleFormats('Auto {magic}')->save();
 
-        Event::listen(EntrySaving::class, function (EntrySaving $event) {
+        Event::listen(EntrySaving::class, function (EntrySaving $event): void {
             $event->entry->set('magic', 'Avada Kedavra');
         });
 

@@ -530,7 +530,7 @@ class Form implements Arrayable, Augmentable, ContainsQueryableValues, FormContr
             ->filter(function ($value, $property) use ($methods) {
                 return in_array($property, $methods);
             })
-            ->each(function ($value, $property) {
+            ->each(function ($value, $property): void {
                 $this->{$property}($value);
             });
 

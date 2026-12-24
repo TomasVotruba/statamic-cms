@@ -1561,7 +1561,7 @@ PACKAGE);
             ->filter(function ($path) {
                 return $this->files->exists($path);
             })
-            ->each(function ($path) {
+            ->each(function ($path): void {
                 $this->files->isDirectory($path)
                     ? $this->files->deleteDirectory($path)
                     : $this->files->delete($path);

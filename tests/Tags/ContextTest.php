@@ -77,18 +77,18 @@ class ContextTest extends TestCase
         $this->assertEquals(false, $this->context->get('false'));
         $this->assertEquals('one|two', $this->context->get('list'));
 
-        tap($this->context->get('value'), function ($value) {
+        tap($this->context->get('value'), function ($value): void {
             $this->assertInstanceOf(Value::class, $value);
             $this->assertSame('augmented foo', $value->value());
             $this->assertSame('foo', $value->raw());
         });
 
-        tap($this->context->get('antlersValue'), function ($value) {
+        tap($this->context->get('antlersValue'), function ($value): void {
             $this->assertEquals('parse {{ string }} antlers', $value->raw());
             $this->assertEquals('augmented parse {{ string }} antlers', $value->value());
         });
 
-        tap($this->context->get('nonAntlersValue'), function ($value) {
+        tap($this->context->get('nonAntlersValue'), function ($value): void {
             $this->assertEquals('dont parse {{ string }} antlers', $value->raw());
             $this->assertEquals('augmented dont parse {{ string }} antlers', $value->value());
         });

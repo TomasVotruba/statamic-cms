@@ -117,7 +117,7 @@ class Users extends ResourceCollection
     {
         $this->setColumns();
 
-        return $this->collection->each(function ($user) {
+        return $this->collection->each(function ($user): void {
             $user
                 ->blueprint($this->blueprint)
                 ->columns($this->requestedColumns());

@@ -21,7 +21,7 @@ class Loader
 
         StateManager::track($class);
 
-        return tap($tag, function ($tag) use ($properties) {
+        return tap($tag, function ($tag) use ($properties): void {
             $tag->setProperties($properties);
         });
     }

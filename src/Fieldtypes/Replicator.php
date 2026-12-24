@@ -323,8 +323,8 @@ class Replicator extends Fieldtype
     public function addGqlTypes()
     {
         $types = collect($this->flattenedSetsConfig())
-            ->each(function ($set, $handle) {
-                $this->fields($handle)->all()->each(function ($field) {
+            ->each(function ($set, $handle): void {
+                $this->fields($handle)->all()->each(function ($field): void {
                     $field->fieldtype()->addGqlTypes();
                 });
             })
@@ -383,7 +383,7 @@ class Replicator extends Fieldtype
             return;
         }
 
-        collect($data)->each(function ($set, $setKey) use ($updater) {
+        collect($data)->each(function ($set, $setKey) use ($updater): void {
             $setHandle = Arr::get($set, 'type');
             $fields = Arr::get($this->flattenedSetsConfig(), "{$setHandle}.fields");
 

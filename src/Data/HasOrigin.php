@@ -77,7 +77,7 @@ trait HasOrigin
                 return $found;
             }
 
-            return tap($this->getOriginByString($this->origin), function ($found) {
+            return tap($this->getOriginByString($this->origin), function ($found): void {
                 Blink::put($this->getOriginBlinkKey(), $found);
             });
         }

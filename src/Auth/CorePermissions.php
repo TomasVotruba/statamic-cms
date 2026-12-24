@@ -19,54 +19,54 @@ class CorePermissions
 {
     public function boot()
     {
-        $this->group('cp', function () {
+        $this->group('cp', function (): void {
             $this->register('access cp');
             $this->register('configure sites');
             $this->register('configure fields');
             $this->register('manage preferences');
         });
 
-        $this->group('sites', function () {
+        $this->group('sites', function (): void {
             $this->registerSites();
         });
 
-        $this->group('collections', function () {
+        $this->group('collections', function (): void {
             $this->registerCollections();
         });
 
-        $this->group('navigation', function () {
+        $this->group('navigation', function (): void {
             $this->registerNavigation();
         });
 
-        $this->group('globals', function () {
+        $this->group('globals', function (): void {
             $this->registerGlobals();
         });
 
-        $this->group('taxonomies', function () {
+        $this->group('taxonomies', function (): void {
             $this->registerTaxonomies();
         });
 
-        $this->group('assets', function () {
+        $this->group('assets', function (): void {
             $this->registerAssets();
         });
 
-        $this->group('users', function () {
+        $this->group('users', function (): void {
             $this->registerUsers();
         });
 
-        $this->group('updates', function () {
+        $this->group('updates', function (): void {
             $this->registerUpdates();
         });
 
-        $this->group('forms', function () {
+        $this->group('forms', function (): void {
             $this->registerForms();
         });
 
-        $this->group('addons', function () {
+        $this->group('addons', function (): void {
             $this->registerAddons();
         });
 
-        $this->group('utilities', function () {
+        $this->group('utilities', function (): void {
             $this->registerUtilities();
         });
 
@@ -80,7 +80,7 @@ class CorePermissions
             return;
         }
 
-        $this->register('access {site} site', function ($permission) {
+        $this->register('access {site} site', function ($permission): void {
             $permission->replacements('site', function () {
                 return Site::all()->map(function ($site) {
                     return ['value' => $site->handle(), 'label' => __($site->name()).' ('.$site->handle().')', 'handle' => $site->handle()];
@@ -93,7 +93,7 @@ class CorePermissions
     {
         $this->register('configure collections');
 
-        $this->register('view {collection} entries', function ($permission) {
+        $this->register('view {collection} entries', function ($permission): void {
             $this->permission($permission)->hiddenBy('configure collections')->children([
                 $this->permission('edit {collection} entries')->children([
                     $this->permission('create {collection} entries'),
@@ -117,7 +117,7 @@ class CorePermissions
     {
         $this->register('configure navs');
 
-        $this->register('view {nav} nav', function ($permission) {
+        $this->register('view {nav} nav', function ($permission): void {
             $this->permission($permission)->hiddenBy('configure navs')->children([
                 $this->permission('edit {nav} nav'),
             ])->replacements('nav', function () {
@@ -132,7 +132,7 @@ class CorePermissions
     {
         $this->register('configure globals');
 
-        $this->register('edit {global} globals', function ($permission) {
+        $this->register('edit {global} globals', function ($permission): void {
             $permission->hiddenBy('configure globals')->replacements('global', function () {
                 return GlobalSet::all()->map(function ($global) {
                     return ['value' => $global->handle(), 'label' => __($global->title())];
@@ -145,7 +145,7 @@ class CorePermissions
     {
         $this->register('configure taxonomies');
 
-        $this->register('view {taxonomy} terms', function ($permission) {
+        $this->register('view {taxonomy} terms', function ($permission): void {
             $this->permission($permission)->hiddenBy('configure taxonomies')->children([
                 $this->permission('edit {taxonomy} terms')->children([
                     $this->permission('create {taxonomy} terms'),
@@ -163,7 +163,7 @@ class CorePermissions
     {
         $this->register('configure asset containers');
 
-        $this->register('view {container} assets', function ($permission) {
+        $this->register('view {container} assets', function ($permission): void {
             $this->permission($permission)->hiddenBy('configure asset containers')->children([
                 $this->permission('upload {container} assets'),
                 $this->permission('edit {container} folders'),
@@ -187,7 +187,7 @@ class CorePermissions
 
     protected function registerUsers()
     {
-        $this->register('view users', function ($permission) {
+        $this->register('view users', function ($permission): void {
             $this->permission($permission)->children([
                 $this->permission('edit users')->children([
                     $this->permission('create users'),
@@ -208,21 +208,21 @@ class CorePermissions
     {
         $this->register('configure forms');
 
-        $this->register('edit forms', function ($permission) {
+        $this->register('edit forms', function ($permission): void {
             $this->permission($permission)->hiddenBy('configure forms')->children([
                 $this->permission('create forms'),
                 $this->permission('delete forms'),
             ]);
         });
 
-        $this->register('view form submissions', function ($permission) {
+        $this->register('view form submissions', function ($permission): void {
             $this->permission($permission)->hiddenBy('configure forms')->children([
                 $this->permission('delete form submissions'),
                 $this->permission('manage form spam'),
             ]);
         });
 
-        $this->register('edit {form} form', function ($permission) {
+        $this->register('edit {form} form', function ($permission): void {
             $this->permission($permission)->hiddenBy(['configure forms', 'edit forms'])->replacements('form', function () {
                 return Form::all()->map(function ($form) {
                     return ['value' => $form->handle(), 'label' => __($form->title())];
@@ -230,7 +230,7 @@ class CorePermissions
             });
         });
 
-        $this->register('view {form} form submissions', function ($permission) {
+        $this->register('view {form} form submissions', function ($permission): void {
             $this->permission($permission)->hiddenBy(['configure forms', 'view form submissions'])->children([
                 $this->permission('delete {form} form submissions'),
                 $this->permission('manage {form} form spam'),
@@ -248,7 +248,7 @@ class CorePermissions
 
         Addon::all()
             ->filter->hasSettingsBlueprint()
-            ->each(function ($addon) {
+            ->each(function ($addon): void {
                 Permission::register("edit {$addon->package()} settings", function ($permission) use ($addon) {
                     return $permission
                         ->label(__('statamic::permissions.edit_addon_settings', ['addon' => __($addon->name())]));
@@ -258,7 +258,7 @@ class CorePermissions
 
     protected function registerUtilities()
     {
-        Utility::boot()->all()->each(function ($utility) {
+        Utility::boot()->all()->each(function ($utility): void {
             Permission::register("access {$utility->handle()} utility", function ($perm) use ($utility) {
                 return $perm
                     ->label(__('statamic::permissions.access_utility', ['title' => $utility->title()]))

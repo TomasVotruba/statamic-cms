@@ -226,7 +226,7 @@ class FormTest extends TestCase
         $this->assertCount($expectedAugmented->count(), $array);
 
         collect($array)
-            ->each(function ($value, $key) use ($form) {
+            ->each(function ($value, $key) use ($form): void {
                 $expected = $form->{$key};
                 $expected = $expected instanceof Arrayable ? $expected->toArray() : $expected;
                 $this->assertEquals($expected, $value);

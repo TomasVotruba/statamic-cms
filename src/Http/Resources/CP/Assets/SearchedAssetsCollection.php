@@ -95,7 +95,7 @@ class SearchedAssetsCollection extends ResourceCollection
     {
         $this->setColumns();
 
-        return $this->collection->each(function ($asset) {
+        return $this->collection->each(function ($asset): void {
             $asset
                 ->blueprint($this->blueprint)
                 ->columns($this->columns);

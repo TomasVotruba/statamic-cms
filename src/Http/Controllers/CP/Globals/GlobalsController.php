@@ -28,7 +28,7 @@ class GlobalsController extends CpController
 
         $globals = GlobalSet::all()->filter(function ($set) {
             return User::current()->can('view', $set);
-        })->tap(function ($globals) {
+        })->tap(function ($globals): void {
             $this->authorizeIf($globals->isEmpty(), 'create', GlobalSetContract::class);
         })->map(function ($set) {
             $localized = $set->inSelectedSite();

@@ -94,7 +94,7 @@ class ImportUsers extends Command
         progress(
             label: 'Importing users...',
             steps: $users,
-            callback: function ($user, $progress) use ($eloquentRepository) {
+            callback: function ($user, $progress) use ($eloquentRepository): void {
                 $data = $user->data();
 
                 $eloquentUser = $eloquentRepository->make()
@@ -119,7 +119,7 @@ class ImportUsers extends Command
 
                 if (count($data->get('passkeys', [])) > 0) {
                     collect($data->get('passkeys', []))
-                        ->each(function (array $keydata) use ($eloquentUser) {
+                        ->each(function (array $keydata) use ($eloquentUser): void {
                             app(EloquentPasskey::class)
                                 ->setUser($eloquentUser)
                                 ->setName($keydata['name'])

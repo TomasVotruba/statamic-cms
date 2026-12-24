@@ -1876,7 +1876,7 @@ EOT;
     #[Test]
     public function it_can_reach_into_the_cascade()
     {
-        $cascade = $this->mock(Cascade::class, function ($m) {
+        $cascade = $this->mock(Cascade::class, function ($m): void {
             $m->shouldReceive('get')->with('page')->andReturn(['drink' => 'juice']);
             $m->shouldReceive('get')->with('global')->andReturn(['drink' => 'water']);
             $m->shouldReceive('get')->with('menu')->andReturn(['drink' => 'vodka']);

@@ -170,7 +170,7 @@ EOT;
     {{ /partial:partial_a }}
 EOT;
 
-        GlobalRuntimeState::$peekCallbacks[] = function ($processor, $nodes) {
+        GlobalRuntimeState::$peekCallbacks[] = function ($processor, $nodes): void {
             NodeProcessor::$break = true;
         };
 

@@ -35,7 +35,7 @@ class SearchTest extends TestCase
     {
         return [
             'contains entry' => [
-                function ($mock, $entry) {
+                function ($mock, $entry): void {
                     $mock->shouldReceive('shouldIndex')->with($entry)->andReturnTrue();
                     $mock->shouldReceive('exists')->andReturnTrue();
                     $mock->shouldReceive('insert')->once()->with($entry->getSearchReference());
@@ -43,7 +43,7 @@ class SearchTest extends TestCase
             ],
 
             'doesnt contain entry' => [
-                function ($mock, $entry) {
+                function ($mock, $entry): void {
                     $mock->shouldReceive('shouldIndex')->with($entry)->andReturnFalse();
                     $mock->shouldReceive('exists')->andReturnTrue();
                     $mock->shouldReceive('delete')->once();
@@ -51,7 +51,7 @@ class SearchTest extends TestCase
             ],
 
             'contains entry but index doesnt exist' => [
-                function ($mock, $entry) {
+                function ($mock, $entry): void {
                     $mock->shouldReceive('shouldIndex')->with($entry)->andReturnTrue();
                     $mock->shouldReceive('exists')->andReturnFalse();
                     $mock->shouldReceive('update')->once();
@@ -59,7 +59,7 @@ class SearchTest extends TestCase
             ],
 
             'doesnt contain entry and index doesnt exist' => [
-                function ($mock, $entry) {
+                function ($mock, $entry): void {
                     $mock->shouldReceive('shouldIndex')->with($entry)->andReturnFalse();
                     $mock->shouldReceive('exists')->once()->andReturnFalse();
                 },
@@ -88,14 +88,14 @@ class SearchTest extends TestCase
     {
         return [
             'index exists' => [
-                function ($mock, $entry) {
+                function ($mock, $entry): void {
                     $mock->shouldReceive('exists')->andReturnTrue();
                     $mock->shouldReceive('delete')->once();
                 },
             ],
 
             'index doesnt exist' => [
-                function ($mock, $entry) {
+                function ($mock, $entry): void {
                     $mock->shouldReceive('exists')->andReturnFalse();
                     $mock->shouldReceive('delete')->never();
                 },

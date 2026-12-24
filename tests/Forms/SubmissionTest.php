@@ -188,7 +188,7 @@ class SubmissionTest extends TestCase
         $form = tap(Form::make('contact_us'))->save();
 
         $seen = null;
-        Event::listen(SubmissionSaved::class, function ($event) use (&$seen) {
+        Event::listen(SubmissionSaved::class, function ($event) use (&$seen): void {
             $seen = $event->submission->data()->all();
         });
 

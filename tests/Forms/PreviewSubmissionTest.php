@@ -232,7 +232,7 @@ class PreviewSubmissionTest extends TestCase
 
     private function makeForm(string $handle, array $fields)
     {
-        return tap(Form::make($handle)->title(ucfirst($handle)), function ($form) use ($fields) {
+        return tap(Form::make($handle)->title(ucfirst($handle)), function ($form) use ($fields): void {
             $form->formFields([
                 'sections' => [
                     ['fields' => $fields],

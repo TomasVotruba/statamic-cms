@@ -65,7 +65,7 @@ class DefaultSchema implements ConfigConvertible
             'forms' => [FormsQuery::class, FormQuery::class],
             'sites' => [SitesQuery::class],
             'users' => [UsersQuery::class, UserQuery::class],
-        ])->each(function ($qs, $resource) use (&$queries) {
+        ])->each(function ($qs, $resource) use (&$queries): void {
             $queries = $queries->merge(ResourceAuthorizer::isAllowed('graphql', $resource) ? $qs : []);
         });
 

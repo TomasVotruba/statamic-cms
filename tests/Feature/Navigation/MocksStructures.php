@@ -10,7 +10,7 @@ trait MocksStructures
 {
     private function createNav($handle)
     {
-        return tap(Mockery::mock(Nav::class), function ($s) use ($handle) {
+        return tap(Mockery::mock(Nav::class), function ($s) use ($handle): void {
             $s->shouldReceive('in')->andReturn($tree = $this->createStructureTree($handle));
             $s->shouldReceive('trees')->andReturn(collect([$tree]));
             $s->shouldReceive('title')->andReturn($handle);
@@ -29,7 +29,7 @@ trait MocksStructures
 
     private function createStructureTree($handle)
     {
-        return tap(Mockery::mock(Tree::class), function ($s) {
+        return tap(Mockery::mock(Tree::class), function ($s): void {
             $s->shouldReceive('showUrl')->andReturn('/tree-show-url');
             $s->shouldReceive('editUrl')->andReturn('/tree-edit-url');
             $s->shouldReceive('route')->andReturn('/route');

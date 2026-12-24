@@ -23,7 +23,7 @@ class Git extends Process
      */
     public function isRepo()
     {
-        $this->withoutLoggingErrors(function ($process) {
+        $this->withoutLoggingErrors(function ($process): void {
             $process->root();
         });
 

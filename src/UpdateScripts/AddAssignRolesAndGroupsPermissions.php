@@ -13,7 +13,7 @@ class AddAssignRolesAndGroupsPermissions extends UpdateScript
 
     public function update()
     {
-        Role::all()->each(function ($role) {
+        Role::all()->each(function ($role): void {
             $requiresSave = false;
             if ($role->hasPermission('edit user groups')) {
                 $role->addPermission('assign user groups');

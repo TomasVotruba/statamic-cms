@@ -231,8 +231,8 @@ abstract class Store
         }
 
         // Flush cached instances of deleted items.
-        $deleted->each(function ($path) {
-            collect($this->getKeyFromPath($path))->each(function ($key) use ($path) {
+        $deleted->each(function ($path): void {
+            collect($this->getKeyFromPath($path))->each(function ($key) use ($path): void {
                 $this->forgetItem($key);
                 $this->forgetPath($key);
                 $this->resolveIndexes()->filter->isCached()->each->forgetItem($key);
@@ -258,7 +258,7 @@ abstract class Store
         });
 
         // Put the items into the cache
-        $modified->each(function ($item) {
+        $modified->each(function ($item): void {
             $this->cacheItem($item);
         });
 
@@ -269,13 +269,13 @@ abstract class Store
             return $this->getItemKey($item);
         });
 
-        $modified->each(function ($item) {
+        $modified->each(function ($item): void {
             $this->handleModifiedItem($item);
         });
 
         // Update modified items in every index.
-        $this->resolveIndexes()->filter->isCached()->each(function ($index) use ($modified) {
-            $modified->each(function ($item) use ($index) {
+        $this->resolveIndexes()->filter->isCached()->each(function ($index) use ($modified): void {
+            $modified->each(function ($item) use ($index): void {
                 $index->updateItem($item);
             });
         });
@@ -421,11 +421,11 @@ abstract class Store
     {
         $cachedPaths = $this->paths ?? Stache::cacheStore()->get($this->pathsCacheKey(), []);
 
-        collect($cachedPaths)->keys()->each(function ($key) {
+        collect($cachedPaths)->keys()->each(function ($key): void {
             $this->forgetItem($key);
         });
 
-        $this->resolveIndexes()->each(function ($index) {
+        $this->resolveIndexes()->each(function ($index): void {
             $index->clear();
             app('stache.indexes')->forget("{$this->key()}.{$index->name()}");
         });

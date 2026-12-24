@@ -16,7 +16,7 @@ trait QueriesConditions
 
     protected function queryConditions($query)
     {
-        $this->queryableConditionParams()->each(function ($value, $param) use ($query) {
+        $this->queryableConditionParams()->each(function ($value, $param) use ($query): void {
             $this->queryCondition(
                 $query,
                 $field = explode(':', $param)[0],

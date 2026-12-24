@@ -51,13 +51,13 @@ class NavigationRepositoryTest extends TestCase
     #[Test]
     public function it_gets_a_nav_by_handle()
     {
-        tap($this->repo->findByHandle('sidebar'), function ($nav) {
+        tap($this->repo->findByHandle('sidebar'), function ($nav): void {
             $this->assertInstanceOf(Structure::class, $nav);
             $this->assertEquals('sidebar', $nav->handle());
             $this->assertEquals('Sidebar', $nav->title());
         });
 
-        tap($this->repo->findByHandle('footer'), function ($nav) {
+        tap($this->repo->findByHandle('footer'), function ($nav): void {
             $this->assertInstanceOf(Structure::class, $nav);
             $this->assertEquals('footer', $nav->handle());
             $this->assertEquals('Footer', $nav->title());

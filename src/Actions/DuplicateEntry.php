@@ -104,7 +104,7 @@ class DuplicateEntry extends Action
         $original
             ->directDescendants()
             ->filter(fn ($entry) => User::current()->can('create', [Entry::class, $entry->collection(), $entry->site()]))
-            ->each(function ($descendant) use ($entry) {
+            ->each(function ($descendant) use ($entry): void {
                 $this->duplicateEntry($descendant, origin: $entry->id());
             });
 

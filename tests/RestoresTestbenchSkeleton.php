@@ -112,7 +112,7 @@ trait RestoresTestbenchSkeleton
     {
         $paths = [];
 
-        $scan = function ($relative) use (&$scan, &$paths) {
+        $scan = function ($relative) use (&$scan, &$paths): void {
             $absolute = self::$skeletonPath.($relative ? '/'.$relative : '');
 
             foreach (scandir($absolute) ?: [] as $entry) {

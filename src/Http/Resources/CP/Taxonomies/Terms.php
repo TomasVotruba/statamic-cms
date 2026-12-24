@@ -46,7 +46,7 @@ class Terms extends ResourceCollection
 
         $taxonomies = new ArrayObject;
 
-        return $this->collection->each(function ($term) use ($taxonomies) {
+        return $this->collection->each(function ($term) use ($taxonomies): void {
             $term
                 ->blueprint($this->blueprint)
                 ->columns($this->requestedColumns())

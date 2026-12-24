@@ -108,7 +108,7 @@ class ManagerTest extends TestCase
         $this->expectException(UnexpectedValueException::class);
         $this->expectExceptionMessage('A ['.Markdown\Parser::class.'] instance is expected.');
 
-        (new Markdown\Manager)->extend('a', function ($parser) {
+        (new Markdown\Manager)->extend('a', function ($parser): void {
             //
         });
     }

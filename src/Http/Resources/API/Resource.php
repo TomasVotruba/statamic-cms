@@ -35,10 +35,10 @@ class Resource
     public static function map($resources)
     {
         collect($resources)
-            ->each(function ($class, $bindable) {
+            ->each(function ($class, $bindable): void {
                 static::validateBinding($bindable, $class);
             })
-            ->each(function ($class, $bindable) {
+            ->each(function ($class, $bindable): void {
                 app()->bind($bindable, function () use ($class) {
                     return $class;
                 });

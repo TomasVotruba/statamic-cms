@@ -28,11 +28,11 @@ class AssetInterfaceTest extends TestCase
 
         AssetContainer::make('one')->disk('test')->save();
         AssetContainer::make('two')->disk('test')->save();
-        $one = tap($this->partialMock(Blueprint::class), function ($m) {
+        $one = tap($this->partialMock(Blueprint::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('article');
             $m->shouldReceive('addGqlTypes')->once();
         });
-        $two = tap($this->partialMock(Blueprint::class), function ($m) {
+        $two = tap($this->partialMock(Blueprint::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('art_directed');
             $m->shouldReceive('addGqlTypes')->once();
         });

@@ -382,7 +382,7 @@ class FilesTest extends TestCase
     #[Test]
     public function it_passes_through_closure_rules()
     {
-        $closure = function ($attribute, $value, $fail) {
+        $closure = function ($attribute, $value, $fail): void {
             // custom validation
         };
 

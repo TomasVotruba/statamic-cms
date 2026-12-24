@@ -200,7 +200,7 @@ class Group extends Fieldtype
     {
         GraphQL::addType(new GroupType($this, $this->gqlItemTypeName()));
 
-        $this->fields()->all()->each(function ($field) {
+        $this->fields()->all()->each(function ($field): void {
             $field->fieldtype()->addGqlTypes();
         });
     }

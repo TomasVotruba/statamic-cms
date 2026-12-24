@@ -68,17 +68,17 @@ class EntryRevisionsTest extends TestCase
                 'foo' => 'bar',
             ])->create();
 
-        tap($entry->makeRevision(), function ($copy) {
+        tap($entry->makeRevision(), function ($copy): void {
             $copy->message('Revision one');
             $copy->date(Carbon::parse('2017-02-01'));
         })->save();
 
-        tap($entry->makeRevision(), function ($copy) {
+        tap($entry->makeRevision(), function ($copy): void {
             $copy->message('Revision two');
             $copy->date(Carbon::parse('2017-02-03'));
         })->save();
 
-        tap($entry->makeWorkingCopy(), function ($copy) {
+        tap($entry->makeWorkingCopy(), function ($copy): void {
             $attrs = $copy->attributes();
             $attrs['data']['title'] = 'Title modified in working copy';
             $attrs['data']['foo'] = 'baz';
@@ -125,17 +125,17 @@ class EntryRevisionsTest extends TestCase
                 'foo' => 'bar',
             ])->create();
 
-        tap($entry->makeRevision(), function ($copy) {
+        tap($entry->makeRevision(), function ($copy): void {
             $copy->message('Revision one');
             $copy->date(Carbon::parse('2017-02-01'));
         })->save();
 
-        tap($entry->makeRevision(), function ($copy) {
+        tap($entry->makeRevision(), function ($copy): void {
             $copy->message('Revision two');
             $copy->date(Carbon::parse('2017-02-03'));
         })->save();
 
-        tap($entry->makeWorkingCopy(), function ($copy) {
+        tap($entry->makeWorkingCopy(), function ($copy): void {
             $attrs = $copy->attributes();
             $attrs['data']['title'] = 'Title modified in working copy';
             $attrs['data']['foo'] = 'baz';
@@ -166,7 +166,7 @@ class EntryRevisionsTest extends TestCase
                 'foo' => 'bar',
             ])->create();
 
-        $revision = tap($entry->makeRevision(), function ($copy) {
+        $revision = tap($entry->makeRevision(), function ($copy): void {
             $copy->message('Revision one');
             $copy->date(Carbon::parse('2017-02-01'));
         });
@@ -196,7 +196,7 @@ class EntryRevisionsTest extends TestCase
                 'foo' => 'bar',
             ])->create();
 
-        $revision = tap($entry->makeRevision(), function ($copy) {
+        $revision = tap($entry->makeRevision(), function ($copy): void {
             $copy->message('Revision one');
             $copy->date(Carbon::parse('2017-02-01'));
         });
@@ -228,7 +228,7 @@ class EntryRevisionsTest extends TestCase
                 'foo' => 'bar',
             ])->create();
 
-        tap($entry->makeWorkingCopy(), function ($copy) {
+        tap($entry->makeWorkingCopy(), function ($copy): void {
             $attrs = $copy->attributes();
             $attrs['data']['foo'] = 'foo modified in working copy';
             $attrs['date'] = 1482624000; // 2016-12-25
@@ -419,7 +419,7 @@ class EntryRevisionsTest extends TestCase
                 'foo' => 'bar',
             ])->create();
 
-        tap($entry->makeWorkingCopy(), function ($copy) {
+        tap($entry->makeWorkingCopy(), function ($copy): void {
             $attrs = $copy->attributes();
             $attrs['data']['foo'] = 'foo modified in working copy';
             $copy->attributes($attrs);
@@ -449,7 +449,7 @@ class EntryRevisionsTest extends TestCase
                 'foo' => 'bar',
             ])->create();
 
-        tap($entry->makeWorkingCopy(), function ($copy) {
+        tap($entry->makeWorkingCopy(), function ($copy): void {
             $attrs = $copy->attributes();
             $attrs['data']['foo'] = 'foo modified in working copy';
             $copy->attributes($attrs);
@@ -542,7 +542,7 @@ class EntryRevisionsTest extends TestCase
                 'foo' => 'bar',
             ])->create();
 
-        $workingCopy = tap($entry->makeWorkingCopy(), function ($copy) {
+        $workingCopy = tap($entry->makeWorkingCopy(), function ($copy): void {
             $attrs = $copy->attributes();
             $attrs['data']['foo'] = 'foo modified in working copy';
             $attrs['date'] = 1482624000; // 2016-12-25
@@ -682,7 +682,7 @@ class EntryRevisionsTest extends TestCase
 
         $this->assertFalse($localized->hasExplicitDate());
 
-        tap($localized->makeWorkingCopy(), function ($copy) {
+        tap($localized->makeWorkingCopy(), function ($copy): void {
             $attrs = $copy->attributes();
             $attrs['data']['foo'] = 'foo modified in localized working copy';
             $copy->attributes($attrs);
@@ -690,7 +690,7 @@ class EntryRevisionsTest extends TestCase
 
         $this->assertNull($localized->workingCopy()->attributes()['date']);
 
-        tap($origin->makeWorkingCopy(), function ($copy) {
+        tap($origin->makeWorkingCopy(), function ($copy): void {
             $attrs = $copy->attributes();
             $attrs['date'] = Carbon::parse('2020-06-15')->timestamp;
             $copy->attributes($attrs);
@@ -749,7 +749,7 @@ class EntryRevisionsTest extends TestCase
             ->data(['blueprint' => 'test'])
             ->create();
 
-        tap($localized->makeWorkingCopy(), function ($copy) {
+        tap($localized->makeWorkingCopy(), function ($copy): void {
             $attrs = $copy->attributes();
             $attrs['date'] = null;
             $copy->attributes($attrs);
@@ -816,7 +816,7 @@ class EntryRevisionsTest extends TestCase
         $this->assertEquals('2010-12-25', $origin->date()->format('Y-m-d'));
         $this->assertEquals('2010-12-25', $localized->date()->format('Y-m-d'));
 
-        tap($localized->makeWorkingCopy(), function ($copy) {
+        tap($localized->makeWorkingCopy(), function ($copy): void {
             $attrs = $copy->attributes();
             $attrs['data']['foo'] = 'foo modified in localized working copy';
             $copy->attributes($attrs);
@@ -825,7 +825,7 @@ class EntryRevisionsTest extends TestCase
         $this->assertTrue($localized->hasWorkingCopy());
         $this->assertEquals('2010-12-25', $localized->fromWorkingCopy()->date()->format('Y-m-d'));
 
-        tap($origin->makeWorkingCopy(), function ($copy) {
+        tap($origin->makeWorkingCopy(), function ($copy): void {
             $attrs = $copy->attributes();
             $attrs['date'] = Carbon::parse('2020-06-15')->timestamp;
             $copy->attributes($attrs);
@@ -891,7 +891,7 @@ class EntryRevisionsTest extends TestCase
         $this->assertEquals('2010-12-25', $origin->date()->format('Y-m-d'));
         $this->assertEquals('2015-03-10', $localized->date()->format('Y-m-d'));
 
-        tap($localized->makeWorkingCopy(), function ($copy) {
+        tap($localized->makeWorkingCopy(), function ($copy): void {
             $attrs = $copy->attributes();
             $attrs['data']['foo'] = 'foo modified in localized working copy';
             $copy->attributes($attrs);
@@ -900,7 +900,7 @@ class EntryRevisionsTest extends TestCase
         $this->assertTrue($localized->hasWorkingCopy());
         $this->assertEquals('2015-03-10', $localized->fromWorkingCopy()->date()->format('Y-m-d'));
 
-        tap($origin->makeWorkingCopy(), function ($copy) {
+        tap($origin->makeWorkingCopy(), function ($copy): void {
             $attrs = $copy->attributes();
             $attrs['date'] = Carbon::parse('2020-06-15')->timestamp;
             $copy->attributes($attrs);
@@ -957,7 +957,7 @@ class EntryRevisionsTest extends TestCase
                 'foo' => 'bar',
             ])->create();
 
-        $revision = tap($entry->makeRevision(), function ($copy) {
+        $revision = tap($entry->makeRevision(), function ($copy): void {
             $copy->message('Revision one');
             $copy->date(Carbon::parse('2017-02-01'));
         });

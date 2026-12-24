@@ -51,13 +51,13 @@ class TaxonomyRepositoryTest extends TestCase
     #[Test]
     public function it_gets_a_taxonomy_by_handle()
     {
-        tap($this->repo->findByHandle('categories'), function ($taxonomy) {
+        tap($this->repo->findByHandle('categories'), function ($taxonomy): void {
             $this->assertInstanceOf(Taxonomy::class, $taxonomy);
             $this->assertEquals('categories', $taxonomy->handle());
             $this->assertEquals('Categories', $taxonomy->title());
         });
 
-        tap($this->repo->findByHandle('tags'), function ($taxonomy) {
+        tap($this->repo->findByHandle('tags'), function ($taxonomy): void {
             $this->assertInstanceOf(Taxonomy::class, $taxonomy);
             $this->assertEquals('tags', $taxonomy->handle());
             $this->assertEquals('Tags', $taxonomy->title());
@@ -69,7 +69,7 @@ class TaxonomyRepositoryTest extends TestCase
     #[Test]
     public function it_gets_a_taxonomy_by_uri()
     {
-        tap($this->repo->findByUri('/categories'), function ($taxonomy) {
+        tap($this->repo->findByUri('/categories'), function ($taxonomy): void {
             $this->assertInstanceOf(Taxonomy::class, $taxonomy);
             $this->assertEquals('categories', $taxonomy->handle());
             $this->assertEquals('Categories', $taxonomy->title());
@@ -80,7 +80,7 @@ class TaxonomyRepositoryTest extends TestCase
     #[Test]
     public function it_gets_a_taxonomy_by_uri_with_collection()
     {
-        tap($this->repo->findByUri('/blog/categories'), function ($taxonomy) {
+        tap($this->repo->findByUri('/blog/categories'), function ($taxonomy): void {
             $this->assertInstanceOf(Taxonomy::class, $taxonomy);
             $this->assertEquals('categories', $taxonomy->handle());
             $this->assertEquals('Categories', $taxonomy->title());

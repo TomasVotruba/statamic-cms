@@ -22,7 +22,7 @@ class Insert extends Command
 
         Search::indexes()
             ->filter->shouldIndex($item)
-            ->each(function ($index) use ($item) {
+            ->each(function ($index) use ($item): void {
                 if ($index->exists()) {
                     $index->insert($item);
                     $this->info("Inserted into <comment>{$index->name()}</comment> index.");

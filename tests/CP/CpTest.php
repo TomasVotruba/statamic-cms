@@ -16,7 +16,7 @@ class CpTest extends TestCase
     {
         parent::resolveApplicationConfiguration($app);
 
-        Statamic::pushCpRoutes(function () {
+        Statamic::pushCpRoutes(function (): void {
             Route::get('/date-test', function () {
                 return (string) Date::now();
             });

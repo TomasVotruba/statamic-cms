@@ -466,7 +466,7 @@ class RuntimeParser implements Parser
         // Ignition renderer to display it.
         if ($this->tempFileCreated != null) {
             $tmpFile = $this->tempFileCreated;
-            app()->terminating(function () use ($tmpFile) {
+            app()->terminating(function () use ($tmpFile): void {
                 @unlink($tmpFile);
             });
             $this->tempFileCreated = null;

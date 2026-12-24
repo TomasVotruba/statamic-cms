@@ -139,10 +139,10 @@ class StaticWarm extends Command
 
         $pool = new Pool($this->client(), $requests, [
             'concurrency' => $this->concurrency(),
-            'fulfilled' => function (Response $response, $index) use ($urls) {
+            'fulfilled' => function (Response $response, $index) use ($urls): void {
                 $this->components->twoColumnDetail($this->getRelativeUri($urls->get($index)), '<info>✓ Cached</info>');
             },
-            'rejected' => function ($exception, $index) use ($urls) {
+            'rejected' => function ($exception, $index) use ($urls): void {
                 $this->outputFailureLineFor($urls->get($index), $exception);
             },
         ]);

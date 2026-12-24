@@ -95,7 +95,7 @@ class StaticCacheManager extends Manager
             return;
         }
 
-        collect($this->cacheStore()->get('nocache::urls', []))->each(function ($url) {
+        collect($this->cacheStore()->get('nocache::urls', []))->each(function ($url): void {
             $session = $this->cacheStore()->get($sessionKey = 'nocache::session.'.md5($url));
             collect($session['regions'] ?? [])->each(fn ($region) => $this->cacheStore()->forget('nocache::region.'.$region));
             $this->cacheStore()->forget($sessionKey);

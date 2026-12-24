@@ -22,7 +22,7 @@ class HandleAuthenticatedInertiaRequestsTest extends TestCase
     {
         parent::resolveApplicationConfiguration($app);
 
-        Statamic::pushCpRoutes(function () {
+        Statamic::pushCpRoutes(function (): void {
             Route::get('json-response-test', fn () => ['foo' => 'bar']);
 
             Route::get('non-inertia-page-data-test', fn () => Statamic::nonInertiaPageData());
@@ -34,7 +34,7 @@ class HandleAuthenticatedInertiaRequestsTest extends TestCase
     {
         $built = false;
 
-        Nav::extend(function () use (&$built) {
+        Nav::extend(function () use (&$built): void {
             $built = true;
         });
 
@@ -51,7 +51,7 @@ class HandleAuthenticatedInertiaRequestsTest extends TestCase
     {
         $built = false;
 
-        Nav::extend(function () use (&$built) {
+        Nav::extend(function () use (&$built): void {
             $built = true;
         });
 

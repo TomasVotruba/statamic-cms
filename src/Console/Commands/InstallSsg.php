@@ -53,7 +53,7 @@ class InstallSsg extends Command
 
         if (confirm('Would you like to publish the config file?')) {
             spin(
-                function () {
+                function (): void {
                     Process::run([
                         (new PhpExecutableFinder())->find(false) ?: 'php',
                         defined('ARTISAN_BINARY') ? ARTISAN_BINARY : 'artisan',

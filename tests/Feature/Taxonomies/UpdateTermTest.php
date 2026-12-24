@@ -273,7 +273,7 @@ class UpdateTermTest extends TestCase
         Term::make()->taxonomy('topics')->inDefaultLocale()->slug('bravo')->data(['title' => 'Bravo'])->save();
         $term = tap(Term::make()->taxonomy('tags')->inDefaultLocale()->slug('alfa')->data(['title' => 'alfa']))->save();
 
-        Event::listen(TermSaving::class, function (TermSaving $event) {
+        Event::listen(TermSaving::class, function (TermSaving $event): void {
             $event->term->set('topics', ['bravo']);
         });
 

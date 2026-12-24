@@ -26,7 +26,7 @@ class CoreUtilities
             ->navTitle(__('Cache'))
             ->description(__('statamic::messages.cache_utility_description'))
             ->docsUrl(Statamic::docsUrl('utilities/cache-manager'))
-            ->routes(function ($router) {
+            ->routes(function ($router): void {
                 $router->post('clear-all', [CacheController::class, 'clearAll'])->name('clear-all');
                 $router->post('clear-stache', [CacheController::class, 'clearStacheCache'])->name('clear-stache');
                 $router->post('warm-stache', [CacheController::class, 'warmStacheCache'])->name('warm-stache');
@@ -59,7 +59,7 @@ class CoreUtilities
             ->title(__('Search'))
             ->icon('magnifying-glass')
             ->description(__('statamic::messages.search_utility_description'))
-            ->routes(function ($router) {
+            ->routes(function ($router): void {
                 $router->post('/', [UpdateSearchController::class, 'update'])->name('update');
             });
 
@@ -69,7 +69,7 @@ class CoreUtilities
             ->icon('mail')
             ->description(__('statamic::messages.email_utility_description'))
             ->docsUrl(Statamic::docsUrl('utilities/email'))
-            ->routes(function ($router) {
+            ->routes(function ($router): void {
                 $router->post('/', [EmailController::class, 'send']);
             });
 
@@ -79,7 +79,7 @@ class CoreUtilities
             ->icon('license')
             ->description(__('statamic::messages.licensing_utility_description'))
             ->docsUrl(Statamic::docsUrl('licensing'))
-            ->routes(function ($router) {
+            ->routes(function ($router): void {
                 $router->get('refresh', [LicensingController::class, 'refresh'])->name('refresh');
             });
 
@@ -90,7 +90,7 @@ class CoreUtilities
                 ->icon('git')
                 ->description(__('statamic::messages.git_utility_description'))
                 ->docsUrl(Statamic::docsUrl('utilities/git'))
-                ->routes(function ($router) {
+                ->routes(function ($router): void {
                     $router->post('/', [GitController::class, 'commit'])->name('commit');
                 });
         }

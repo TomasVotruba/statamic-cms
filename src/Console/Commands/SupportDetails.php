@@ -45,14 +45,14 @@ class SupportDetails extends AboutCommand
      */
     protected function displayDetail($data): void
     {
-        $data->each(function ($data, $section) {
+        $data->each(function ($data, $section): void {
             $this->newLine();
 
             $this->components->twoColumnDetail('  <fg=green;options=bold>'.$section.'</>');
 
             $data->pipe(fn ($data) => $section !== 'Environment' ? $data->sort() : $data)
                 ->reject(fn ($detail) => $this->shouldExcludeSupportDetail($detail[0]))
-                ->each(function ($detail) {
+                ->each(function ($detail): void {
                     [$label, $value] = $detail;
 
                     $this->components->twoColumnDetail($label, value($value, false));

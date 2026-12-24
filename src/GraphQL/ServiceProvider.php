@@ -22,7 +22,7 @@ class ServiceProvider extends LaravelProvider
                 : new DefaultCache;
         });
 
-        $this->app->booting(function () {
+        $this->app->booting(function (): void {
             if ($this->hasPublishedConfig()) {
                 return;
             }

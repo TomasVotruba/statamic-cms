@@ -155,7 +155,7 @@ class EntryRepository implements RepositoryContract
 
     public function taxonomize($entry)
     {
-        $entry->collection()->taxonomies()->each(function ($taxonomy) use ($entry) {
+        $entry->collection()->taxonomies()->each(function ($taxonomy) use ($entry): void {
             $this->stache->store('terms')
                 ->store($taxonomy = $taxonomy->handle())
                 ->sync($entry, $entry->value($taxonomy));

@@ -91,7 +91,7 @@ class AssetContainerContents
     {
         $files
             ->filter(fn ($item) => $item['type'] === 'file')
-            ->each(function ($file) use ($files) {
+            ->each(function ($file) use ($files): void {
                 $dirname = $file['dirname'];
 
                 while ($dirname !== '') {

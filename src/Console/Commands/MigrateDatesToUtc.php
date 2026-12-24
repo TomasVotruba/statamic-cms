@@ -70,7 +70,7 @@ class MigrateDatesToUtc extends Command
 
         $progress->start();
 
-        $items->each(function ($item) use ($progress) {
+        $items->each(function ($item) use ($progress): void {
             $progress->advance();
 
             /** @var Fields $fields */
@@ -113,7 +113,7 @@ class MigrateDatesToUtc extends Command
     {
         $fields->all()
             ->filter(fn (Field $field) => $field->type() === 'date')
-            ->each(function (Field $field) use ($item, $dottedPrefix) {
+            ->each(function (Field $field) use ($item, $dottedPrefix): void {
                 if (
                     $item instanceof EntryContract
                     && $item->collection()->dated()
@@ -163,7 +163,7 @@ class MigrateDatesToUtc extends Command
     {
         $fields->all()
             ->filter(fn (Field $field) => $field->type() === 'group')
-            ->each(function (Field $field) use ($item, $dottedPrefix) {
+            ->each(function (Field $field) use ($item, $dottedPrefix): void {
                 $dottedKey = "{$dottedPrefix}{$field->handle()}";
 
                 $this->updateDateFields($item, $field->fieldtype()->fields(), $dottedKey.'.');
@@ -176,13 +176,13 @@ class MigrateDatesToUtc extends Command
     {
         $fields->all()
             ->filter(fn (Field $field) => $field->type() === 'grid')
-            ->each(function (Field $field) use ($item, $dottedPrefix) {
+            ->each(function (Field $field) use ($item, $dottedPrefix): void {
                 $data = $item->data();
                 $dottedKey = "{$dottedPrefix}{$field->handle()}";
 
                 $rows = Arr::get($data, $dottedKey, []);
 
-                collect($rows)->each(function ($set, $setKey) use ($item, $dottedKey, $field) {
+                collect($rows)->each(function ($set, $setKey) use ($item, $dottedKey, $field): void {
                     $dottedPrefix = "{$dottedKey}.{$setKey}.";
                     $fields = Arr::get($field->config(), 'fields');
 
@@ -199,13 +199,13 @@ class MigrateDatesToUtc extends Command
     {
         $fields->all()
             ->filter(fn (Field $field) => $field->type() === 'replicator')
-            ->each(function (Field $field) use ($item, $dottedPrefix) {
+            ->each(function (Field $field) use ($item, $dottedPrefix): void {
                 $data = $item->data();
                 $dottedKey = "{$dottedPrefix}{$field->handle()}";
 
                 $sets = Arr::get($data, $dottedKey);
 
-                collect($sets)->each(function ($set, $setKey) use ($item, $dottedKey, $field) {
+                collect($sets)->each(function ($set, $setKey) use ($item, $dottedKey, $field): void {
                     $dottedPrefix = "{$dottedKey}.{$setKey}.";
                     $setHandle = Arr::get($set, 'type');
                     $fields = Arr::get($field->fieldtype()->flattenedSetsConfig(), "{$setHandle}.fields");
@@ -223,13 +223,13 @@ class MigrateDatesToUtc extends Command
     {
         $fields->all()
             ->filter(fn (Field $field) => $field->type() === 'bard')
-            ->each(function (Field $field) use ($item, $dottedPrefix) {
+            ->each(function (Field $field) use ($item, $dottedPrefix): void {
                 $data = $item->data();
                 $dottedKey = "{$dottedPrefix}{$field->handle()}";
 
                 $sets = Arr::get($data, $dottedKey);
 
-                collect($sets)->each(function ($set, $setKey) use ($item, $dottedKey, $field) {
+                collect($sets)->each(function ($set, $setKey) use ($item, $dottedKey, $field): void {
                     $dottedPrefix = "{$dottedKey}.{$setKey}.attrs.values.";
                     $setHandle = Arr::get($set, 'attrs.values.type');
                     $fields = Arr::get($field->fieldtype()->flattenedSetsConfig(), "{$setHandle}.fields");

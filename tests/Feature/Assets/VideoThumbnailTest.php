@@ -104,7 +104,7 @@ class VideoThumbnailTest extends TestCase
     {
         config(['statamic.assets.ffmpeg.binary' => null]);
 
-        $this->mock(Ffmpeg::class, function ($mock) {
+        $this->mock(Ffmpeg::class, function ($mock): void {
             $mock->shouldReceive('available')->andReturn(false);
             $mock->shouldReceive('ffmpegBinary')->andReturn(null);
             $mock->shouldReceive('extractThumbnail')->andReturn(null);

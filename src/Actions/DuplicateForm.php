@@ -48,7 +48,7 @@ class DuplicateForm extends Action
 
     public function run($items, $values)
     {
-        $items->each(function (Form $original) use ($values) {
+        $items->each(function (Form $original) use ($values): void {
             $form = Forms::make()
                 ->handle($values['handle'])
                 ->title($values['title'])

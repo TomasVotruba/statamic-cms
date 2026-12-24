@@ -45,7 +45,7 @@ class ViewsTest extends TestCase
 
         $this->tagsTaxonomy = tap(Taxonomy::make('tags')->sites(['en', 'fr'])->title('Tags'))->save();
 
-        tap(Term::make('test')->taxonomy('tags'), function ($term) {
+        tap(Term::make('test')->taxonomy('tags'), function ($term): void {
             $term->in('en')->slug('test')->set('title', 'Test');
             $term->in('fr')->slug('le-test')->set('title', 'Le Test');
         })->save();

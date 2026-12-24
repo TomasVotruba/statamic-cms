@@ -50,7 +50,7 @@ class ReplicatorTest extends TestCase
     #[DataProvider('groupedSetsProvider')]
     public function it_preprocesses_the_values($areSetsGrouped)
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->twice()->andReturn('random-string-1', 'random-string-2');
         });
 
@@ -115,7 +115,7 @@ class ReplicatorTest extends TestCase
     #[DataProvider('groupedSetsProvider')]
     public function it_preprocesses_the_values_recursively($areSetsGrouped)
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->twice()->andReturn('random-string-1', 'random-string-2');
         });
 
@@ -393,7 +393,7 @@ class ReplicatorTest extends TestCase
     #[DataProvider('groupedSetsProvider')]
     public function it_preloads($areSetsGrouped)
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->andReturn(
                 'random-string-1',
                 'random-string-2',
@@ -746,7 +746,7 @@ class ReplicatorTest extends TestCase
     #[Test]
     public function it_can_return_set_defaults()
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->andReturn('random-string-1', 'random-string-2');
         });
 
@@ -854,7 +854,7 @@ class ReplicatorTest extends TestCase
     #[Test]
     public function it_can_return_set_defaults_for_nested_sets()
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->andReturn('random-string-1', 'random-string-2');
         });
 
@@ -951,7 +951,7 @@ class ReplicatorTest extends TestCase
     #[Test]
     public function it_can_return_set_defaults_for_replicator_inside_group()
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->andReturn('random-string-1', 'random-string-2');
         });
 
@@ -1044,7 +1044,7 @@ class ReplicatorTest extends TestCase
     #[Test]
     public function it_can_return_set_defaults_for_replicator_inside_grid()
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->andReturn('random-string-1', 'random-string-2');
         });
 
@@ -1129,7 +1129,7 @@ class ReplicatorTest extends TestCase
     #[Test]
     public function it_can_return_set_defaults_for_replicator_inside_custom_fieldtype()
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->andReturn('random-string-1', 'random-string-2');
         });
 
@@ -1200,7 +1200,7 @@ class ReplicatorTest extends TestCase
     #[Test]
     public function it_can_return_set_defaults_for_replicator_inside_a_set_handled_fields()
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->andReturn('random-string-1', 'random-string-2');
         });
 
@@ -1275,7 +1275,7 @@ class ReplicatorTest extends TestCase
     #[Test]
     public function it_can_return_set_defaults_when_sets_are_stored_in_legacy_format()
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->andReturn('random-string-1', 'random-string-2');
         });
 
@@ -1332,7 +1332,7 @@ class ReplicatorTest extends TestCase
     #[Test]
     public function it_can_return_set_defaults_for_fieldtype_extending_replicator()
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->andReturn('random-string-1', 'random-string-2');
         });
 
@@ -1398,7 +1398,7 @@ class ReplicatorTest extends TestCase
     #[Test]
     public function it_can_return_set_defaults_for_replicator_nested_inside_fieldtype_extending_replicator()
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->andReturn('random-string-1', 'random-string-2');
         });
 

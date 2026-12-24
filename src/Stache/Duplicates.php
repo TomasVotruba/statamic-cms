@@ -87,7 +87,7 @@ class Duplicates
 
         $this->stache->stores()->flatMap(function ($store) {
             return $store instanceof AggregateStore ? $store->discoverStores() : [$store];
-        })->each(function ($store) {
+        })->each(function ($store): void {
             $store->clearCachedPaths();
             $store->paths();
         });

@@ -17,7 +17,7 @@ class GridTest extends TestCase
     #[Test]
     public function it_preprocesses_the_values()
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->twice()->andReturn('random-string-1', 'random-string-2');
         });
 
@@ -65,7 +65,7 @@ class GridTest extends TestCase
     #[Test]
     public function it_preprocesses_the_values_recursively()
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->times(6)->andReturn(
                 'random-string-1',
                 'random-string-2',
@@ -455,7 +455,7 @@ class GridTest extends TestCase
     #[Test]
     public function it_preloads_new_row_meta_using_the_default_values()
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->twice()->andReturn('random-string-1', 'random-string-2');
         });
 

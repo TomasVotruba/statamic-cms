@@ -63,7 +63,7 @@ class DataRepositoryTest extends TestCase
     #[Test]
     public function it_proxies_find_to_a_repository()
     {
-        $this->app->instance('FooRepository', Mockery::mock('FooRepository', function ($m) {
+        $this->app->instance('FooRepository', Mockery::mock('FooRepository', function ($m): void {
             $m->shouldReceive('find')->once()->with('123')->andReturn('test');
         }));
 
@@ -75,7 +75,7 @@ class DataRepositoryTest extends TestCase
     #[Test]
     public function it_bails_early_when_finding_null()
     {
-        $this->app->instance('FooRepository', Mockery::mock('FooRepository', function ($m) {
+        $this->app->instance('FooRepository', Mockery::mock('FooRepository', function ($m): void {
             $m->shouldNotReceive('find');
         }));
 
@@ -89,19 +89,19 @@ class DataRepositoryTest extends TestCase
     {
         $this->mockMethodExists();
 
-        $this->app->instance('FooRepository', Mockery::mock('FooRepository', function ($m) {
+        $this->app->instance('FooRepository', Mockery::mock('FooRepository', function ($m): void {
             self::$functions->shouldReceive('method_exists')->with('FooRepository', 'find')->once()->andReturnTrue();
             $m->shouldReceive('find')->once()->with('123')->andReturnNull();
         }));
-        $this->app->instance('WithoutFindMethodRepository', Mockery::mock('WithoutFindMethodRepository', function ($m) {
+        $this->app->instance('WithoutFindMethodRepository', Mockery::mock('WithoutFindMethodRepository', function ($m): void {
             self::$functions->shouldReceive('method_exists')->with('WithoutFindMethodRepository', 'find')->once()->andReturnFalse();
             $m->shouldReceive('find')->never();
         }));
-        $this->app->instance('BarRepository', Mockery::mock('BarRepository', function ($m) {
+        $this->app->instance('BarRepository', Mockery::mock('BarRepository', function ($m): void {
             self::$functions->shouldReceive('method_exists')->with('BarRepository', 'find')->once()->andReturnTrue();
             $m->shouldReceive('find')->once()->with('123')->andReturn('test');
         }));
-        $this->app->instance('BazRepository', Mockery::mock('BazRepository', function ($m) {
+        $this->app->instance('BazRepository', Mockery::mock('BazRepository', function ($m): void {
             self::$functions->shouldReceive('method_exists')->never();
             $m->shouldReceive('find')->never();
         }));

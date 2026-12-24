@@ -52,7 +52,7 @@ trait RendersHttpExceptions
 
     protected function contents()
     {
-        Cascade::hydratedOnce(function ($cascade) {
+        Cascade::hydratedOnce(function ($cascade): void {
             $cascade->set('response_code', $this->getStatusCode());
         });
 

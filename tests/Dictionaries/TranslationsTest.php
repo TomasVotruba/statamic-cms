@@ -17,7 +17,7 @@ class TranslationsTest extends TestCase
 
             $names = require $file;
 
-            array_walk_recursive($names, function ($name, $key) use ($locale, &$invalid) {
+            array_walk_recursive($names, function ($name, $key) use ($locale, &$invalid): void {
                 foreach (preg_split('/[^\p{L}]+/u', $name, -1, PREG_SPLIT_NO_EMPTY) as $word) {
                     $alphabets = preg_match('/\p{sc=Latin}/u', $word)
                         + preg_match('/\p{sc=Cyrillic}/u', $word)

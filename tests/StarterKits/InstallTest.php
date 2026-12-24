@@ -693,7 +693,7 @@ EOT;
 
         $this->assertCount(3, $outpostRequests);
 
-        $outpostRequests->each(function ($pair) {
+        $outpostRequests->each(function ($pair): void {
             $this->assertEquals(['Statamic/3.0.0-testing'], $pair[0]->header('User-Agent'));
         });
     }

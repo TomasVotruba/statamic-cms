@@ -40,7 +40,7 @@ class NavTest extends TestCase
     #[Test]
     public function it_queries_a_nav_by_handle()
     {
-        Nav::make('links')->title('Links')->maxDepth(1)->expectsRoot(false)->tap(function ($nav) {
+        Nav::make('links')->title('Links')->maxDepth(1)->expectsRoot(false)->tap(function ($nav): void {
             $nav->makeTree('en')->save();
         })->save();
         $this->createFooterNav();
@@ -301,7 +301,7 @@ GQL;
         $blueprint = Blueprint::makeFromFields(['foo' => ['type' => 'text']]);
         BlueprintRepository::shouldReceive('find')->with('navigation.footer')->andReturn($blueprint);
 
-        Nav::make('footer')->title('Footer')->collections(['blog'])->maxDepth(3)->expectsRoot(false)->tap(function ($nav) {
+        Nav::make('footer')->title('Footer')->collections(['blog'])->maxDepth(3)->expectsRoot(false)->tap(function ($nav): void {
             $nav->makeTree('en', [
                 [
                     'id' => 'id-one',
@@ -414,7 +414,7 @@ GQL;
         EntryFactory::collection('blog')->id('draft')->slug('draft')->data(['title' => 'Draft'])->published(false)->create();
         EntryFactory::collection('blog')->id('draft-child')->slug('draft-child')->data(['title' => 'Draft Child'])->published(false)->create();
 
-        Nav::make('footer')->title('Footer')->collections(['blog'])->maxDepth(3)->expectsRoot(false)->tap(function ($nav) {
+        Nav::make('footer')->title('Footer')->collections(['blog'])->maxDepth(3)->expectsRoot(false)->tap(function ($nav): void {
             $nav->makeTree('en', [
                 [
                     'id' => 'id-one',
@@ -546,7 +546,7 @@ GQL;
         $blueprint = Blueprint::makeFromFields(['foo' => ['type' => 'text']]);
         BlueprintRepository::shouldReceive('find')->with('navigation.footer')->andReturn($blueprint);
 
-        Nav::make('footer')->title('Footer')->maxDepth(3)->expectsRoot(false)->collections(['blog'])->tap(function ($nav) {
+        Nav::make('footer')->title('Footer')->maxDepth(3)->expectsRoot(false)->collections(['blog'])->tap(function ($nav): void {
             $nav->makeTree('en', [
                 [
                     'id' => 'id-one',

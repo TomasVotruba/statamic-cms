@@ -24,7 +24,7 @@ trait QueriesFilters
                 ];
             })
             ->filter(fn ($filter) => $filter->filterInstance != null)
-            ->each(function ($filter) use ($query) {
+            ->each(function ($filter) use ($query): void {
                 $filter->filterInstance->apply($query, $filter->values);
             })
             ->mapWithKeys(function ($filter, $handle) use (&$values, &$badges) {

@@ -12,7 +12,7 @@ trait PreventsSavingStacheItemsToDisk
     {
         $this->fakeStacheDirectory = Path::tidy($this->fakeStacheDirectory);
 
-        Stache::stores()->each(function ($store) {
+        Stache::stores()->each(function ($store): void {
             $fixturesPath = Str::before($this->fakeStacheDirectory, '/dev-null');
             $storeDirectory = '/'.Path::makeRelative($store->directory());
 

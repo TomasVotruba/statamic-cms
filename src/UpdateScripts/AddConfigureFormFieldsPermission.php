@@ -13,7 +13,7 @@ class AddConfigureFormFieldsPermission extends UpdateScript
 
     public function update()
     {
-        Role::all()->each(function ($role) {
+        Role::all()->each(function ($role): void {
             if ($role->hasPermission('configure fields')) {
                 $role->addPermission('configure form fields');
                 $role->save();

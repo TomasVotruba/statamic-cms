@@ -38,7 +38,7 @@ class GateTest extends TestCase
         // Add a Statamic permission. By adding a custom one it proves
         // that it's not just "core" permissions that will work, but
         // also any permission registered into Statamic.
-        Permission::extend(function () {
+        Permission::extend(function (): void {
             Permission::register('statamic');
         });
 

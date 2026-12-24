@@ -77,7 +77,7 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function assets_can_trigger_url_invalidation()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/page/three',
                 'http://localhost/page/one',
@@ -85,11 +85,11 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $container = tap(Mockery::mock(AssetContainer::class), function ($m) {
+        $container = tap(Mockery::mock(AssetContainer::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('main');
         });
 
-        $asset = tap(Mockery::mock(Asset::class), function ($m) use ($container) {
+        $asset = tap(Mockery::mock(Asset::class), function ($m) use ($container): void {
             $m->shouldReceive('container')->andReturn($container);
         });
 
@@ -116,7 +116,7 @@ class DefaultInvalidatorTest extends TestCase
             'fr' => ['url' => 'http://test.fr', 'locale' => 'fr_FR'],
         ]);
 
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://test.com/page/three',
                 'http://test.com/page/one',
@@ -126,11 +126,11 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $container = tap(Mockery::mock(AssetContainer::class), function ($m) {
+        $container = tap(Mockery::mock(AssetContainer::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('main');
         });
 
-        $asset = tap(Mockery::mock(Asset::class), function ($m) use ($container) {
+        $asset = tap(Mockery::mock(Asset::class), function ($m) use ($container): void {
             $m->shouldReceive('container')->andReturn($container);
         });
 
@@ -152,7 +152,7 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function collection_urls_can_be_invalidated()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/my/test/collection',
                 'http://localhost/blog/three',
@@ -161,7 +161,7 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $collection = tap(Mockery::mock(Collection::class), function ($m) {
+        $collection = tap(Mockery::mock(Collection::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('blog');
             $m->shouldReceive('sites')->andReturn(collect(['en']));
             $m->shouldReceive('absoluteUrl')->with('en')->andReturn('http://localhost/my/test/collection');
@@ -191,7 +191,7 @@ class DefaultInvalidatorTest extends TestCase
             'de' => ['url' => 'http://test.de', 'locale' => 'de_DE'],
         ]);
 
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://test.com/my/test/collection',
                 'http://test.fr/my/test/collection',
@@ -203,7 +203,7 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $collection = tap(Mockery::mock(Collection::class), function ($m) {
+        $collection = tap(Mockery::mock(Collection::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('blog');
             $m->shouldReceive('sites')->andReturn(collect(['en', 'fr']));
 
@@ -233,7 +233,7 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function collection_urls_can_be_invalidated_by_a_tree()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/blog/three',
                 'http://localhost/blog/one',
@@ -241,16 +241,16 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $collection = tap(Mockery::mock(Collection::class), function ($m) {
+        $collection = tap(Mockery::mock(Collection::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('blog');
             $m->shouldReceive('sites')->andReturn(collect(['en']));
         });
 
-        $structure = tap(Mockery::mock(Structure::class), function ($m) use ($collection) {
+        $structure = tap(Mockery::mock(Structure::class), function ($m) use ($collection): void {
             $m->shouldReceive('collection')->andReturn($collection);
         });
 
-        $tree = tap(Mockery::mock(CollectionTree::class), function ($m) use ($collection, $structure) {
+        $tree = tap(Mockery::mock(CollectionTree::class), function ($m) use ($collection, $structure): void {
             $m->shouldReceive('structure')->andReturn($structure);
             $m->shouldReceive('collection')->andReturn($collection);
             $m->shouldReceive('site')->andReturn(Site::default());
@@ -283,7 +283,7 @@ class DefaultInvalidatorTest extends TestCase
             'fr' => ['url' => 'http://test.fr', 'locale' => 'fr_FR'],
         ]);
 
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/blog/three',
                 'http://test.fr/blog/one',
@@ -291,16 +291,16 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $collection = tap(Mockery::mock(Collection::class), function ($m) {
+        $collection = tap(Mockery::mock(Collection::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('blog');
             $m->shouldReceive('sites')->andReturn(collect(['en']));
         });
 
-        $structure = tap(Mockery::mock(Structure::class), function ($m) use ($collection) {
+        $structure = tap(Mockery::mock(Structure::class), function ($m) use ($collection): void {
             $m->shouldReceive('collection')->andReturn($collection);
         });
 
-        $tree = tap(Mockery::mock(CollectionTree::class), function ($m) use ($collection, $structure) {
+        $tree = tap(Mockery::mock(CollectionTree::class), function ($m) use ($collection, $structure): void {
             $m->shouldReceive('structure')->andReturn($structure);
             $m->shouldReceive('collection')->andReturn($collection);
             $m->shouldReceive('site')->andReturn(Site::get('fr'));
@@ -328,19 +328,19 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function moved_entry_urls_can_be_invalidated_by_a_tree()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/parent/child',
                 'http://localhost/blog/one',
             ])->once();
         });
 
-        $movedEntry = tap(Mockery::mock(Entry::class), function ($m) {
+        $movedEntry = tap(Mockery::mock(Entry::class), function ($m): void {
             $m->shouldReceive('isRedirect')->andReturn(false);
             $m->shouldReceive('absoluteUrl')->andReturn('http://localhost/parent/child');
         });
 
-        $redirectEntry = tap(Mockery::mock(Entry::class), function ($m) {
+        $redirectEntry = tap(Mockery::mock(Entry::class), function ($m): void {
             $m->shouldReceive('isRedirect')->andReturn(true);
         });
 
@@ -348,15 +348,15 @@ class DefaultInvalidatorTest extends TestCase
         EntryFacade::shouldReceive('find')->with('redirect')->andReturn($redirectEntry);
         EntryFacade::shouldReceive('find')->with('missing')->andReturnNull();
 
-        $diff = tap(Mockery::mock(CollectionTreeDiff::class), function ($m) {
+        $diff = tap(Mockery::mock(CollectionTreeDiff::class), function ($m): void {
             $m->shouldReceive('ancestryChanged')->andReturn(['child', 'redirect', 'missing']);
         });
 
-        $collection = tap(Mockery::mock(Collection::class), function ($m) {
+        $collection = tap(Mockery::mock(Collection::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('blog');
         });
 
-        $tree = tap(Mockery::mock(CollectionTree::class), function ($m) use ($collection, $diff) {
+        $tree = tap(Mockery::mock(CollectionTree::class), function ($m) use ($collection, $diff): void {
             $m->shouldReceive('collection')->andReturn($collection);
             $m->shouldReceive('site')->andReturn(Site::default());
             $m->shouldReceive('diff')->andReturn($diff);
@@ -378,7 +378,7 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function collection_urls_can_be_invalidated_by_an_entry()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://test.com/my/test/entry',
                 'http://localhost/blog/three',
@@ -389,7 +389,7 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $entry = tap(Mockery::mock(Entry::class), function ($m) {
+        $entry = tap(Mockery::mock(Entry::class), function ($m): void {
             $m->shouldReceive('isRedirect')->andReturn(false);
             $m->shouldReceive('absoluteUrl')->andReturn('http://test.com/my/test/entry');
             $m->shouldReceive('collectionHandle')->andReturn('blog');
@@ -434,7 +434,7 @@ class DefaultInvalidatorTest extends TestCase
             'fr' => ['url' => 'http://test.fr', 'locale' => 'fr_FR'],
         ]);
 
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://test.fr/my/test/entry',
                 'http://test.com/blog/three',
@@ -445,7 +445,7 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $entry = tap(Mockery::mock(Entry::class), function ($m) {
+        $entry = tap(Mockery::mock(Entry::class), function ($m): void {
             $m->shouldReceive('isRedirect')->andReturn(false);
             $m->shouldReceive('absoluteUrl')->andReturn('http://test.fr/my/test/entry');
             $m->shouldReceive('collectionHandle')->andReturn('blog');
@@ -487,7 +487,7 @@ class DefaultInvalidatorTest extends TestCase
     {
         URL::enforceTrailingSlashes();
 
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://test.com/my/test/entry/',
                 'http://localhost/blog/three/',
@@ -496,7 +496,7 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $entry = tap(Mockery::mock(Entry::class), function ($m) {
+        $entry = tap(Mockery::mock(Entry::class), function ($m): void {
             $m->shouldReceive('isRedirect')->andReturn(false);
             $m->shouldReceive('absoluteUrl')->andReturn('http://test.com/my/test/entry/');
             $m->shouldReceive('collectionHandle')->andReturn('blog');
@@ -531,14 +531,14 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function entry_urls_are_not_invalidated_by_an_entry_with_a_redirect()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/blog/one',
                 'http://localhost/blog/two',
             ])->once();
         });
 
-        $entry = tap(Mockery::mock(Entry::class), function ($m) {
+        $entry = tap(Mockery::mock(Entry::class), function ($m): void {
             $m->shouldReceive('isRedirect')->andReturn(true);
             $m->shouldReceive('absoluteUrl')->andReturn('http://test.com/my/test/entry');
             $m->shouldReceive('collectionHandle')->andReturn('blog');
@@ -572,7 +572,7 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function old_entry_url_is_invalidated_when_the_slug_changes()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/blog/new-slug',
                 'http://localhost/blog/old-slug',
@@ -580,7 +580,7 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $entry = tap(Mockery::mock(Entry::class), function ($m) {
+        $entry = tap(Mockery::mock(Entry::class), function ($m): void {
             $m->shouldReceive('isRedirect')->andReturn(false);
             $m->shouldReceive('absoluteUrl')->andReturn('http://localhost/blog/new-slug');
             $m->shouldReceive('collectionHandle')->andReturn('blog');
@@ -606,13 +606,13 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function old_entry_url_is_not_invalidated_when_the_slug_is_unchanged()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/blog/my-slug',
             ])->once();
         });
 
-        $entry = tap(Mockery::mock(Entry::class), function ($m) {
+        $entry = tap(Mockery::mock(Entry::class), function ($m): void {
             $m->shouldReceive('isRedirect')->andReturn(false);
             $m->shouldReceive('absoluteUrl')->andReturn('http://localhost/blog/my-slug');
             $m->shouldReceive('collectionHandle')->andReturn('blog');
@@ -637,7 +637,7 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function old_entry_url_is_invalidated_when_a_non_slug_route_field_changes()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/2025/my-post',
                 'http://localhost/2024/my-post',
@@ -645,7 +645,7 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $entry = tap(Mockery::mock(Entry::class), function ($m) {
+        $entry = tap(Mockery::mock(Entry::class), function ($m): void {
             $m->shouldReceive('isRedirect')->andReturn(false);
             $m->shouldReceive('absoluteUrl')->andReturn('http://localhost/2025/my-post');
             $m->shouldReceive('collectionHandle')->andReturn('blog');
@@ -674,7 +674,7 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function old_entry_url_is_built_from_the_sites_absolute_url_not_its_configured_url()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://example.test/blog/new-slug',
                 'http://example.test/blog/old-slug',
@@ -682,14 +682,14 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $site = tap(Mockery::mock(SiteModel::class), function ($m) {
+        $site = tap(Mockery::mock(SiteModel::class), function ($m): void {
             // Configured url() is relative, as it is on a default install.
             // absoluteUrl() must be used to build a comparable/cacheable URL.
             $m->shouldReceive('url')->andReturn('/');
             $m->shouldReceive('absoluteUrl')->andReturn('http://example.test');
         });
 
-        $entry = tap(Mockery::mock(Entry::class), function ($m) use ($site) {
+        $entry = tap(Mockery::mock(Entry::class), function ($m) use ($site): void {
             $m->shouldReceive('isRedirect')->andReturn(false);
             $m->shouldReceive('absoluteUrl')->andReturn('http://example.test/blog/new-slug');
             $m->shouldReceive('collectionHandle')->andReturn('blog');
@@ -715,13 +715,13 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function old_entry_url_is_not_invalidated_when_a_dirty_route_field_reconstructs_to_the_same_url()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/2025/my-post',
             ])->once();
         });
 
-        $entry = tap(Mockery::mock(Entry::class), function ($m) {
+        $entry = tap(Mockery::mock(Entry::class), function ($m): void {
             $m->shouldReceive('isRedirect')->andReturn(false);
             $m->shouldReceive('absoluteUrl')->andReturn('http://localhost/2025/my-post');
             $m->shouldReceive('collectionHandle')->andReturn('blog');
@@ -750,7 +750,7 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function old_entry_url_is_rebuilt_from_originals_of_all_dirty_route_fields()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/2025/new-post',
                 'http://localhost/2024/old-post',
@@ -758,7 +758,7 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $entry = tap(Mockery::mock(Entry::class), function ($m) {
+        $entry = tap(Mockery::mock(Entry::class), function ($m): void {
             $m->shouldReceive('isRedirect')->andReturn(false);
             $m->shouldReceive('absoluteUrl')->andReturn('http://localhost/2025/new-post');
             $m->shouldReceive('collectionHandle')->andReturn('blog');
@@ -787,7 +787,7 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function taxonomy_urls_can_be_invalidated()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/my/test/term',
                 'http://localhost/my/collection/tags/term',
@@ -801,13 +801,13 @@ class DefaultInvalidatorTest extends TestCase
 
         $collection = Mockery::mock(Collection::class);
 
-        $taxonomy = tap(Mockery::mock(Taxonomy::class), function ($m) use ($collection) {
+        $taxonomy = tap(Mockery::mock(Taxonomy::class), function ($m) use ($collection): void {
             $m->shouldReceive('collections')->andReturn(collect([$collection]));
         });
 
         $term = Mockery::mock(Term::class);
 
-        $localized = tap(Mockery::mock(LocalizedTerm::class), function ($m) use ($term, $taxonomy) {
+        $localized = tap(Mockery::mock(LocalizedTerm::class), function ($m) use ($term, $taxonomy): void {
             $m->shouldReceive('term')->andReturn($term);
             $m->shouldReceive('taxonomyHandle')->andReturn('tags');
             $m->shouldReceive('taxonomy')->andReturn($taxonomy);
@@ -847,7 +847,7 @@ class DefaultInvalidatorTest extends TestCase
             'fr' => ['url' => 'http://test.fr', 'locale' => 'fr_FR'],
         ]);
 
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://test.fr/my/test/term',
                 'http://test.fr/my/collection/tags/term',
@@ -861,13 +861,13 @@ class DefaultInvalidatorTest extends TestCase
 
         $collection = Mockery::mock(Collection::class);
 
-        $taxonomy = tap(Mockery::mock(Taxonomy::class), function ($m) use ($collection) {
+        $taxonomy = tap(Mockery::mock(Taxonomy::class), function ($m) use ($collection): void {
             $m->shouldReceive('collections')->andReturn(collect([$collection]));
         });
 
         $term = Mockery::mock(Term::class);
 
-        $localized = tap(Mockery::mock(LocalizedTerm::class), function ($m) use ($term, $taxonomy) {
+        $localized = tap(Mockery::mock(LocalizedTerm::class), function ($m) use ($term, $taxonomy): void {
             $m->shouldReceive('term')->andReturn($term);
             $m->shouldReceive('taxonomyHandle')->andReturn('tags');
             $m->shouldReceive('taxonomy')->andReturn($taxonomy);
@@ -902,7 +902,7 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function navigation_urls_can_be_invalidated()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/three',
                 'http://localhost/one',
@@ -912,7 +912,7 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $nav = tap(Mockery::mock(Nav::class), function ($m) {
+        $nav = tap(Mockery::mock(Nav::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('links');
             $m->shouldReceive('sites')->andReturn(collect(['en']));
             $m->shouldReceive('toAugmentedCollection')
@@ -949,7 +949,7 @@ class DefaultInvalidatorTest extends TestCase
             'de' => ['url' => 'http://test.de', 'locale' => 'de_DE'],
         ]);
 
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://test.com/three',
                 'http://test.com/one',
@@ -963,7 +963,7 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $nav = tap(Mockery::mock(Nav::class), function ($m) {
+        $nav = tap(Mockery::mock(Nav::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('links');
             $m->shouldReceive('sites')->andReturn(collect(['en', 'fr']));
             $m->shouldReceive('toAugmentedCollection')
@@ -999,14 +999,14 @@ class DefaultInvalidatorTest extends TestCase
             'fr' => ['url' => '/fr/', 'locale' => 'fr_FR'],
         ]);
 
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/de/*',
                 'http://localhost/fr/*',
             ])->once();
         });
 
-        $nav = tap(Mockery::mock(Nav::class), function ($m) {
+        $nav = tap(Mockery::mock(Nav::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('links');
             $m->shouldReceive('sites')->andReturn(collect(['de', 'fr']));
             $m->shouldReceive('toAugmentedCollection')->andReturn(collect());
@@ -1026,14 +1026,14 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function absolute_navigation_urls_are_tidied()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/de/*',
                 'http://localhost/fr',
             ])->once();
         });
 
-        $nav = tap(Mockery::mock(Nav::class), function ($m) {
+        $nav = tap(Mockery::mock(Nav::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('links');
             $m->shouldReceive('sites')->andReturn(collect(['en']));
             $m->shouldReceive('toAugmentedCollection')->andReturn(collect());
@@ -1072,7 +1072,7 @@ class DefaultInvalidatorTest extends TestCase
             $this->assertTrue($cacher->hasCachedPage($cachedRequest));
         }
 
-        $nav = tap(Mockery::mock(Nav::class), function ($m) {
+        $nav = tap(Mockery::mock(Nav::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('links');
             $m->shouldReceive('sites')->andReturn(collect(['en']));
             $m->shouldReceive('toAugmentedCollection')->andReturn(collect());
@@ -1112,7 +1112,7 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function navigation_urls_can_be_invalidated_by_a_tree()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/three',
                 'http://localhost/one',
@@ -1122,7 +1122,7 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $nav = tap(Mockery::mock(Nav::class), function ($m) {
+        $nav = tap(Mockery::mock(Nav::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('links');
             $m->shouldReceive('toAugmentedCollection')
                 ->andReturn(collect([
@@ -1131,7 +1131,7 @@ class DefaultInvalidatorTest extends TestCase
                 ]));
         });
 
-        $tree = tap(Mockery::mock(NavTree::class), function ($m) use ($nav) {
+        $tree = tap(Mockery::mock(NavTree::class), function ($m) use ($nav): void {
             $m->shouldReceive('structure')->andReturn($nav);
             $m->shouldReceive('site')->andReturn(Site::default());
         });
@@ -1162,7 +1162,7 @@ class DefaultInvalidatorTest extends TestCase
             'fr' => ['url' => 'http://test.fr', 'locale' => 'fr_FR'],
         ]);
 
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://test.com/three',
                 'http://test.fr/one',
@@ -1172,7 +1172,7 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $nav = tap(Mockery::mock(Nav::class), function ($m) {
+        $nav = tap(Mockery::mock(Nav::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('links');
             $m->shouldReceive('toAugmentedCollection')
                 ->andReturn(collect([
@@ -1181,7 +1181,7 @@ class DefaultInvalidatorTest extends TestCase
                 ]));
         });
 
-        $tree = tap(Mockery::mock(NavTree::class), function ($m) use ($nav) {
+        $tree = tap(Mockery::mock(NavTree::class), function ($m) use ($nav): void {
             $m->shouldReceive('structure')->andReturn($nav);
             $m->shouldReceive('site')->andReturn(Site::get('fr'));
         });
@@ -1207,7 +1207,7 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function globals_urls_can_be_invalidated()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/three',
                 'http://localhost/one',
@@ -1217,11 +1217,11 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $set = tap(Mockery::mock(GlobalSet::class), function ($m) {
+        $set = tap(Mockery::mock(GlobalSet::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('social');
         });
 
-        $variables = tap(Mockery::mock(Variables::class), function ($m) use ($set) {
+        $variables = tap(Mockery::mock(Variables::class), function ($m) use ($set): void {
             $m->shouldReceive('globalSet')->andReturn($set);
             $m->shouldReceive('site')->andReturn(Site::default());
             $m->shouldReceive('toAugmentedCollection')
@@ -1257,7 +1257,7 @@ class DefaultInvalidatorTest extends TestCase
             'fr' => ['url' => 'http://test.fr', 'locale' => 'fr_FR'],
         ]);
 
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://test.com/three',
                 'http://test.fr/one',
@@ -1267,11 +1267,11 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $set = tap(Mockery::mock(GlobalSet::class), function ($m) {
+        $set = tap(Mockery::mock(GlobalSet::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('social');
         });
 
-        $variables = tap(Mockery::mock(Variables::class), function ($m) use ($set) {
+        $variables = tap(Mockery::mock(Variables::class), function ($m) use ($set): void {
             $m->shouldReceive('globalSet')->andReturn($set);
             $m->shouldReceive('site')->andReturn(Site::get('fr'));
             $m->shouldReceive('toAugmentedCollection')
@@ -1302,7 +1302,7 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function form_urls_can_be_invalidated()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://localhost/three',
                 'http://localhost/one',
@@ -1310,7 +1310,7 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $form = tap(Mockery::mock(Form::class), function ($m) {
+        $form = tap(Mockery::mock(Form::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('newsletter');
         });
 
@@ -1337,7 +1337,7 @@ class DefaultInvalidatorTest extends TestCase
             'fr' => ['url' => 'http://test.fr', 'locale' => 'fr_FR'],
         ]);
 
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->with([
                 'http://test.com/three',
                 'http://test.com/one',
@@ -1347,7 +1347,7 @@ class DefaultInvalidatorTest extends TestCase
             ])->once();
         });
 
-        $form = tap(Mockery::mock(Form::class), function ($m) {
+        $form = tap(Mockery::mock(Form::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('newsletter');
         });
 
@@ -1369,7 +1369,7 @@ class DefaultInvalidatorTest extends TestCase
     #[Test]
     public function it_doesnt_recache_when_background_recache_token_is_disabled()
     {
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('refreshUrls')->never();
             $cacher->shouldReceive('invalidateUrls')->once()->with([
                 'http://localhost/blog/one',
@@ -1377,7 +1377,7 @@ class DefaultInvalidatorTest extends TestCase
             ]);
         });
 
-        $entry = tap(Mockery::mock(Entry::class), function ($m) {
+        $entry = tap(Mockery::mock(Entry::class), function ($m): void {
             $m->shouldReceive('isRedirect')->andReturn(true);
             $m->shouldReceive('absoluteUrl')->andReturn('http://test.com/my/test/entry');
             $m->shouldReceive('collectionHandle')->andReturn('blog');
@@ -1411,7 +1411,7 @@ class DefaultInvalidatorTest extends TestCase
     {
         config()->set('statamic.static_caching.background_recache', true);
 
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->never();
             $cacher->shouldReceive('refreshUrls')->once()->with([
                 'http://localhost/blog/one',
@@ -1419,7 +1419,7 @@ class DefaultInvalidatorTest extends TestCase
             ]);
         });
 
-        $entry = tap(Mockery::mock(Entry::class), function ($m) {
+        $entry = tap(Mockery::mock(Entry::class), function ($m): void {
             $m->shouldReceive('isRedirect')->andReturn(true);
             $m->shouldReceive('absoluteUrl')->andReturn('http://test.com/my/test/entry');
             $m->shouldReceive('collectionHandle')->andReturn('blog');
@@ -1453,7 +1453,7 @@ class DefaultInvalidatorTest extends TestCase
     {
         config()->set('statamic.static_caching.background_recache', true);
 
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('invalidateUrls')->once()->with([
                 'http://localhost/blog/old-slug',
                 'http://localhost/blog/old-slug/*',
@@ -1463,7 +1463,7 @@ class DefaultInvalidatorTest extends TestCase
             ]);
         });
 
-        $entry = tap(Mockery::mock(Entry::class), function ($m) {
+        $entry = tap(Mockery::mock(Entry::class), function ($m): void {
             $m->shouldReceive('isRedirect')->andReturn(false);
             $m->shouldReceive('absoluteUrl')->andReturn('http://localhost/blog/new-slug');
             $m->shouldReceive('collectionHandle')->andReturn('blog');
@@ -1491,7 +1491,7 @@ class DefaultInvalidatorTest extends TestCase
     {
         config()->set('statamic.static_caching.background_recache', true);
 
-        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher) {
+        $cacher = tap(Mockery::mock(Cacher::class), function ($cacher): void {
             $cacher->shouldReceive('refreshUrls')->never();
             $cacher->shouldReceive('invalidateUrls')->once()->with([
                 'http://localhost/custom',

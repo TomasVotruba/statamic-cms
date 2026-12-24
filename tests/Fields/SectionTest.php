@@ -39,7 +39,7 @@ class SectionTest extends TestCase
     public function it_gets_fields()
     {
         $section = new Section([]);
-        tap($section->fields(), function ($fields) {
+        tap($section->fields(), function ($fields): void {
             $this->assertInstanceOf(Fields::class, $fields);
             $this->assertCount(0, $fields->all());
         });
@@ -64,9 +64,9 @@ class SectionTest extends TestCase
             ],
         ]);
 
-        tap($section->fields(), function ($fields) {
+        tap($section->fields(), function ($fields): void {
             $this->assertInstanceOf(Fields::class, $fields);
-            tap($fields->all(), function ($items) {
+            tap($fields->all(), function ($items): void {
                 $this->assertCount(2, $items->all());
                 $this->assertEveryItemIsInstanceOf(Field::class, $items);
                 $this->assertEquals(['one', 'two'], $items->map->handle()->values()->all());

@@ -564,7 +564,7 @@ class AssetContainerTest extends TestCase
         ]));
 
         $cacheHits = 0;
-        Event::listen(CacheHit::class, function ($event) use (&$cacheHits, $cacheKey) {
+        Event::listen(CacheHit::class, function ($event) use (&$cacheHits, $cacheKey): void {
             if ($event->key === $cacheKey) {
                 $cacheHits++;
             }
@@ -593,7 +593,7 @@ class AssetContainerTest extends TestCase
         ]));
 
         $cacheHits = 0;
-        Event::listen(CacheHit::class, function ($event) use (&$cacheHits, $cacheKey) {
+        Event::listen(CacheHit::class, function ($event) use (&$cacheHits, $cacheKey): void {
             if ($event->key === $cacheKey) {
                 $cacheHits++;
             }
@@ -692,7 +692,7 @@ class AssetContainerTest extends TestCase
         ]));
 
         $cacheHits = 0;
-        Event::listen(CacheHit::class, function ($event) use (&$cacheHits, $cacheKey) {
+        Event::listen(CacheHit::class, function ($event) use (&$cacheHits, $cacheKey): void {
             if ($event->key === $cacheKey) {
                 $cacheHits++;
             }
@@ -726,7 +726,7 @@ class AssetContainerTest extends TestCase
         ]));
 
         $cacheHits = 0;
-        Event::listen(CacheHit::class, function ($event) use (&$cacheHits, $cacheKey) {
+        Event::listen(CacheHit::class, function ($event) use (&$cacheHits, $cacheKey): void {
             if ($event->key === $cacheKey) {
                 $cacheHits++;
             }
@@ -808,7 +808,7 @@ class AssetContainerTest extends TestCase
     {
         $container = $this->containerWithDisk();
 
-        tap($container->asset('a.txt'), function ($asset) {
+        tap($container->asset('a.txt'), function ($asset): void {
             $this->assertInstanceOf(AssetContract::class, $asset);
             $this->assertEquals('File A', $asset->get('title'));
         });
@@ -858,13 +858,13 @@ class AssetContainerTest extends TestCase
     #[Test]
     public function it_gets_assets_in_a_folder()
     {
-        tap($this->containerWithDisk()->assets('/'), function ($assets) {
+        tap($this->containerWithDisk()->assets('/'), function ($assets): void {
             $this->assertInstanceOf(Collection::class, $assets);
             $this->assertCount(2, $assets);
             $this->assertEveryItemIsInstanceOf(Asset::class, $assets);
         });
 
-        tap($this->containerWithDisk()->assets('nested'), function ($assets) {
+        tap($this->containerWithDisk()->assets('nested'), function ($assets): void {
             $this->assertInstanceOf(Collection::class, $assets);
             $this->assertCount(2, $assets);
             $this->assertEveryItemIsInstanceOf(Asset::class, $assets);
@@ -874,13 +874,13 @@ class AssetContainerTest extends TestCase
     #[Test]
     public function it_gets_assets_in_a_folder_recursively()
     {
-        tap($this->containerWithDisk()->assets('/', true), function ($assets) {
+        tap($this->containerWithDisk()->assets('/', true), function ($assets): void {
             $this->assertInstanceOf(Collection::class, $assets);
             $this->assertCount(6, $assets);
             $this->assertEveryItemIsInstanceOf(Asset::class, $assets);
         });
 
-        tap($this->containerWithDisk()->assets('nested', true), function ($assets) {
+        tap($this->containerWithDisk()->assets('nested', true), function ($assets): void {
             $this->assertInstanceOf(Collection::class, $assets);
             $this->assertCount(4, $assets);
             $this->assertEveryItemIsInstanceOf(Asset::class, $assets);
@@ -894,7 +894,7 @@ class AssetContainerTest extends TestCase
     #[Test]
     public function it_doesnt_get_kebab_case_folder_assets_when_querying_snake_case_folder()
     {
-        tap($this->containerWithDisk('snake-kebab')->assets('foo_bar', true), function ($assets) {
+        tap($this->containerWithDisk('snake-kebab')->assets('foo_bar', true), function ($assets): void {
             $this->assertCount(1, $assets);
             $this->assertEquals('foo_bar/alfa.txt', $assets->first()->path());
         });
@@ -923,14 +923,14 @@ class AssetContainerTest extends TestCase
             $container->disk()->put($path, 'test');
         }
 
-        tap($container->assets('0'), function ($assets) {
+        tap($container->assets('0'), function ($assets): void {
             $this->assertInstanceOf(Collection::class, $assets);
             $this->assertEquals([
                 '0/a.txt', '0/b.txt',
             ], $assets->map->path()->values()->all());
         });
 
-        tap($container->assets('0', true), function ($assets) {
+        tap($container->assets('0', true), function ($assets): void {
             $this->assertInstanceOf(Collection::class, $assets);
             $this->assertEquals([
                 '0/a.txt', '0/b.txt',
@@ -964,7 +964,7 @@ class AssetContainerTest extends TestCase
             $container->disk()->put($path, 'test');
         }
 
-        tap($container->assets('test/cat'), function ($assets) {
+        tap($container->assets('test/cat'), function ($assets): void {
             $this->assertInstanceOf(Collection::class, $assets);
             $this->assertEquals([
                 'test/cat/siamese.jpg',
@@ -972,7 +972,7 @@ class AssetContainerTest extends TestCase
             ], $assets->map->path()->values()->all());
         });
 
-        tap($container->assets('test/cat', true), function ($assets) {
+        tap($container->assets('test/cat', true), function ($assets): void {
             $this->assertInstanceOf(Collection::class, $assets);
             $this->assertEquals([
                 'test/cat/cartoon/cheshire.jpg',
@@ -1024,7 +1024,7 @@ class AssetContainerTest extends TestCase
         $this->assertCount($expectedAugmented->count(), $array);
 
         collect($array)
-            ->each(function ($value, $key) use ($container) {
+            ->each(function ($value, $key) use ($container): void {
                 $expected = $container->{$key};
                 $expected = $expected instanceof Arrayable ? $expected->toArray() : $expected;
                 $this->assertEquals($expected, $value);

@@ -926,7 +926,7 @@ class FieldsetTest extends TestCase
         $this->assertEquals($fieldset, $return);
         $this->assertTrue($fieldset->hasField('three'));
 
-        tap($fieldset->fields()->all(), function ($items) {
+        tap($fieldset->fields()->all(), function ($items): void {
             $this->assertCount(3, $items);
             $this->assertEveryItemIsInstanceOf(Field::class, $items);
             $this->assertEquals(['three', 'one', 'two'], $items->map->handle()->values()->all());

@@ -170,12 +170,12 @@ class ValueTest extends TestCase
 
         $fieldtype->setField(new Field('search_engine_url', ['default' => 'https://google.com']));
 
-        tap(new Value(null, null, $fieldtype), function ($value) {
+        tap(new Value(null, null, $fieldtype), function ($value): void {
             $this->assertNull($value->raw());
             $this->assertEquals('https://google.com!', $value->value());
         });
 
-        tap(new Value('foo', null, $fieldtype), function ($value) {
+        tap(new Value('foo', null, $fieldtype), function ($value): void {
             $this->assertEquals('foo', $value->raw());
             $this->assertEquals('foo!', $value->value());
         });
@@ -194,7 +194,7 @@ class ValueTest extends TestCase
 
         $fieldtype->setField(new Field('the_handle', ['default' => true]));
 
-        tap(new Value(false, null, $fieldtype), function ($value) {
+        tap(new Value(false, null, $fieldtype), function ($value): void {
             $this->assertSame(false, $value->value());
         });
     }
@@ -212,7 +212,7 @@ class ValueTest extends TestCase
 
         $fieldtype->setField(new Field('the_handle', ['default' => false]));
 
-        tap(new Value(null, null, $fieldtype), function ($value) {
+        tap(new Value(null, null, $fieldtype), function ($value): void {
             $this->assertSame(false, $value->value());
         });
     }

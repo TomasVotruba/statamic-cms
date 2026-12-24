@@ -109,7 +109,7 @@ class EntriesStoreTest extends TestCase
     {
         $dir = Path::tidy($this->directory);
 
-        tap($this->parent->store('alphabetical'), function ($store) use ($dir) {
+        tap($this->parent->store('alphabetical'), function ($store) use ($dir): void {
             $files = Traverser::filter([$store, 'getItemFilter'])->traverse($store);
 
             $this->assertEquals(collect([
@@ -119,7 +119,7 @@ class EntriesStoreTest extends TestCase
             ])->sort()->values()->all(), $files->keys()->sort()->values()->all());
         });
 
-        tap($this->parent->store('blog'), function ($store) use ($dir) {
+        tap($this->parent->store('blog'), function ($store) use ($dir): void {
             $files = Traverser::filter([$store, 'getItemFilter'])->traverse($store);
 
             $this->assertEquals(collect([
@@ -128,7 +128,7 @@ class EntriesStoreTest extends TestCase
             ])->sort()->values()->all(), $files->keys()->sort()->values()->all());
         });
 
-        tap($this->parent->store('numeric'), function ($store) use ($dir) {
+        tap($this->parent->store('numeric'), function ($store) use ($dir): void {
             $files = Traverser::filter([$store, 'getItemFilter'])->traverse($store);
 
             $this->assertEquals(collect([
@@ -138,7 +138,7 @@ class EntriesStoreTest extends TestCase
             ])->sort()->values()->all(), $files->keys()->sort()->values()->all());
         });
 
-        tap($this->parent->store('pages'), function ($store) use ($dir) {
+        tap($this->parent->store('pages'), function ($store) use ($dir): void {
             $files = Traverser::filter([$store, 'getItemFilter'])->traverse($store);
 
             $this->assertEquals(collect([

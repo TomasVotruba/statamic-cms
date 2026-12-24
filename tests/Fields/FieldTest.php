@@ -611,7 +611,7 @@ class FieldTest extends TestCase
 
         $field = (new Field('test', ['type' => 'fieldtype']))->setValue('foo');
 
-        tap($field->augment(), function ($augmented) use ($field, $fieldtype) {
+        tap($field->augment(), function ($augmented) use ($field, $fieldtype): void {
             $this->assertNotSame($field, $augmented);
             $value = $augmented->value();
             $this->assertInstanceOf(Value::class, $value);
@@ -621,7 +621,7 @@ class FieldTest extends TestCase
             $this->assertEquals('foo augmented', $value->value());
         });
 
-        tap($field->shallowAugment(), function ($augmented) use ($field, $fieldtype) {
+        tap($field->shallowAugment(), function ($augmented) use ($field, $fieldtype): void {
             $this->assertNotSame($field, $augmented);
             $value = $augmented->value();
             $this->assertInstanceOf(Value::class, $value);

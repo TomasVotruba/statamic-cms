@@ -119,16 +119,16 @@ class UsersController extends CpController
             return Search::index('users')->ensureExists()->search($search);
         }
 
-        $query->where(function ($query) use ($search) {
+        $query->where(function ($query) use ($search): void {
             $query
                 ->where('email', 'like', '%'.$search.'%')
-                ->when(User::blueprint()->hasField('first_name'), function ($query) use ($search) {
+                ->when(User::blueprint()->hasField('first_name'), function ($query) use ($search): void {
                     foreach (explode(' ', $search) as $word) {
                         $query
                             ->orWhere('first_name', 'like', '%'.$word.'%')
                             ->orWhere('last_name', 'like', '%'.$word.'%');
                     }
-                }, function ($query) use ($search) {
+                }, function ($query) use ($search): void {
                     $query->orWhere('name', 'like', '%'.$search.'%');
                 });
         });

@@ -77,7 +77,7 @@ class EntryRepositoryTest extends TestCase
         $store = $this->stache->store('entries')->store('alphabetical');
 
         $store->index('title')->load();
-        (function () {
+        (function (): void {
             $this->paths = $this->paths()->forget('alphabetical-bravo');
         })->call($store);
 
@@ -89,7 +89,7 @@ class EntryRepositoryTest extends TestCase
     #[Test]
     public function it_gets_entries_from_a_collection()
     {
-        tap($this->repo->whereCollection('alphabetical'), function ($entries) {
+        tap($this->repo->whereCollection('alphabetical'), function ($entries): void {
             $this->assertInstanceOf(EntryCollection::class, $entries);
             $this->assertCount(3, $entries);
             $this->assertEveryItemIsInstanceOf(Entry::class, $entries);
@@ -98,7 +98,7 @@ class EntryRepositoryTest extends TestCase
             });
         });
 
-        tap($this->repo->whereCollection('blog'), function ($entries) {
+        tap($this->repo->whereCollection('blog'), function ($entries): void {
             $this->assertInstanceOf(EntryCollection::class, $entries);
             $this->assertCount(2, $entries);
             $this->assertEveryItemIsInstanceOf(Entry::class, $entries);
@@ -107,7 +107,7 @@ class EntryRepositoryTest extends TestCase
             });
         });
 
-        tap($this->repo->whereCollection('numeric'), function ($entries) {
+        tap($this->repo->whereCollection('numeric'), function ($entries): void {
             $this->assertInstanceOf(EntryCollection::class, $entries);
             $this->assertCount(3, $entries);
             $this->assertEveryItemIsInstanceOf(Entry::class, $entries);
@@ -116,7 +116,7 @@ class EntryRepositoryTest extends TestCase
             });
         });
 
-        tap($this->repo->whereCollection('pages'), function ($entries) {
+        tap($this->repo->whereCollection('pages'), function ($entries): void {
             $this->assertInstanceOf(EntryCollection::class, $entries);
             $this->assertCount(6, $entries);
             $this->assertEveryItemIsInstanceOf(Entry::class, $entries);

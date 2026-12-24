@@ -30,7 +30,7 @@ class ServiceProviderTest extends TestCase
         Cache::put($idIndexCacheKey, ['alfa' => 'alfa.md']);
 
         $hits = collect();
-        Event::listen(CacheHit::class, function ($event) use (&$hits) {
+        Event::listen(CacheHit::class, function ($event) use (&$hits): void {
             $hits->push($event->key);
         });
 
@@ -100,7 +100,7 @@ class ServiceProviderTest extends TestCase
         Cache::put($pathsCacheKey, ['foo', 'bar']);
 
         $hits = 0;
-        Event::listen(CacheHit::class, function ($event) use (&$hits, $pathsCacheKey) {
+        Event::listen(CacheHit::class, function ($event) use (&$hits, $pathsCacheKey): void {
             if ($event->key === $pathsCacheKey) {
                 $hits++;
             }

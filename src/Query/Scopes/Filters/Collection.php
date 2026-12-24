@@ -63,7 +63,7 @@ class Collection extends Filter
     {
         $user = User::current();
 
-        collect($collections)->each(function (string $collectionHandle) use ($user) {
+        collect($collections)->each(function (string $collectionHandle) use ($user): void {
             $collection = Facades\Collection::findByHandle($collectionHandle);
 
             throw_if(

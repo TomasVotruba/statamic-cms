@@ -219,7 +219,7 @@ class GlobalDebugManager
             self::releaseAllRuntimeLocks();
             self::loadRuntimeBreakpoints();
 
-            app()->terminating(function () {
+            app()->terminating(function (): void {
                 self::writeTimings();
             });
         }

@@ -267,10 +267,10 @@ class AssetQueryBuilderTest extends TestCase
     public function assets_are_found_using_nested_where()
     {
         $assets = $this->container->queryAssets()
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->where('filename', 'a');
             })
-            ->orWhere(function ($query) {
+            ->orWhere(function ($query): void {
                 $query->where('filename', 'c')->orWhere('filename', 'd');
             })
             ->orWhere('filename', 'f')
@@ -284,10 +284,10 @@ class AssetQueryBuilderTest extends TestCase
     public function assets_are_found_using_nested_where_in()
     {
         $assets = $this->container->queryAssets()
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->whereIn('filename', ['a', 'b']);
             })
-            ->orWhere(function ($query) {
+            ->orWhere(function ($query): void {
                 $query->whereIn('filename', ['a', 'd'])
                     ->orWhereIn('extension', ['txt']);
             })
@@ -581,14 +581,14 @@ class AssetQueryBuilderTest extends TestCase
     #[Test]
     public function it_can_get_assets_using_when()
     {
-        $assets = $this->container->queryAssets()->when(true, function ($query) {
+        $assets = $this->container->queryAssets()->when(true, function ($query): void {
             $query->where('filename', 'a');
         })->get();
 
         $this->assertCount(1, $assets);
         $this->assertEquals(['a'], $assets->map->filename()->all());
 
-        $assets = $this->container->queryAssets()->when(false, function ($query) {
+        $assets = $this->container->queryAssets()->when(false, function ($query): void {
             $query->where('filename', 'a');
         })->get();
 
@@ -599,14 +599,14 @@ class AssetQueryBuilderTest extends TestCase
     #[Test]
     public function it_can_get_assets_using_unless()
     {
-        $assets = $this->container->queryAssets()->unless(true, function ($query) {
+        $assets = $this->container->queryAssets()->unless(true, function ($query): void {
             $query->where('filename', 'a');
         })->get();
 
         $this->assertCount(6, $assets);
         $this->assertEquals(['a', 'b', 'c', 'd', 'e', 'f'], $assets->map->filename()->all());
 
-        $assets = $this->container->queryAssets()->unless(false, function ($query) {
+        $assets = $this->container->queryAssets()->unless(false, function ($query): void {
             $query->where('filename', 'a');
         })->get();
 
@@ -617,7 +617,7 @@ class AssetQueryBuilderTest extends TestCase
     #[Test]
     public function it_can_get_assets_using_tap()
     {
-        $assets = $this->container->queryAssets()->tap(function ($query) {
+        $assets = $this->container->queryAssets()->tap(function ($query): void {
             $query->where('filename', 'a');
         })->get();
 

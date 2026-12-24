@@ -462,7 +462,7 @@ class ApplicationCacherTest extends TestCase
         $cache->forever('static-cache:'.md5('http://another.com').'.urls', $urls);
 
         $writes = [];
-        Event::listen(KeyWritten::class, function ($event) use (&$writes) {
+        Event::listen(KeyWritten::class, function ($event) use (&$writes): void {
             $writes[] = $event->key;
         });
 
@@ -538,7 +538,7 @@ class ApplicationCacherTest extends TestCase
             }
 
             $events = [];
-            Event::listen(UrlInvalidated::class, function ($event) use (&$events) {
+            Event::listen(UrlInvalidated::class, function ($event) use (&$events): void {
                 $events[] = $event->url;
             });
 
@@ -556,7 +556,7 @@ class ApplicationCacherTest extends TestCase
         $batched = $run(fn ($cacher) => $cacher->invalidateUrls($invalidate));
 
         // How invalidateUrls() behaved before it was batched.
-        $single = $run(fn ($cacher) => (function () use ($invalidate) {
+        $single = $run(fn ($cacher) => (function () use ($invalidate): void {
             foreach ($invalidate as $url) {
                 Str::contains($url, '*')
                     ? $this->invalidateWildcardUrl($url)
@@ -679,7 +679,7 @@ class ApplicationCacherTest extends TestCase
         $cacher = new ApplicationCacher(new CacheRepository($store), ['base_url' => 'http://example.com']);
         $request = Request::create('http://example.com/about');
 
-        $visit = function (string $content) use ($cacher, $request) {
+        $visit = function (string $content) use ($cacher, $request): void {
             $cacher->cachePage($request, $content);
             event(new ResponsePrepared($request, response($content)));
         };

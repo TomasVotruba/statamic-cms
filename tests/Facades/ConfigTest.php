@@ -70,7 +70,7 @@ class ConfigTest extends TestCase
     {
         $this->fakeSiteConfig();
 
-        tap(Config::getSite('en'), function ($site) {
+        tap(Config::getSite('en'), function ($site): void {
             $this->assertInstanceOf(Site::class, $site);
             $this->assertEquals('en', $site->handle());
         });

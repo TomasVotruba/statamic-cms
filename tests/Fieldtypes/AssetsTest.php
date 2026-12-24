@@ -275,7 +275,7 @@ class AssetsTest extends TestCase
         $this->actingAs(tap(\Statamic\Facades\User::make()->assignRole('test'))->save());
 
         $checks = 0;
-        \Illuminate\Support\Facades\Gate::after(function () use (&$checks) {
+        \Illuminate\Support\Facades\Gate::after(function () use (&$checks): void {
             $checks++;
         });
 

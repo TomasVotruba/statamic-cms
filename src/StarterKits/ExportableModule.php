@@ -121,7 +121,7 @@ class ExportableModule extends Module
         $this
             ->exportPaths()
             ->reject(fn ($path) => $this->files->exists(base_path($path)))
-            ->each(function ($path) {
+            ->each(function ($path): void {
                 throw new StarterKitException("Cannot export [{$path}], because it does not exist in your app.");
             });
 
@@ -143,7 +143,7 @@ class ExportableModule extends Module
         $this
             ->exportableDependencies()
             ->reject(fn ($dependency) => $installedDependencies->contains($dependency))
-            ->each(function ($dependency) {
+            ->each(function ($dependency): void {
                 throw new StarterKitException("Cannot export [{$dependency}], because it does not exist in your composer.json.");
             });
 

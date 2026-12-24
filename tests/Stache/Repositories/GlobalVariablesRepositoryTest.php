@@ -56,7 +56,7 @@ class GlobalVariablesRepositoryTest extends TestCase
     #[Test]
     public function it_gets_a_global_variable_by_id()
     {
-        tap($this->repo->find('global::en'), function ($variable) {
+        tap($this->repo->find('global::en'), function ($variable): void {
             $this->assertInstanceOf(Variables::class, $variable);
             $this->assertEquals('global::en', $variable->id());
             $this->assertEquals('global', $variable->handle());
@@ -64,7 +64,7 @@ class GlobalVariablesRepositoryTest extends TestCase
 
         $this->assertNull($this->repo->find('global::de'));
 
-        tap($this->repo->find('contact::en'), function ($variable) {
+        tap($this->repo->find('contact::en'), function ($variable): void {
             $this->assertInstanceOf(Variables::class, $variable);
             $this->assertEquals('contact::en', $variable->id());
             $this->assertEquals('contact', $variable->handle());
@@ -83,13 +83,13 @@ class GlobalVariablesRepositoryTest extends TestCase
             'fr' => ['url' => '/fr/'],
         ]);
 
-        tap($this->repo->find('global::en'), function ($variable) {
+        tap($this->repo->find('global::en'), function ($variable): void {
             $this->assertInstanceOf(Variables::class, $variable);
             $this->assertEquals('global::en', $variable->id());
             $this->assertEquals('global', $variable->handle());
         });
 
-        tap($this->repo->find('global::fr'), function ($variable) {
+        tap($this->repo->find('global::fr'), function ($variable): void {
             $this->assertInstanceOf(Variables::class, $variable);
             $this->assertEquals('global::fr', $variable->id());
             $this->assertEquals('global', $variable->handle());
@@ -97,13 +97,13 @@ class GlobalVariablesRepositoryTest extends TestCase
 
         $this->assertNull($this->repo->find('global::de'));
 
-        tap($this->repo->find('contact::en'), function ($variable) {
+        tap($this->repo->find('contact::en'), function ($variable): void {
             $this->assertInstanceOf(Variables::class, $variable);
             $this->assertEquals('contact::en', $variable->id());
             $this->assertEquals('contact', $variable->handle());
         });
 
-        tap($this->repo->find('contact::fr'), function ($variable) {
+        tap($this->repo->find('contact::fr'), function ($variable): void {
             $this->assertInstanceOf(Variables::class, $variable);
             $this->assertEquals('contact::fr', $variable->id());
             $this->assertEquals('contact', $variable->handle());
@@ -117,13 +117,13 @@ class GlobalVariablesRepositoryTest extends TestCase
     #[Test]
     public function it_gets_global_variables_by_set_handle()
     {
-        tap($this->repo->whereSet('global'), function ($variables) {
+        tap($this->repo->whereSet('global'), function ($variables): void {
             $this->assertInstanceOf(VariablesCollection::class, $variables);
             $ordered = $variables->sortBy->path()->values();
             $this->assertEquals(['global::en'], $ordered->map->id()->all());
         });
 
-        tap($this->repo->whereSet('contact'), function ($variables) {
+        tap($this->repo->whereSet('contact'), function ($variables): void {
             $this->assertInstanceOf(VariablesCollection::class, $variables);
             $ordered = $variables->sortBy->path()->values();
             $this->assertEquals(['contact::en'], $ordered->map->id()->all());
@@ -140,13 +140,13 @@ class GlobalVariablesRepositoryTest extends TestCase
             'fr' => ['url' => '/fr/'],
         ]);
 
-        tap($this->repo->whereSet('global'), function ($variables) {
+        tap($this->repo->whereSet('global'), function ($variables): void {
             $this->assertInstanceOf(VariablesCollection::class, $variables);
             $ordered = $variables->sortBy->path()->values();
             $this->assertEquals(['global::en',  'global::fr'], $ordered->map->id()->all());
         });
 
-        tap($this->repo->whereSet('contact'), function ($variables) {
+        tap($this->repo->whereSet('contact'), function ($variables): void {
             $this->assertInstanceOf(VariablesCollection::class, $variables);
             $ordered = $variables->sortBy->path()->values();
             $this->assertEquals(['contact::en', 'contact::fr'], $ordered->map->id()->all());

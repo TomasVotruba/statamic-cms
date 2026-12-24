@@ -109,7 +109,7 @@ class View
             $factory = app('view');
 
             // Put the sections back. The ->render() will have flushed the sections.
-            Cascade::sections()->each(function ($content, $section) use ($factory) {
+            Cascade::sections()->each(function ($content, $section) use ($factory): void {
                 $factory->startSection($section, new HtmlString((string) $content));
             });
 

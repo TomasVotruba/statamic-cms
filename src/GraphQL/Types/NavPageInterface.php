@@ -38,7 +38,7 @@ class NavPageInterface extends InterfaceType
 
     public static function addTypes()
     {
-        GraphQL::addTypes(NavAPI::all()->each(function ($nav) {
+        GraphQL::addTypes(NavAPI::all()->each(function ($nav): void {
             optional($nav->blueprint())->addGqlTypes();
         })->mapInto(NavBasicPageType::class)->all());
     }

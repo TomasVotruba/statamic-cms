@@ -20,7 +20,7 @@ class CpServiceProvider extends ServiceProvider
 {
     public function boot()
     {
-        View::composer('statamic::*', function ($view) {
+        View::composer('statamic::*', function ($view): void {
             $view->with('user', User::current());
         });
 
