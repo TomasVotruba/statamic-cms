@@ -44,7 +44,7 @@ trait ChangelogTests
         $this->assertEquals('downgrade', $contents[4]->type);
         $this->assertFalse($contents[4]->latest);
 
-        collect($contents)->each(function ($release) {
+        collect($contents)->each(function ($release): void {
             $this->assertEquals('2018-11-06T00:00:00+00:00', $release->date);
             $this->assertIsString($release->body);
             $this->assertFalse($release->security);

@@ -218,7 +218,7 @@ class InstallEloquentDriver extends Command
     protected function migrateAddonSettings(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-addon-setting-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -242,7 +242,7 @@ class InstallEloquentDriver extends Command
     protected function migrateAssetContainers(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-asset-container-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -266,7 +266,7 @@ class InstallEloquentDriver extends Command
     protected function migrateAssets(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-asset-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -290,7 +290,7 @@ class InstallEloquentDriver extends Command
     protected function migrateBlueprints(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-blueprint-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -314,7 +314,7 @@ class InstallEloquentDriver extends Command
     protected function migrateCollections(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-collection-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -338,7 +338,7 @@ class InstallEloquentDriver extends Command
     protected function migrateCollectionTrees(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-navigation-tree-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -364,7 +364,7 @@ class InstallEloquentDriver extends Command
         $shouldImportEntries = $this->shouldImport('entries');
 
         spin(
-            callback: function () use ($shouldImportEntries) {
+            callback: function () use ($shouldImportEntries): void {
                 $this->switchToEloquentDriver('entries');
 
                 if ($shouldImportEntries) {
@@ -420,7 +420,7 @@ class InstallEloquentDriver extends Command
     protected function migrateFieldsets(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-fieldset-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -444,7 +444,7 @@ class InstallEloquentDriver extends Command
     protected function migrateForms(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-form-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -468,7 +468,7 @@ class InstallEloquentDriver extends Command
     protected function migrateFormSubmissions(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-form-submission-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -492,7 +492,7 @@ class InstallEloquentDriver extends Command
     protected function migrateGlobals(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-global-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -516,7 +516,7 @@ class InstallEloquentDriver extends Command
     protected function migrateGlobalVariables(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-global-variables-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -540,7 +540,7 @@ class InstallEloquentDriver extends Command
     protected function migrateNavs(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-navigation-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -564,7 +564,7 @@ class InstallEloquentDriver extends Command
     protected function migrateNavTrees(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-navigation-tree-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -588,7 +588,7 @@ class InstallEloquentDriver extends Command
     protected function migrateRevisions(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-revision-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -611,7 +611,7 @@ class InstallEloquentDriver extends Command
     protected function migrateSites(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-site-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -628,7 +628,7 @@ class InstallEloquentDriver extends Command
     protected function migrateTaxonomies(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-taxonomy-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -652,7 +652,7 @@ class InstallEloquentDriver extends Command
     protected function migrateTerms(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-term-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -676,7 +676,7 @@ class InstallEloquentDriver extends Command
     protected function migrateTokens(): void
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->runArtisanCommand('vendor:publish --tag=statamic-eloquent-token-migrations');
                 $this->runArtisanCommand('migrate');
 
@@ -754,7 +754,7 @@ class InstallEloquentDriver extends Command
             explode(' ', $command)
         );
 
-        $result = Process::forever()->run($components, function ($type, $line) use ($writeOutput) {
+        $result = Process::forever()->run($components, function ($type, $line) use ($writeOutput): void {
             if ($writeOutput) {
                 $this->output->write($line);
             }

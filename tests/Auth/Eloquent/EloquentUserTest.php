@@ -322,7 +322,7 @@ class EloquentUserTest extends TestCase
         // The Control Panel's Localize middleware changes the format too.
         Date::setToStringFormat(DateTime::ATOM);
 
-        $this->beforeApplicationDestroyed(function () {
+        $this->beforeApplicationDestroyed(function (): void {
             Date::useDefault();
             Date::resetToStringFormat();
         });

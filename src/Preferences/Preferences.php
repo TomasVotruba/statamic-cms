@@ -200,7 +200,7 @@ class Preferences
             if (is_array($return)) {
                 foreach ($return as $handle => $tab) {
                     $display = $this->tabs[$handle] ?? $tab['display'] ?? $handle;
-                    $this->tab($handle, $display, function () use ($tab) {
+                    $this->tab($handle, $display, function () use ($tab): void {
                         foreach ($tab['fields'] as $handle => $field) {
                             $this->register($handle, $field);
                         }

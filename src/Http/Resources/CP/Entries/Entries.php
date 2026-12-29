@@ -53,7 +53,7 @@ class Entries extends ResourceCollection
     {
         $this->setColumns();
 
-        return $this->collection->each(function ($entry) {
+        return $this->collection->each(function ($entry): void {
             $entry
                 ->blueprint($this->blueprint)
                 ->columns($this->requestedColumns());

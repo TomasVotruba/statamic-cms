@@ -105,7 +105,7 @@ class ImageGeneratorTest extends TestCase
         // Regression test: non-video assets shouldn't trigger ffmpeg detection, since
         // that shells out via Symfony Process and can throw on hosts where proc_open
         // is disabled, breaking every image request instead of just video thumbnails.
-        $this->mock(\Statamic\Console\Processes\Ffmpeg::class, function ($mock) {
+        $this->mock(\Statamic\Console\Processes\Ffmpeg::class, function ($mock): void {
             $mock->shouldNotReceive('available');
             $mock->shouldNotReceive('ffmpegBinary');
         });

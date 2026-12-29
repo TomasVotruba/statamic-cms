@@ -24,7 +24,7 @@ class UserQueryBuilder extends Builder
     public function whereGroupIn($groups, $boolean = 'and')
     {
         $method = $boolean == 'or' ? 'orWhere' : 'where';
-        $this->$method(function ($query) use ($groups) {
+        $this->$method(function ($query) use ($groups): void {
             foreach ($groups as $group) {
                 $query->orWhere('groups/'.$group, true);
             }
@@ -57,7 +57,7 @@ class UserQueryBuilder extends Builder
     public function whereRoleIn($roles, $boolean = 'and')
     {
         $method = $boolean == 'or' ? 'orWhere' : 'where';
-        $this->$method(function ($query) use ($roles) {
+        $this->$method(function ($query) use ($roles): void {
             foreach ($roles as $role) {
                 $query->orWhere('roles/'.$role, true);
             }

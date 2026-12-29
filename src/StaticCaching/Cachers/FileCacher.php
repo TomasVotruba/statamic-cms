@@ -152,7 +152,7 @@ class FileCacher extends AbstractCacher
         $this
             ->getUrls($domain)
             ->filter(fn ($value) => $value === $url || str_starts_with($value, $url.'?'))
-            ->each(function ($value, $key) use ($site, $domain) {
+            ->each(function ($value, $key) use ($site, $domain): void {
                 $this->writer->delete($this->getFilePath($domain.$value, $site));
                 $this->forgetUrl($key, $domain);
             });
@@ -161,7 +161,7 @@ class FileCacher extends AbstractCacher
 
         $this->getFiles($site)
             ->filter(fn ($file, $path) => $path === $filePath || str_starts_with($file, $url.'_'))
-            ->each(function ($file, $path) {
+            ->each(function ($file, $path): void {
                 $this->writer->delete($path);
             });
 

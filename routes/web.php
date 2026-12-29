@@ -37,8 +37,8 @@ use Statamic\StaticCaching\NoCache\NoCacheController;
 use Statamic\StaticCaching\NoCache\NoCacheLocalize;
 use Statamic\StaticCaching\NoCache\ScriptController;
 
-Route::name('statamic.')->group(function () {
-    Route::group(['prefix' => config('statamic.routes.action')], function () {
+Route::name('statamic.')->group(function (): void {
+    Route::group(['prefix' => config('statamic.routes.action')], function (): void {
         Route::post('forms/{form}', [FormController::class, 'submit'])->middleware([HandleFormPrecognitiveRequests::class, 'throttle:statamic.forms'])->name('forms.submit');
 
         Route::get('protect/password', [PasswordProtectController::class, 'show'])->name('protect.password.show')->middleware([HandleInertiaRequests::class]);
@@ -46,10 +46,10 @@ Route::name('statamic.')->group(function () {
 
         Route::get('fieldtypes/dictionaries/{dictionary}', DictionaryFieldtypeController::class)->middleware([CPAuthGuard::class, 'throttle:statamic.dictionaries'])->name('dictionary-fieldtype');
 
-        Route::group(['prefix' => 'auth', 'middleware' => [AuthGuard::class]], function () {
+        Route::group(['prefix' => 'auth', 'middleware' => [AuthGuard::class]], function (): void {
             Route::get('logout', [LoginController::class, 'logout'])->name('logout');
 
-            Route::group(['middleware' => [HandlePrecognitiveRequests::class, 'throttle:statamic.auth']], function () {
+            Route::group(['middleware' => [HandlePrecognitiveRequests::class, 'throttle:statamic.auth']], function (): void {
                 Route::post('login', [LoginController::class, 'login'])->name('login');
                 Route::post('register', RegisterController::class)->name('register');
                 Route::post('profile', ProfileController::class)->name('profile');
@@ -61,7 +61,7 @@ Route::name('statamic.')->group(function () {
             Route::post('password/reset', [ResetPasswordController::class, 'reset'])->middleware('throttle:statamic.auth')->name('password.reset.action');
 
             if (config('statamic.users.elevated_sessions_enabled')) {
-                Route::middleware('auth')->group(function () {
+                Route::middleware('auth')->group(function (): void {
                     Route::get('confirm-password', [ElevatedSessionController::class, 'showForm'])->name('elevated-session')->middleware([HandleInertiaRequests::class]);
                     Route::post('elevated-session', [ElevatedSessionController::class, 'confirm'])->name('elevated-session.confirm')->middleware('throttle:statamic.auth');
                     Route::get('elevated-session/passkey-options', [ElevatedSessionController::class, 'options'])->name('elevated-session.passkey-options')->middleware('throttle:statamic.passkeys');
@@ -69,13 +69,13 @@ Route::name('statamic.')->group(function () {
                 });
             }
 
-            Route::group(['prefix' => 'passkeys'], function () {
-                Route::middleware('throttle:statamic.passkeys')->group(function () {
+            Route::group(['prefix' => 'passkeys'], function (): void {
+                Route::middleware('throttle:statamic.passkeys')->group(function (): void {
                     Route::get('options', [PasskeyLoginController::class, 'options'])->name('passkeys.options');
                     Route::post('auth', [PasskeyLoginController::class, 'login'])->name('passkeys.login');
                 });
 
-                Route::middleware('auth')->group(function () {
+                Route::middleware('auth')->group(function (): void {
                     Route::get('create', [PasskeyController::class, 'create'])->name('passkeys.create');
                     Route::post('/', [PasskeyController::class, 'store'])->name('passkeys.store');
                     Route::delete('{id}', [PasskeyController::class, 'destroy'])->name('passkeys.destroy');
@@ -87,7 +87,7 @@ Route::name('statamic.')->group(function () {
                 Route::get('two-factor-challenge', [TwoFactorChallengeController::class, 'index'])->name('two-factor-challenge');
                 Route::post('two-factor-challenge', [TwoFactorChallengeController::class, 'store']);
 
-                Route::middleware(['auth', RequireElevatedSession::class])->withoutMiddleware(RedirectIfTwoFactorSetupIncomplete::class)->group(function () {
+                Route::middleware(['auth', RequireElevatedSession::class])->withoutMiddleware(RedirectIfTwoFactorSetupIncomplete::class)->group(function (): void {
                     Route::post('two-factor/enable', [TwoFactorAuthenticationController::class, 'enable'])->name('users.two-factor.enable');
                     Route::post('two-factor/confirm', [TwoFactorAuthenticationController::class, 'confirm'])->name('users.two-factor.confirm');
                     Route::delete('two-factor/disable', [TwoFactorAuthenticationController::class, 'disable'])->name('users.two-factor.disable');
@@ -98,7 +98,7 @@ Route::name('statamic.')->group(function () {
             }
         });
 
-        Route::group(['prefix' => 'auth', 'middleware' => [CPAuthGuard::class]], function () {
+        Route::group(['prefix' => 'auth', 'middleware' => [CPAuthGuard::class]], function (): void {
             Route::get('activate/{token}', [ActivateAccountController::class, 'showResetForm'])->middleware('throttle:statamic.password-reset-form')->name('account.activate');
             Route::post('activate', [ActivateAccountController::class, 'reset'])->name('account.activate.action');
         });

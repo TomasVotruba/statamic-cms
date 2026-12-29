@@ -94,7 +94,7 @@ class Index extends BaseIndex
 
     public function delete($document)
     {
-        $this->locked(function () use ($document) {
+        $this->locked(function () use ($document): void {
             try {
                 $data = $this->data();
             } catch (IndexNotFoundException $e) {
@@ -121,7 +121,7 @@ class Index extends BaseIndex
             return;
         }
 
-        $this->locked(function () use ($documents) {
+        $this->locked(function () use ($documents): void {
             try {
                 $data = $this->data();
             } catch (IndexNotFoundException $e) {

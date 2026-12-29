@@ -58,7 +58,7 @@ class TwoFactorChallengeRequest extends FormRequest
     {
         return $this->code && tap(app(TwoFactorAuthenticationProvider::class)->verify(
             decrypt($this->challengedUser()->two_factor_secret), $this->code
-        ), function ($result) {
+        ), function ($result): void {
             if ($result) {
                 $this->session()->forget('login.id');
             }
@@ -78,7 +78,7 @@ class TwoFactorChallengeRequest extends FormRequest
 
         return tap(collect($this->challengedUser()->twoFactorRecoveryCodes())->first(function ($code) {
             return hash_equals($code, $this->recovery_code) ? $code : null;
-        }), function ($code) {
+        }), function ($code): void {
             if ($code) {
                 $this->session()->forget('login.id');
             }

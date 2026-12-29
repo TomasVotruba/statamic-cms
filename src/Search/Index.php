@@ -100,7 +100,7 @@ abstract class Index
     {
         $documents
             ->chunk(config('statamic.search.chunk_size'))
-            ->each(function ($documents) {
+            ->each(function ($documents): void {
                 $job = new InsertMultipleJob(
                     name: $this->handle,
                     locale: $this->locale,

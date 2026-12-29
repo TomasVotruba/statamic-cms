@@ -38,21 +38,21 @@ class Manager
 
     public function info(string $message): Toast
     {
-        return tap(new Toast($message, 'info'), function ($toast) {
+        return tap(new Toast($message, 'info'), function ($toast): void {
             $this->push($toast);
         });
     }
 
     public function error(string $message): Toast
     {
-        return tap(new Toast($message, 'error'), function ($toast) {
+        return tap(new Toast($message, 'error'), function ($toast): void {
             $this->push($toast);
         });
     }
 
     public function success(string $message): Toast
     {
-        return tap(new Toast($message, 'success'), function ($toast) {
+        return tap(new Toast($message, 'success'), function ($toast): void {
             $this->push($toast);
         });
     }

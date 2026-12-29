@@ -40,7 +40,7 @@ class UpdateGlobalVariables extends UpdateScript
     {
         $siteOrder = Site::all()->keys()->flip();
 
-        GlobalSet::all()->each(function ($globalSet) use ($siteOrder) {
+        GlobalSet::all()->each(function ($globalSet) use ($siteOrder): void {
             $variables = GlobalVariables::whereSet($globalSet->handle());
 
             $sites = $variables
@@ -54,7 +54,7 @@ class UpdateGlobalVariables extends UpdateScript
 
             $globalSet->sites($sites)->save();
 
-            $variables->each(function ($variable) {
+            $variables->each(function ($variable): void {
                 $data = YAML::file($variable->path())->parse() ?? [];
 
                 File::put($variable->path(), YAML::dump(Arr::except($data, 'origin')));
@@ -67,7 +67,7 @@ class UpdateGlobalVariables extends UpdateScript
      */
     private function migrateFileStructure(): void
     {
-        GlobalSet::all()->each(function ($globalSet) {
+        GlobalSet::all()->each(function ($globalSet): void {
             $variablesDirectory = Stache::store('global-variables')->directory().Site::default()->handle().'/';
             $variablesPath = $variablesDirectory.$globalSet->handle().'.yaml';
 

@@ -29,7 +29,7 @@ class AssetsMeta extends Command
         progress(
             label: 'Generating asset metadata...',
             steps: $assets,
-            callback: function ($asset, $progress) {
+            callback: function ($asset, $progress): void {
                 $asset->hydrate();
                 $asset->save();
                 $progress->advance();

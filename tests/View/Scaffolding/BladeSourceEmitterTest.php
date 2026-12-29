@@ -996,7 +996,7 @@ BLADE;
         $emit = new BladeSourceEmitter;
 
         try {
-            $emit->withCountedVariable('set', function ($varName) {
+            $emit->withCountedVariable('set', function ($varName): void {
                 throw new \Exception('Test exception');
             });
         } catch (\Exception $e) {
@@ -1012,13 +1012,13 @@ BLADE;
 
         $vars = [];
 
-        $emit->withCountedVariable('set', function ($var1) use (&$vars, $emit) {
+        $emit->withCountedVariable('set', function ($var1) use (&$vars, $emit): void {
             $vars[] = $var1;
 
-            $emit->withCountedVariable('set', function ($var2) use (&$vars, $emit) {
+            $emit->withCountedVariable('set', function ($var2) use (&$vars, $emit): void {
                 $vars[] = $var2;
 
-                $emit->withCountedVariable('set', function ($var3) use (&$vars) {
+                $emit->withCountedVariable('set', function ($var3) use (&$vars): void {
                     $vars[] = $var3;
                 });
             });
@@ -1283,7 +1283,7 @@ BLADE;
         $emit->pushContext('original', isIteration: true);
 
         try {
-            $emit->withIsolatedContext('isolated', function ($e) {
+            $emit->withIsolatedContext('isolated', function ($e): void {
                 throw new \Exception('Test exception');
             }, isIteration: true);
         } catch (\Exception $e) {
@@ -1477,7 +1477,7 @@ BLADE;
         $emit = new BladeSourceEmitter;
 
         try {
-            $emit->withCountedVariable(['var1', 'var2', 'var3'], function ($v1, $v2, $v3) {
+            $emit->withCountedVariable(['var1', 'var2', 'var3'], function ($v1, $v2, $v3): void {
                 throw new \Exception('Test exception');
             });
         } catch (\Exception $e) {
@@ -1495,13 +1495,13 @@ BLADE;
 
         $vars = [];
 
-        $emit->withCountedVariable(['set', 'item'], function ($set1, $item1) use (&$vars, $emit) {
+        $emit->withCountedVariable(['set', 'item'], function ($set1, $item1) use (&$vars, $emit): void {
             $vars[] = [$set1, $item1];
 
-            $emit->withCountedVariable(['set', 'item'], function ($set2, $item2) use (&$vars, $emit) {
+            $emit->withCountedVariable(['set', 'item'], function ($set2, $item2) use (&$vars, $emit): void {
                 $vars[] = [$set2, $item2];
 
-                $emit->withCountedVariable(['set', 'item'], function ($set3, $item3) use (&$vars) {
+                $emit->withCountedVariable(['set', 'item'], function ($set3, $item3) use (&$vars): void {
                     $vars[] = [$set3, $item3];
                 });
             });
@@ -1686,7 +1686,7 @@ BLADE;
         $emit->setFinalNewline(true);
         $emit->setPreferComponentSyntax(false);
 
-        $emit->isolate(function ($e) {
+        $emit->isolate(function ($e): void {
             $this->assertEquals(2, $e->getIndentSize());
             $this->assertEquals("\t", $e->getIndentChar());
             $this->assertTrue($e->getFinalNewline());

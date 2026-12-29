@@ -44,7 +44,7 @@ class AssetsMetaClean extends Command
         if ($this->option('dry-run')) {
             $this->components->warn("Found {$orphanedMetaFilesCount} orphaned metadata ".Str::plural('file', $orphanedMetaFilesCount));
 
-            $flatOrphanedMetaFiles->each(function (array $metaFile) {
+            $flatOrphanedMetaFiles->each(function (array $metaFile): void {
                 $this->line("[{$metaFile['container']}] {$metaFile['path']}");
             });
 
@@ -54,13 +54,13 @@ class AssetsMetaClean extends Command
         progress(
             label: 'Deleting orphaned asset metadata...',
             steps: $flatOrphanedMetaFiles,
-            callback: function (array $metaFile, $progress) use ($containers) {
+            callback: function (array $metaFile, $progress) use ($containers): void {
                 $containers->get($metaFile['container'])->disk()->delete($metaFile['path']);
                 $progress->advance();
             }
         );
 
-        $orphanedMetaFilesByContainer->each(function (Collection $metaFiles, string $container) use ($containers) {
+        $orphanedMetaFilesByContainer->each(function (Collection $metaFiles, string $container) use ($containers): void {
             $this->deleteEmptyMetaDirectories($containers->get($container), $metaFiles);
         });
 
@@ -110,7 +110,7 @@ class AssetsMetaClean extends Command
             ->unique()
             ->sortByDesc(fn (string $directory) => substr_count($directory, '/'));
 
-        $metaDirectories->each(function (string $metaDirectory) use ($container) {
+        $metaDirectories->each(function (string $metaDirectory) use ($container): void {
             $disk = $container->disk();
 
             if (! $disk->exists($metaDirectory)) {

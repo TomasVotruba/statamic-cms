@@ -90,7 +90,7 @@ class Manager
                     return false;
                 }
             })
-            ->each(function ($script) {
+            ->each(function ($script): void {
                 $script->console()->info('Running update script <comment>['.get_class($script).']</comment>');
                 $script->update();
             });

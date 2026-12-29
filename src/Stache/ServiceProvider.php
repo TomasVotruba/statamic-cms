@@ -79,7 +79,7 @@ class ServiceProvider extends LaravelServiceProvider
 
     private function resetMemoizedStateBetweenJobs($stache)
     {
-        Event::listen(JobProcessing::class, function () use ($stache) {
+        Event::listen(JobProcessing::class, function () use ($stache): void {
             if (! Statamic::isWorker()) {
                 return;
             }
@@ -98,7 +98,7 @@ class ServiceProvider extends LaravelServiceProvider
     private function resetMemoizedStateBetweenOctaneRequests($stache)
     {
         // Listened for by name, since Octane isn't necessarily installed.
-        Event::listen('Laravel\Octane\Events\RequestReceived', function () use ($stache) {
+        Event::listen('Laravel\Octane\Events\RequestReceived', function () use ($stache): void {
             $stache->stores()->each->resetMemoizedState();
 
             // Octane handles each request in its own copy of the container.

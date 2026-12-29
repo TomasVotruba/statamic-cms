@@ -129,7 +129,7 @@ class NavItem
 
                 return url(config('statamic.cp.route').'/'.$url);
             })
-            ->afterSetter(function ($url) {
+            ->afterSetter(function ($url): void {
                 $cpUrl = url(config('statamic.cp.route')).'/';
 
                 if (! $this->active && Str::startsWith($url, $cpUrl)) {
@@ -304,7 +304,7 @@ class NavItem
             ->getter(function ($value) {
                 return (bool) $value;
             })
-            ->afterSetter(function ($value) {
+            ->afterSetter(function ($value): void {
                 if ($value === true && ! isset($this->wasOriginallyChild)) {
                     $this->wasOriginallyChild = $value;
                 }

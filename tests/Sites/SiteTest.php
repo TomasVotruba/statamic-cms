@@ -112,7 +112,7 @@ class SiteTest extends TestCase
     {
         config(['app.name' => 'My Site', 'app.url' => 'https://example.com']);
 
-        $this->app->bind(\Statamic\View\Antlers\Language\Runtime\RuntimeParser::class, function () {
+        $this->app->bind(\Statamic\View\Antlers\Language\Runtime\RuntimeParser::class, function (): void {
             $this->fail('Antlers was asked to parse a value with nothing left in it to parse.');
         });
 
@@ -249,7 +249,7 @@ class SiteTest extends TestCase
     #[Test]
     public function gets_path()
     {
-        tap(new Site('en', ['url' => 'http://test.com/']), function ($site) {
+        tap(new Site('en', ['url' => 'http://test.com/']), function ($site): void {
             $this->assertEquals('/', $site->relativePath('http://test.com'));
             $this->assertEquals('/', $site->relativePath('http://test.com/'));
             $this->assertEquals('/foo', $site->relativePath('http://test.com/foo'));
@@ -258,7 +258,7 @@ class SiteTest extends TestCase
             $this->assertEquals('/foo/bar', $site->relativePath('http://test.com/foo/bar/'));
         });
 
-        tap(new Site('en', ['url' => 'http://test.com']), function ($site) {
+        tap(new Site('en', ['url' => 'http://test.com']), function ($site): void {
             $this->assertEquals('/', $site->relativePath('http://test.com'));
             $this->assertEquals('/', $site->relativePath('http://test.com/'));
             $this->assertEquals('/foo', $site->relativePath('http://test.com/foo'));
@@ -267,7 +267,7 @@ class SiteTest extends TestCase
             $this->assertEquals('/foo/bar', $site->relativePath('http://test.com/foo/bar/'));
         });
 
-        tap(new Site('fr', ['url' => 'http://test.com/fr/']), function ($site) {
+        tap(new Site('fr', ['url' => 'http://test.com/fr/']), function ($site): void {
             $this->assertEquals('/', $site->relativePath('http://test.com/fr'));
             $this->assertEquals('/', $site->relativePath('http://test.com/fr/'));
             $this->assertEquals('/foo', $site->relativePath('http://test.com/fr/foo'));
@@ -276,7 +276,7 @@ class SiteTest extends TestCase
             $this->assertEquals('/foo/bar', $site->relativePath('http://test.com/fr/foo/bar/'));
         });
 
-        tap(new Site('fr', ['url' => 'http://test.com/fr']), function ($site) {
+        tap(new Site('fr', ['url' => 'http://test.com/fr']), function ($site): void {
             $this->assertEquals('/', $site->relativePath('http://test.com/fr'));
             $this->assertEquals('/', $site->relativePath('http://test.com/fr/'));
             $this->assertEquals('/foo', $site->relativePath('http://test.com/fr/foo'));
@@ -285,7 +285,7 @@ class SiteTest extends TestCase
             $this->assertEquals('/foo/bar', $site->relativePath('http://test.com/fr/foo/bar/'));
         });
 
-        tap(new Site('sub', ['url' => 'http://subdomain.test.com/']), function ($site) {
+        tap(new Site('sub', ['url' => 'http://subdomain.test.com/']), function ($site): void {
             $this->assertEquals('/', $site->relativePath('http://subdomain.test.com'));
             $this->assertEquals('/', $site->relativePath('http://subdomain.test.com/'));
             $this->assertEquals('/foo', $site->relativePath('http://subdomain.test.com/foo'));
@@ -294,7 +294,7 @@ class SiteTest extends TestCase
             $this->assertEquals('/foo/bar', $site->relativePath('http://subdomain.test.com/foo/bar/'));
         });
 
-        tap(new Site('sub', ['url' => 'http://subdomain.test.com']), function ($site) {
+        tap(new Site('sub', ['url' => 'http://subdomain.test.com']), function ($site): void {
             $this->assertEquals('/', $site->relativePath('http://subdomain.test.com'));
             $this->assertEquals('/', $site->relativePath('http://subdomain.test.com/'));
             $this->assertEquals('/foo', $site->relativePath('http://subdomain.test.com/foo'));
@@ -303,7 +303,7 @@ class SiteTest extends TestCase
             $this->assertEquals('/foo/bar', $site->relativePath('http://subdomain.test.com/foo/bar/'));
         });
 
-        tap(new Site('en', ['url' => '/']), function ($site) {
+        tap(new Site('en', ['url' => '/']), function ($site): void {
             $this->assertEquals('/', $site->relativePath('http://absolute-url-resolved-from-request.com'));
             $this->assertEquals('/', $site->relativePath('http://absolute-url-resolved-from-request.com/'));
             $this->assertEquals('/foo', $site->relativePath('http://absolute-url-resolved-from-request.com/foo'));
@@ -312,7 +312,7 @@ class SiteTest extends TestCase
             $this->assertEquals('/foo/bar', $site->relativePath('http://absolute-url-resolved-from-request.com/foo/bar/'));
         });
 
-        tap(new Site('fr', ['url' => '/fr/']), function ($site) {
+        tap(new Site('fr', ['url' => '/fr/']), function ($site): void {
             $this->assertEquals('/', $site->relativePath('http://absolute-url-resolved-from-request.com/fr'));
             $this->assertEquals('/', $site->relativePath('http://absolute-url-resolved-from-request.com/fr/'));
             $this->assertEquals('/foo', $site->relativePath('http://absolute-url-resolved-from-request.com/fr/foo'));
@@ -321,7 +321,7 @@ class SiteTest extends TestCase
             $this->assertEquals('/foo/bar', $site->relativePath('http://absolute-url-resolved-from-request.com/fr/foo/bar/'));
         });
 
-        tap(new Site('fr', ['url' => '/fr']), function ($site) {
+        tap(new Site('fr', ['url' => '/fr']), function ($site): void {
             $this->assertEquals('/', $site->relativePath('http://absolute-url-resolved-from-request.com/fr'));
             $this->assertEquals('/', $site->relativePath('http://absolute-url-resolved-from-request.com/fr/'));
             $this->assertEquals('/foo', $site->relativePath('http://absolute-url-resolved-from-request.com/fr/foo'));

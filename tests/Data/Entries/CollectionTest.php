@@ -572,7 +572,7 @@ class CollectionTest extends TestCase
         Facades\Entry::make()->collection('test')->locale('fr')->id('fr-entry')->slug('fr-entry')->save();
 
         $queried = [];
-        Event::listen(CollectionSaved::class, function ($event) use (&$queried) {
+        Event::listen(CollectionSaved::class, function ($event) use (&$queried): void {
             $queried[] = $event->collection->queryEntries()->get()->map->id()->sort()->values()->all();
         });
 
@@ -857,7 +857,7 @@ class CollectionTest extends TestCase
         $this->assertCount($expectedAugmented->count(), $array);
 
         collect($array)
-            ->each(function ($value, $key) use ($collection) {
+            ->each(function ($value, $key) use ($collection): void {
                 $expected = $collection->{$key};
                 $expected = $expected instanceof Arrayable ? $expected->toArray() : $expected;
                 $this->assertEquals($expected, $value);

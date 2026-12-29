@@ -1601,7 +1601,7 @@ trait TestsIlluminateStr
     {
         $uuids = [];
 
-        $uuid = Str::freezeUuids(function ($uuid) use (&$uuids) {
+        $uuid = Str::freezeUuids(function ($uuid) use (&$uuids): void {
             $uuids[] = $uuid;
             $uuids[] = Str::uuid();
             $uuids[] = Str::uuid();
@@ -1623,7 +1623,7 @@ trait TestsIlluminateStr
     public function testItCreatesUuidsNormallyAfterFailureWithinFreezeMethod()
     {
         try {
-            Str::freezeUuids(function () {
+            Str::freezeUuids(function (): void {
                 Str::createUuidsUsing(fn () => Str::of('1234'));
                 $this->assertSame('1234', Str::uuid()->toString());
                 throw new \Exception('Something failed.');
@@ -1703,7 +1703,7 @@ trait TestsIlluminateStr
     {
         $ulids = [];
 
-        $ulid = Str::freezeUlids(function ($ulid) use (&$ulids) {
+        $ulid = Str::freezeUlids(function ($ulid) use (&$ulids): void {
             $ulids[] = $ulid;
             $ulids[] = Str::ulid();
             $ulids[] = Str::ulid();
@@ -1725,7 +1725,7 @@ trait TestsIlluminateStr
     public function testItCreatesUlidsNormallyAfterFailureWithinFreezeMethod()
     {
         try {
-            Str::freezeUlids(function () {
+            Str::freezeUlids(function (): void {
                 Str::createUlidsUsing(fn () => Str::of('1234'));
                 $this->assertSame('1234', (string) Str::ulid());
                 throw new \Exception('Something failed');

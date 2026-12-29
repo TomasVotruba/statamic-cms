@@ -13,7 +13,7 @@ trait QueriesFormSubmissionSearch
             return $query;
         }
 
-        $query->where(function ($query) use ($form, $search) {
+        $query->where(function ($query) use ($form, $search): void {
             $query->where('date', 'like', '%'.$search.'%');
 
             $form->blueprint()->fields()->all()

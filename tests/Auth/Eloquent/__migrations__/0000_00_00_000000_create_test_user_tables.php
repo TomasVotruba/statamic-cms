@@ -13,7 +13,7 @@ class CreateTestUserTables extends Migration
      */
     public function up()
     {
-        Schema::create(config('statamic.users.tables.users', 'users'), function (Blueprint $table) {
+        Schema::create(config('statamic.users.tables.users', 'users'), function (Blueprint $table): void {
             $table->increments('id');
             $table->string('name');
             $table->string('email')->unique();

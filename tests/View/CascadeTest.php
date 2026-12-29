@@ -88,7 +88,7 @@ class CascadeTest extends TestCase
     #[Test]
     public function it_hydrates_constants()
     {
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade): void {
             $this->assertEquals(app()->environment(), $cascade['environment']);
             $this->assertEquals('<?xml version="1.0" encoding="utf-8" ?>', $cascade['xml_header']);
             $this->assertEquals(csrf_token(), $cascade['csrf_token']);
@@ -108,7 +108,7 @@ class CascadeTest extends TestCase
             'statamic.system.view_config_allowlist' => ['app.name'],
         ]);
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade): void {
             $this->assertTrue(Arr::has($cascade['config'], 'app.name'));
             $this->assertFalse(Arr::has($cascade['config'], 'app.foo'));
         });
@@ -154,7 +154,7 @@ class CascadeTest extends TestCase
 
         $this->actingAs($user)->get('/');
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) use ($user) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade) use ($user): void {
             $this->assertTrue($cascade['logged_in']);
             $this->assertFalse($cascade['logged_out']);
             $this->assertSame($user, $cascade['current_user']);
@@ -166,7 +166,7 @@ class CascadeTest extends TestCase
     {
         $this->get('/');
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade): void {
             $this->assertFalse($cascade['logged_in']);
             $this->assertTrue($cascade['logged_out']);
             $this->assertNull($cascade['current_user']);
@@ -178,7 +178,7 @@ class CascadeTest extends TestCase
     {
         $this->actingAs(User::make())->get('/');
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade): void {
             $this->assertInstanceOf(UserContract::class, $cascade['current_user']);
         });
     }
@@ -188,7 +188,7 @@ class CascadeTest extends TestCase
     {
         Carbon::setTestNow($now = Carbon::create(2018, 2, 3, 19));
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) use ($now) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade) use ($now): void {
             $this->assertEquals($now, $cascade['current_date']);
             $this->assertEquals($now, $cascade['now']);
             $this->assertEquals($now, $cascade['today']);
@@ -200,7 +200,7 @@ class CascadeTest extends TestCase
     {
         $this->get('/test?test=test');
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade): void {
             $this->assertEquals('http://test.com/test', $cascade['current_url']);
             $this->assertEquals('http://test.com/test?test=test', $cascade['current_full_url']);
             $this->assertEquals('/test', $cascade['current_uri']);
@@ -213,7 +213,7 @@ class CascadeTest extends TestCase
     {
         $this->get('http://test.com/');
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade): void {
             $this->assertTrue($cascade['is_homepage']);
         });
     }
@@ -225,7 +225,7 @@ class CascadeTest extends TestCase
 
         $this->get('http://test.com/');
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade): void {
             $this->assertTrue($cascade['is_homepage']);
         });
     }
@@ -237,7 +237,7 @@ class CascadeTest extends TestCase
 
         $this->get('http://test.com/');
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade): void {
             $this->assertTrue($cascade['is_homepage']);
         });
     }
@@ -249,7 +249,7 @@ class CascadeTest extends TestCase
 
         $this->get('http://test.com/test/');
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade): void {
             $this->assertFalse($cascade['is_homepage']);
         });
     }
@@ -259,7 +259,7 @@ class CascadeTest extends TestCase
     {
         $cascade = $this->cascade()->withSite(Site::get('en'));
 
-        tap($cascade->hydrate()->toArray(), function ($cascade) {
+        tap($cascade->hydrate()->toArray(), function ($cascade): void {
             $this->assertEquals('http://test.com', $cascade['homepage']);
 
             $site = $cascade['site'];
@@ -278,7 +278,7 @@ class CascadeTest extends TestCase
     {
         $cascade = $this->cascade()->withSite(Site::get('fr'));
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade): void {
             $this->assertEquals('http://fr.test.com', $cascade['homepage']);
 
             $site = $cascade['site'];
@@ -297,7 +297,7 @@ class CascadeTest extends TestCase
     {
         $cascade = $this->cascade()->withSite(Site::get('de'));
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade): void {
             $this->assertEquals('http://test.com/de', $cascade['homepage']);
 
             $site = $cascade['site'];
@@ -320,7 +320,7 @@ class CascadeTest extends TestCase
             'tag' => '{{ foo }}',
         ]);
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade): void {
             $expectedPost = ['foo' => 'bar', 'script' => '&lt;script&gt;', 'tag' => '&lbrace;&lbrace; foo &rbrace;&rbrace;'];
             $this->assertEquals($expectedPost, $cascade['post']);
             $this->assertEquals([], $cascade['get']);
@@ -333,7 +333,7 @@ class CascadeTest extends TestCase
     {
         $this->get('/?foo=bar&script=<script>&tag={{ foo }}');
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade): void {
             $expectedGet = ['foo' => 'bar', 'script' => '&lt;script&gt;', 'tag' => '&lbrace;&lbrace; foo &rbrace;&rbrace;'];
             $this->assertEquals($expectedGet, $cascade['get']);
             $this->assertEquals([], $cascade['post']);
@@ -350,7 +350,7 @@ class CascadeTest extends TestCase
             'posttag' => '{{ foo }}',
         ]);
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade): void {
             $expectedGet = ['getfoo' => 'bar', 'getscript' => '&lt;script&gt;', 'gettag' => '&lbrace;&lbrace; foo &rbrace;&rbrace;'];
             $expectedPost = ['postfoo' => 'bar', 'postscript' => '&lt;script&gt;', 'posttag' => '&lbrace;&lbrace; foo &rbrace;&rbrace;'];
             $this->assertEquals($expectedGet, $cascade['get']);
@@ -370,7 +370,7 @@ class CascadeTest extends TestCase
 
         $this->get('/');
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade): void {
             $expected = ['foo' => 'bar', 'script' => '&lt;script&gt;', 'tag' => '&lbrace;&lbrace; foo &rbrace;&rbrace;'];
             $this->assertEquals($expected, $cascade['old']);
         });
@@ -383,7 +383,7 @@ class CascadeTest extends TestCase
 
         $cascade = $this->cascade()->withSite(Site::get('en'));
 
-        tap($cascade->hydrate()->toArray(), function ($cascade) {
+        tap($cascade->hydrate()->toArray(), function ($cascade): void {
             $this->assertEquals('one', $cascade['segment_1']);
             $this->assertEquals('two', $cascade['segment_2']);
             $this->assertEquals('three', $cascade['segment_3']);
@@ -401,7 +401,7 @@ class CascadeTest extends TestCase
 
         $cascade = $this->cascade()->withSite(Site::get('de'));
 
-        tap($cascade->hydrate()->toArray(), function ($cascade) {
+        tap($cascade->hydrate()->toArray(), function ($cascade): void {
             $this->assertEquals('one', $cascade['segment_1']);
             $this->assertEquals('two', $cascade['segment_2']);
             $this->assertEquals('three', $cascade['segment_3']);
@@ -419,7 +419,7 @@ class CascadeTest extends TestCase
 
         $cascade = $this->cascade()->withSite(Site::get('en'));
 
-        tap($cascade->hydrate()->toArray(), function ($cascade) {
+        tap($cascade->hydrate()->toArray(), function ($cascade): void {
             $this->assertArrayNotHasKey('segment_1', $cascade);
             $this->assertArrayNotHasKey('last_segment', $cascade);
         });
@@ -432,7 +432,7 @@ class CascadeTest extends TestCase
 
         $cascade = $this->cascade()->withSite(Site::get('de'));
 
-        tap($cascade->hydrate()->toArray(), function ($cascade) {
+        tap($cascade->hydrate()->toArray(), function ($cascade): void {
             $this->assertArrayNotHasKey('segment_1', $cascade);
             $this->assertArrayNotHasKey('last_segment', $cascade);
         });
@@ -445,7 +445,7 @@ class CascadeTest extends TestCase
 
         $cascade = $this->cascade()->withSite(Site::get('en'));
 
-        tap($cascade->hydrate()->toArray(), function ($cascade) {
+        tap($cascade->hydrate()->toArray(), function ($cascade): void {
             $this->assertEquals('foo', $cascade['segment_1']);
             $this->assertEquals('foo', $cascade['last_segment']);
         });
@@ -458,7 +458,7 @@ class CascadeTest extends TestCase
 
         $cascade = $this->cascade()->withSite(Site::get('de'));
 
-        tap($cascade->hydrate()->toArray(), function ($cascade) {
+        tap($cascade->hydrate()->toArray(), function ($cascade): void {
             $this->assertEquals('foo', $cascade['segment_1']);
             $this->assertEquals('foo', $cascade['last_segment']);
         });
@@ -476,7 +476,7 @@ class CascadeTest extends TestCase
 
         $this->assertEquals($page, $cascade->content());
 
-        tap($cascade->hydrate()->toArray(), function ($cascade) use ($page) {
+        tap($cascade->hydrate()->toArray(), function ($cascade) use ($page): void {
             $this->assertArrayHasKey('page', $cascade);
             $this->assertEquals($page, $cascade['page']);
 
@@ -502,7 +502,7 @@ class CascadeTest extends TestCase
 
         $this->assertEquals($page, call_user_func($cascade->content()));
 
-        tap($cascade->hydrate()->toArray(), function ($cascade) use ($page) {
+        tap($cascade->hydrate()->toArray(), function ($cascade) use ($page): void {
             $this->assertArrayHasKey('page', $cascade);
             $this->assertEquals($page, $cascade['page']);
 
@@ -522,7 +522,7 @@ class CascadeTest extends TestCase
         $globals = $this->createGlobal('global', ['foo' => 'bar', 'hello' => 'world']);
         $scopedGlobals = $this->createGlobal('scoped_globals', ['baz' => 'qux']);
 
-        tap($this->cascade()->hydrate()->toArray(), function ($cascade) use ($globals, $scopedGlobals) {
+        tap($this->cascade()->hydrate()->toArray(), function ($cascade) use ($globals, $scopedGlobals): void {
             $this->assertArrayHasKey('global', $cascade);
             $this->assertEquals($globals, $cascade['global']);
 
@@ -544,12 +544,12 @@ class CascadeTest extends TestCase
     {
         $cascade = $this->cascade();
 
-        $cascade->hydrated(function ($cascade) {
+        $cascade->hydrated(function ($cascade): void {
             $cascade->set('foo', 'bar');
             $cascade->set('xml_header', 'not the xml header');
         });
 
-        tap($cascade->hydrate()->toArray(), function ($cascade) {
+        tap($cascade->hydrate()->toArray(), function ($cascade): void {
             $this->assertEquals('bar', $cascade['foo']);
 
             // a var that would normally be there to show the callbacks are run at the end
@@ -562,7 +562,7 @@ class CascadeTest extends TestCase
     {
         $cascade = $this->cascade();
 
-        $cascade->hydratedOnce(function ($cascade) {
+        $cascade->hydratedOnce(function ($cascade): void {
             $cascade->set('response_code', 404);
         });
 
@@ -579,8 +579,8 @@ class CascadeTest extends TestCase
         $cascade = $this->cascade();
 
         $runs = 0;
-        $register = function () use ($cascade, &$runs) {
-            $cascade->hydratedOnce(function () use (&$runs) {
+        $register = function () use ($cascade, &$runs): void {
+            $cascade->hydratedOnce(function () use (&$runs): void {
                 $runs++;
             });
         };
@@ -601,7 +601,7 @@ class CascadeTest extends TestCase
         $cascade = $this->cascade();
 
         $runs = 0;
-        $cascade->hydrated(function () use (&$runs) {
+        $cascade->hydrated(function () use (&$runs): void {
             $runs++;
         });
 
@@ -625,7 +625,7 @@ class CascadeTest extends TestCase
 
         $cascade = $this->cascade()->withContent($page);
 
-        tap($cascade->hydrate()->toArray(), function ($cascade) {
+        tap($cascade->hydrate()->toArray(), function ($cascade): void {
             $this->assertEquals('foo defined in page', $cascade['foo']);
             $this->assertEquals('foo defined in page', $cascade['page']['foo']);
             $this->assertEquals('foo defined in global', $cascade['global']['foo']);
@@ -645,7 +645,7 @@ class CascadeTest extends TestCase
 
         $cascade = $this->cascade()->withContent($page);
 
-        tap($cascade->hydrate()->toArray(), function ($cascade) {
+        tap($cascade->hydrate()->toArray(), function ($cascade): void {
             $this->assertEquals('foo defined in view model', $cascade['foo']);
             $this->assertEquals('foo defined in page', $cascade['page']['foo']);
         });

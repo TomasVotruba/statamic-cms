@@ -42,7 +42,7 @@ class RequestCacheTest extends TestCase
 
         app()->instance('request-tracking', $requests = Collection::make());
 
-        Collection::times(2)->each(function () {
+        Collection::times(2)->each(function (): void {
             $this
                 ->post('/graphql', ['query' => '{one}'])
                 ->assertExactJson(['data' => ['one' => 'one']]);
@@ -113,7 +113,7 @@ class RequestCacheTest extends TestCase
         optional(Token::find('test-token'))->delete(); // garbage collection
         Token::make('test-token', TestTokenHandler::class)->save();
 
-        Collection::times(2)->each(function () use ($url, $headers) {
+        Collection::times(2)->each(function () use ($url, $headers): void {
             $this
                 ->post($url, ['query' => '{one}'], $headers)
                 ->assertExactJson(['data' => ['one' => 'one']]);
@@ -138,7 +138,7 @@ class RequestCacheTest extends TestCase
         // There may be a leftover token from a previous test.
         optional(Token::find('test-token'))->delete();
 
-        Collection::times(2)->each(function () use ($url, $headers) {
+        Collection::times(2)->each(function () use ($url, $headers): void {
             $this
                 ->post($url, ['query' => '{one}'], $headers)
                 ->assertExactJson(['data' => ['one' => 'one']]);
@@ -202,7 +202,7 @@ class RequestCacheTest extends TestCase
 
         $workerTwoIsWriting = false;
 
-        Event::listen(WritingKey::class, function () use (&$workerTwoIsWriting, $workerTwo, $requestTwo) {
+        Event::listen(WritingKey::class, function () use (&$workerTwoIsWriting, $workerTwo, $requestTwo): void {
             if ($workerTwoIsWriting) {
                 return;
             }
@@ -311,7 +311,7 @@ class RequestCacheTest extends TestCase
 
         app()->instance('request-tracking', $requests = Collection::make());
 
-        Collection::times(2)->each(function () {
+        Collection::times(2)->each(function (): void {
             $this
                 ->post('/graphql', ['query' => '{one}'])
                 ->assertExactJson(['data' => ['one' => 'one']]);

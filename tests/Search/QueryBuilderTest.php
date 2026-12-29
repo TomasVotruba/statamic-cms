@@ -352,10 +352,10 @@ class QueryBuilderTest extends TestCase
         ]);
 
         $results = (new FakeQueryBuilder($items))->withoutData()
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->where('title', 'Frodo');
             })
-            ->orWhere(function ($query) {
+            ->orWhere(function ($query): void {
                 $query->where('title', 'Gandalf')
                     ->orWhere('title', 'Smeagol\'s Precious');
             })
@@ -378,10 +378,10 @@ class QueryBuilderTest extends TestCase
         ]);
 
         $results = (new FakeQueryBuilder($items))->withoutData()
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->where('title', 'Frodo');
             })
-            ->orWhere(function ($query) {
+            ->orWhere(function ($query): void {
                 $query->whereIn('title', ['Frodo', 'Smeagol\'s Precious'])->orWhereIn('title', ['Frodo\'s Precious']);
             })
             ->orWhere('title', 'Sauron')
@@ -604,14 +604,14 @@ class QueryBuilderTest extends TestCase
             ['reference' => 'd', 'title' => 'Smeagol\'s Precious'],
         ]);
 
-        $results = (new FakeQueryBuilder($items))->withoutData()->when(true, function ($query) {
+        $results = (new FakeQueryBuilder($items))->withoutData()->when(true, function ($query): void {
             $query->where('title', 'like', '%Frodo%');
         })->get();
 
         $this->assertCount(2, $results);
         $this->assertEquals(['a', 'c'], $results->map->reference->all());
 
-        $results = (new FakeQueryBuilder($items))->withoutData()->when(false, function ($query) {
+        $results = (new FakeQueryBuilder($items))->withoutData()->when(false, function ($query): void {
             $query->where('title', 'like', '%Frodo%');
         })->get();
 
@@ -629,14 +629,14 @@ class QueryBuilderTest extends TestCase
             ['reference' => 'd', 'title' => 'Smeagol\'s Precious'],
         ]);
 
-        $results = (new FakeQueryBuilder($items))->withoutData()->unless(true, function ($query) {
+        $results = (new FakeQueryBuilder($items))->withoutData()->unless(true, function ($query): void {
             $query->where('title', 'like', '%Frodo%');
         })->get();
 
         $this->assertCount(4, $results);
         $this->assertEquals(['a', 'b', 'c', 'd'], $results->map->reference->all());
 
-        $results = (new FakeQueryBuilder($items))->withoutData()->unless(false, function ($query) {
+        $results = (new FakeQueryBuilder($items))->withoutData()->unless(false, function ($query): void {
             $query->where('title', 'like', '%Frodo%');
         })->get();
 
@@ -654,7 +654,7 @@ class QueryBuilderTest extends TestCase
             ['reference' => 'd', 'title' => 'Smeagol\'s Precious'],
         ]);
 
-        $results = (new FakeQueryBuilder($items))->withoutData()->tap(function ($query) {
+        $results = (new FakeQueryBuilder($items))->withoutData()->tap(function ($query): void {
             $query->where('title', 'like', '%Frodo%');
         })->get();
 

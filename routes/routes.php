@@ -12,7 +12,7 @@ if (config('statamic.api.enabled')) {
         RequireStatamicPro::class,
         HandleAuthentication::class,
         Cache::class,
-    ])->group(function () {
+    ])->group(function (): void {
         Route::middleware(config('statamic.api.middleware'))
             ->name('statamic.api.')
             ->prefix(config('statamic.api.route'))
@@ -21,7 +21,7 @@ if (config('statamic.api.enabled')) {
 }
 
 if (config('statamic.cp.enabled')) {
-    Route::middleware(SwapCpExceptionHandler::class)->group(function () {
+    Route::middleware(SwapCpExceptionHandler::class)->group(function (): void {
         Route::middleware('statamic.cp')
             ->name('statamic.cp.')
             ->prefix(config('statamic.cp.route'))

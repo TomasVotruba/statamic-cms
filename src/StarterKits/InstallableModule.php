@@ -72,7 +72,7 @@ final class InstallableModule extends Module
      */
     protected function installFiles(): self
     {
-        $this->installableFiles()->each(function ($toPath, $fromPath) {
+        $this->installableFiles()->each(function ($toPath, $fromPath): void {
             $this->installFile($fromPath, $toPath, $this->installer->console());
             $this->loadInstalledConfig($toPath);
         });
@@ -205,7 +205,7 @@ final class InstallableModule extends Module
         $this
             ->exportPaths()
             ->reject(fn ($path) => $this->files->exists($this->installableFilesPath($path)))
-            ->each(function ($path) {
+            ->each(function ($path): void {
                 throw new StarterKitException("Starter kit path [{$path}] does not exist.");
             });
 

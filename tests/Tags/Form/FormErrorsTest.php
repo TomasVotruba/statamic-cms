@@ -55,7 +55,7 @@ EOT
     #[Test]
     public function it_renders_errors_from_form_submitting_event()
     {
-        Event::listen(FormSubmitted::class, function () {
+        Event::listen(FormSubmitted::class, function (): void {
             throw ValidationException::withMessages(['custom' => 'This is a custom message']);
         });
 

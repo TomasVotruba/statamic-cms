@@ -7,7 +7,7 @@ use Statamic\Facades\URL;
 use Statamic\Http\Controllers\GlideController;
 
 if (Glide::isUsingHybridCaching()) {
-    Route::group(['prefix' => Glide::route()], function () {
+    Route::group(['prefix' => Glide::route()], function (): void {
         Route::get('{path}', [GlideController::class, 'generateByPath'])->where('path', '.*');
     });
 
@@ -16,8 +16,8 @@ if (Glide::isUsingHybridCaching()) {
 
 Site::all()->map(function ($site) {
     return trim(URL::makeRelative($site->url()), '/');
-})->unique()->each(function ($sitePrefix) {
-    Route::group(['prefix' => $sitePrefix.'/'.Glide::route()], function () {
+})->unique()->each(function ($sitePrefix): void {
+    Route::group(['prefix' => $sitePrefix.'/'.Glide::route()], function (): void {
         Route::get('/asset/{container}/{path?}', [GlideController::class, 'generateByAsset'])->where('path', '.*');
         Route::get('/http/{url}/{filename?}', [GlideController::class, 'generateByUrl']);
         Route::get('{path}', [GlideController::class, 'generateByPath'])->where('path', '.*');

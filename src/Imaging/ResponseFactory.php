@@ -48,7 +48,7 @@ class ResponseFactory implements ResponseFactoryInterface
             $response->isNotModified($this->request);
         }
 
-        $response->setCallback(function () use ($stream) {
+        $response->setCallback(function () use ($stream): void {
             if (ftell($stream) !== 0) {
                 rewind($stream);
             }

@@ -49,7 +49,7 @@ class Column
     {
         return $this
             ->fluentlyGetOrSet('field')
-            ->afterSetter(function ($field) {
+            ->afterSetter(function ($field): void {
                 if (is_null($this->label)) {
                     $this->label(Str::slugToTitle($field), true);
                 }

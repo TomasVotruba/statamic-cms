@@ -13,15 +13,15 @@ class StoresScopedComputedFieldCallbacksTest extends TestCase
     {
         $repository = new FakeRepositoryWithScopedCallbacks;
 
-        $repository->computed('events', 'some_field', $closureA = function ($item, $value) {
+        $repository->computed('events', 'some_field', $closureA = function ($item, $value): void {
             //
         });
 
-        $repository->computed('articles', 'some_field', $closureB = function ($item, $value) {
+        $repository->computed('articles', 'some_field', $closureB = function ($item, $value): void {
             //
         });
 
-        $repository->computed('articles', 'another_field', $closureC = function ($item, $value) {
+        $repository->computed('articles', 'another_field', $closureC = function ($item, $value): void {
             //
         });
 
@@ -42,7 +42,7 @@ class StoresScopedComputedFieldCallbacksTest extends TestCase
     {
         $repository = new FakeRepositoryWithScopedCallbacks;
 
-        $repository->computed(['events', 'articles'], 'some_field', $closure = function ($item, $value) {
+        $repository->computed(['events', 'articles'], 'some_field', $closure = function ($item, $value): void {
             //
         });
 
@@ -61,16 +61,16 @@ class StoresScopedComputedFieldCallbacksTest extends TestCase
         $repository = new FakeRepositoryWithScopedCallbacks;
 
         $repository->computed('events', [
-            'some_field' => $closureA = function ($item, $value) {
+            'some_field' => $closureA = function ($item, $value): void {
                 //
             },
         ]);
 
         $repository->computed('articles', [
-            'some_field' => $closureB = function ($item, $value) {
+            'some_field' => $closureB = function ($item, $value): void {
                 //
             },
-            'another_field' => $closureC = function ($item, $value) {
+            'another_field' => $closureC = function ($item, $value): void {
                 //
             },
         ]);
@@ -93,10 +93,10 @@ class StoresScopedComputedFieldCallbacksTest extends TestCase
         $repository = new FakeRepositoryWithScopedCallbacks;
 
         $repository->computed(['events', 'articles'], [
-            'some_field' => $closureA = function ($item, $value) {
+            'some_field' => $closureA = function ($item, $value): void {
                 //
             },
-            'another_field' => $closureB = function ($item, $value) {
+            'another_field' => $closureB = function ($item, $value): void {
                 //
             },
         ]);

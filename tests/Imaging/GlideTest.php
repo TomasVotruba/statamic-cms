@@ -413,7 +413,7 @@ class GlideTest extends TestCase
     #[DefineEnvironment('hybridCaching')]
     public function hybrid_caching_generates_image_on_first_request_by_url()
     {
-        $this->app->bind(RemoteUrlValidator::class, fn () => new RemoteUrlValidator(function () {
+        $this->app->bind(RemoteUrlValidator::class, fn () => new RemoteUrlValidator(function (): void {
             throw new \Exception('The host should not be resolved when building a URL.');
         }));
 
@@ -534,7 +534,7 @@ class GlideTest extends TestCase
 
         $this->assertFileExists($glidePath = $this->glideCachePath('containers/test_container/foo/hoff.jpg'));
 
-        $cacheKeys->each(function ($cacheKey) {
+        $cacheKeys->each(function ($cacheKey): void {
             $this->assertTrue(Glide::cacheStore()->has($cacheKey));
         });
 
@@ -542,7 +542,7 @@ class GlideTest extends TestCase
 
         $this->assertFileDoesNotExist($glidePath);
 
-        $cacheKeys->each(function ($cacheKey) {
+        $cacheKeys->each(function ($cacheKey): void {
             $this->assertFalse(Glide::cacheStore()->has($cacheKey));
         });
     }
@@ -691,7 +691,7 @@ class GlideTest extends TestCase
 
     private function fakeFfmpeg()
     {
-        $this->mock(Ffmpeg::class, function ($mock) {
+        $this->mock(Ffmpeg::class, function ($mock): void {
             $mock->shouldReceive('available')->andReturnTrue();
             $mock->shouldReceive('extractThumbnail')->andReturnUsing(function ($input, $output) {
                 $thumbnail = UploadedFile::fake()->image('thumbnail.jpg', 30, 60);

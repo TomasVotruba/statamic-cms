@@ -183,12 +183,12 @@ class FieldtypeSampleValuesTest extends TestCase
             'time' => [['type' => 'time'], fn ($value) => $this->assertMatchesRegularExpression('/^\d{2}:\d{2}$/', $value)],
             'link' => [['type' => 'link'], fn ($value) => $this->assertMatchesRegularExpression('/^https?:\/\//', $value)],
             'select' => [['type' => 'select', ...$options], fn ($value) => $this->assertContains($value, ['red', 'blue'])],
-            'select multiple' => [['type' => 'select', 'multiple' => true, ...$options], function ($value) {
+            'select multiple' => [['type' => 'select', 'multiple' => true, ...$options], function ($value): void {
                 $this->assertIsArray($value);
                 $this->assertNotEmpty($value);
                 $this->assertEmpty(array_diff($value, ['red', 'blue']));
             }],
-            'select multiple with max items' => [['type' => 'select', 'multiple' => true, 'max_items' => 1, 'options' => ['a' => 'A', 'b' => 'B', 'c' => 'C']], function ($value) {
+            'select multiple with max items' => [['type' => 'select', 'multiple' => true, 'max_items' => 1, 'options' => ['a' => 'A', 'b' => 'B', 'c' => 'C']], function ($value): void {
                 $this->assertIsArray($value);
                 $this->assertCount(1, $value);
             }],
@@ -202,7 +202,7 @@ class FieldtypeSampleValuesTest extends TestCase
             'group' => [['type' => 'group', 'fields' => [
                 ['handle' => 'city', 'field' => ['type' => 'hidden', 'default' => 'Toronto']],
                 ['handle' => 'agree', 'field' => ['type' => 'toggle']],
-            ]], function ($value) {
+            ]], function ($value): void {
                 $this->assertSame('Toronto', $value['city']);
                 $this->assertIsBool($value['agree']);
             }],

@@ -259,7 +259,7 @@ class FieldtypeTest extends TestCase
     #[Test]
     public function it_gets_the_config_fields()
     {
-        tap(new TestFieldtype, function ($fieldtype) {
+        tap(new TestFieldtype, function ($fieldtype): void {
             $fields = $fieldtype->configFields();
             $this->assertInstanceOf(Fields::class, $fields);
             $this->assertCount(0, $fields->all());
@@ -276,10 +276,10 @@ class FieldtypeTest extends TestCase
         $fields = $fieldtype->configFields();
         $this->assertInstanceOf(ConfigFields::class, $fields);
         $this->assertCount(2, $all = $fields->all());
-        tap($all['foo'], function ($field) {
+        tap($all['foo'], function ($field): void {
             $this->assertEquals('textarea', $field->type());
         });
-        tap($all['max_items'], function ($field) {
+        tap($all['max_items'], function ($field): void {
             $this->assertEquals('integer', $field->type());
         });
     }

@@ -71,7 +71,7 @@ trait QueriesRelationships
             return $this->{$boolean == 'and' ? 'whereJsonContains' : 'orWhereJsonContains'}($relation, ['']);
         }
 
-        return $this->{$boolean == 'and' ? 'where' : 'orWhere'}(function ($subquery) use ($ids, $negate, $relation) {
+        return $this->{$boolean == 'and' ? 'where' : 'orWhere'}(function ($subquery) use ($ids, $negate, $relation): void {
             foreach ($ids as $count => $id) {
                 $method = $count == 0 ? 'whereJsonContains' : 'orWhereJsonContains';
                 if ($negate) {
@@ -182,7 +182,7 @@ trait QueriesRelationships
             [$value, $operator] = [$operator, '='];
         }
 
-        return $this->whereHas($relation, function ($query) use ($column, $operator, $value) {
+        return $this->whereHas($relation, function ($query) use ($column, $operator, $value): void {
             if ($column instanceof Closure) {
                 $column($query);
             } else {
@@ -206,7 +206,7 @@ trait QueriesRelationships
             [$value, $operator] = [$operator, '='];
         }
 
-        return $this->orWhereHas($relation, function ($query) use ($column, $operator, $value) {
+        return $this->orWhereHas($relation, function ($query) use ($column, $operator, $value): void {
             if ($column instanceof Closure) {
                 $column($query);
             } else {

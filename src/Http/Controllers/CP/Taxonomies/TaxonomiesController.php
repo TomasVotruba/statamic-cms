@@ -221,7 +221,7 @@ class TaxonomiesController extends CpController
         $collections = collect($collections);
         $existing = $taxonomy->collections()->map->handle();
 
-        $collections->diff($existing)->each(function ($collection) use ($taxonomy) {
+        $collections->diff($existing)->each(function ($collection) use ($taxonomy): void {
             $collection = Collection::findByHandle($collection);
             $collection->taxonomies(
                 $collection->taxonomies()->map->handle()
@@ -231,7 +231,7 @@ class TaxonomiesController extends CpController
             $collection->save();
         });
 
-        $existing->diff($collections)->each(function ($collection) use ($taxonomy) {
+        $existing->diff($collections)->each(function ($collection) use ($taxonomy): void {
             $collection = Collection::findByHandle($collection);
             $collection->taxonomies(
                 $collection->taxonomies()->map->handle()

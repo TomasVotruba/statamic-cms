@@ -1892,7 +1892,7 @@ EOT;
         $this->assertEquals('hoff.jpg', $entry->get('hero'));
         $this->assertFalse($entry->hasWorkingCopy());
 
-        tap($entry->makeWorkingCopy(), function ($workingCopy) {
+        tap($entry->makeWorkingCopy(), function ($workingCopy): void {
             $workingCopy->save();
         });
 

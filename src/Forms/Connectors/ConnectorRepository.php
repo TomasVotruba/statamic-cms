@@ -22,8 +22,8 @@ class ConnectorRepository
 
     public function routes(): void
     {
-        Route::prefix('forms/{form}/connect')->name('forms.connect.')->group(function () {
-            $this->all()->each(function (Connector $connector) {
+        Route::prefix('forms/{form}/connect')->name('forms.connect.')->group(function (): void {
+            $this->all()->each(function (Connector $connector): void {
                 Route::name($connector::handle().'.')
                     ->prefix($connector::handle())
                     ->middleware('can:editConnections,form')

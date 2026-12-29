@@ -160,7 +160,7 @@ class EntriesTest extends TestCase
         config(['statamic.system.fake_sql_queries' => true]);
 
         $queries = 0;
-        \Illuminate\Support\Facades\Event::listen(\Illuminate\Database\Events\QueryExecuted::class, function () use (&$queries) {
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Database\Events\QueryExecuted::class, function () use (&$queries): void {
             $queries++;
         });
 

@@ -24,7 +24,7 @@ class FluentTagTest extends TestCase
 
         Facades\Collection::make('pages')->save();
 
-        collect(['one', 'two', 'three', 'four', 'five'])->each(function ($slug) {
+        collect(['one', 'two', 'three', 'four', 'five'])->each(function ($slug): void {
             EntryFactory::id($slug)
                 ->collection('pages')
                 ->slug($slug)

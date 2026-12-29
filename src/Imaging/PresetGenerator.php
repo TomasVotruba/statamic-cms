@@ -27,7 +27,7 @@ class PresetGenerator
     {
         $presets = $preset ? [$preset] : $asset->warmPresets();
 
-        collect($presets)->each(function ($preset) use ($asset) {
+        collect($presets)->each(function ($preset) use ($asset): void {
             $this->generator->generateByAsset($asset, ['p' => $preset]);
         });
     }

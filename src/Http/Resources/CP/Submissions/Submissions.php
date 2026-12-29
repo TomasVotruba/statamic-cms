@@ -58,7 +58,7 @@ class Submissions extends ResourceCollection
     {
         $this->setColumns();
 
-        return $this->collection->each(function ($collection) {
+        return $this->collection->each(function ($collection): void {
             $collection
                 ->blueprint($this->blueprint)
                 ->columns($this->requestedColumns());

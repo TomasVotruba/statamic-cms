@@ -134,7 +134,7 @@ class Process
 
         $process = $this->newSymfonyProcess($command, $this->basePath);
 
-        $process->run(function ($type, $buffer) use (&$output, $operateOnOutput) {
+        $process->run(function ($type, $buffer) use (&$output, $operateOnOutput): void {
             $this->prepareErrorOutput($type, $buffer);
             $this->output .= $operateOnOutput($buffer);
         }, $this->env);
@@ -184,7 +184,7 @@ class Process
     {
         $this->resetOutput();
 
-        $process->run(function ($type, $buffer) use (&$output) {
+        $process->run(function ($type, $buffer) use (&$output): void {
             $this->prepareErrorOutput($type, $buffer);
             $this->output .= $buffer;
         }, $this->env);
@@ -208,7 +208,7 @@ class Process
 
         $this->appendOutputToCache($cacheKey, null);
 
-        $process->run(function ($type, $buffer) use ($cacheKey) {
+        $process->run(function ($type, $buffer) use ($cacheKey): void {
             $this->prepareErrorOutput($type, $buffer);
             $this->appendOutputToCache($cacheKey, $buffer);
         }, $this->env);

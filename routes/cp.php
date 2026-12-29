@@ -132,7 +132,7 @@ use Statamic\Http\Middleware\CP\RequireElevatedSession;
 use Statamic\Http\Middleware\RequireStatamicPro;
 use Statamic\Statamic;
 
-Route::group(['prefix' => 'auth'], function () {
+Route::group(['prefix' => 'auth'], function (): void {
     if (config('statamic.cp.auth.enabled', true)) {
         Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
         Route::post('login', [LoginController::class, 'login'])->middleware('throttle:statamic.cp.auth');
@@ -161,13 +161,13 @@ Route::group(['prefix' => 'auth'], function () {
 
     Route::get('stop-impersonating', [ImpersonationController::class, 'stop'])->name('impersonation.stop');
 
-    Route::group(['prefix' => 'passkeys', 'middleware' => 'throttle:statamic.cp.passkeys'], function () {
+    Route::group(['prefix' => 'passkeys', 'middleware' => 'throttle:statamic.cp.passkeys'], function (): void {
         Route::post('/', [PasskeyLoginController::class, 'login'])->name('passkeys.auth');
         Route::get('options', [PasskeyLoginController::class, 'options'])->name('passkeys.auth.options');
     });
 });
 
-Route::middleware('statamic.cp.authenticated')->group(function () {
+Route::middleware('statamic.cp.authenticated')->group(function (): void {
     Statamic::additionalCpRoutes();
 
     Route::get('/', StartPageController::class)->name('index');
@@ -193,7 +193,7 @@ Route::middleware('statamic.cp.authenticated')->group(function () {
     Route::get('collections/{collection}/tree', [CollectionTreeController::class, 'index'])->name('collections.tree.index');
     Route::patch('collections/{collection}/tree', [CollectionTreeController::class, 'update'])->name('collections.tree.update');
 
-    Route::group(['prefix' => 'collections/{collection}/entries'], function () {
+    Route::group(['prefix' => 'collections/{collection}/entries'], function (): void {
         Route::get('/', [EntriesController::class, 'index'])->name('collections.entries.index');
         Route::post('actions', [EntryActionController::class, 'run'])->name('collections.entries.actions.run');
         Route::post('actions/list', [EntryActionController::class, 'bulkActions'])->name('collections.entries.actions.bulk');
@@ -203,7 +203,7 @@ Route::middleware('statamic.cp.authenticated')->group(function () {
         Route::post('reorder', ReorderEntriesController::class)->name('collections.entries.reorder');
         Route::post('{site}', [EntriesController::class, 'store'])->name('collections.entries.store');
 
-        Route::group(['prefix' => '{entry}'], function () {
+        Route::group(['prefix' => '{entry}'], function (): void {
             Route::get('/', [EntriesController::class, 'edit'])->name('collections.entries.edit');
             Route::post('publish', [PublishedEntriesController::class, 'store'])->name('collections.entries.published.store');
             Route::post('unpublish', [PublishedEntriesController::class, 'destroy'])->name('collections.entries.published.destroy');
@@ -229,7 +229,7 @@ Route::middleware('statamic.cp.authenticated')->group(function () {
 
     Route::resource('taxonomies', TaxonomiesController::class);
 
-    Route::group(['prefix' => 'taxonomies/{taxonomy}/terms'], function () {
+    Route::group(['prefix' => 'taxonomies/{taxonomy}/terms'], function (): void {
         Route::get('/', [TermsController::class, 'index'])->name('taxonomies.terms.index');
         Route::post('actions', [TermActionController::class, 'run'])->name('taxonomies.terms.actions.run');
         Route::post('actions/list', [TermActionController::class, 'bulkActions'])->name('taxonomies.terms.actions.bulk');
@@ -237,7 +237,7 @@ Route::middleware('statamic.cp.authenticated')->group(function () {
         Route::post('create/{site}/preview', [TermPreviewController::class, 'create'])->name('taxonomies.terms.preview.create');
         Route::post('{site}', [TermsController::class, 'store'])->name('taxonomies.terms.store');
 
-        Route::group(['prefix' => '{term}/{site?}'], function () {
+        Route::group(['prefix' => '{term}/{site?}'], function (): void {
             Route::get('/', [TermsController::class, 'edit'])->name('taxonomies.terms.edit');
             Route::post('/', [PublishedTermsController::class, 'store'])->name('taxonomies.terms.published.store');
             Route::delete('/', [PublishedTermsController::class, 'destroy'])->name('taxonomies.terms.published.destroy');
@@ -282,7 +282,7 @@ Route::middleware('statamic.cp.authenticated')->group(function () {
     Route::get('sites', [SitesController::class, 'edit'])->name('sites.edit');
     Route::patch('sites', [SitesController::class, 'update'])->name('sites.update');
 
-    Route::group(['prefix' => 'fields'], function () {
+    Route::group(['prefix' => 'fields'], function (): void {
         Route::get('/', [FieldsController::class, 'index'])->name('fields.index');
         Route::post('edit', [FieldsController::class, 'edit'])->name('fields.edit');
         Route::post('update', [FieldsController::class, 'update'])->name('fields.update');
@@ -291,10 +291,10 @@ Route::middleware('statamic.cp.authenticated')->group(function () {
         Route::resource('fieldsets', FieldsetController::class)->except(['show']);
         Route::get('fieldtypes', [FieldtypesController::class, 'index']);
 
-        Route::group(['prefix' => 'blueprints', 'as' => 'blueprints.'], function () {
+        Route::group(['prefix' => 'blueprints', 'as' => 'blueprints.'], function (): void {
             Route::get('/', [BlueprintController::class, 'index'])->name('index');
 
-            Route::group(['prefix' => 'collections/{collection}'], function () {
+            Route::group(['prefix' => 'collections/{collection}'], function (): void {
                 Route::get('/', [CollectionBlueprintsController::class, 'index'])->name('collections.index');
                 Route::get('create', [CollectionBlueprintsController::class, 'create'])->name('collections.create');
                 Route::post('/', [CollectionBlueprintsController::class, 'store'])->name('collections.store');
@@ -305,7 +305,7 @@ Route::middleware('statamic.cp.authenticated')->group(function () {
                 Route::post('reorder', ReorderCollectionBlueprintsController::class)->name('collections.reorder');
             });
 
-            Route::group(['prefix' => 'taxonomies/{taxonomy}'], function () {
+            Route::group(['prefix' => 'taxonomies/{taxonomy}'], function (): void {
                 Route::get('/', [TaxonomyBlueprintsController::class, 'index'])->name('taxonomies.index');
                 Route::get('create', [TaxonomyBlueprintsController::class, 'create'])->name('taxonomies.create');
                 Route::post('/', [TaxonomyBlueprintsController::class, 'store'])->name('taxonomies.store');
@@ -344,7 +344,7 @@ Route::middleware('statamic.cp.authenticated')->group(function () {
     Route::get('updater/{marketplaceProductSlug}', [UpdateProductController::class, 'show'])->name('updater.product');
     Route::get('updater/{marketplaceProductSlug}/changelog', [UpdateProductController::class, 'changelog']);
 
-    Route::group(['prefix' => 'duplicates'], function () {
+    Route::group(['prefix' => 'duplicates'], function (): void {
         Route::get('/', [DuplicatesController::class, 'index'])->name('duplicates');
         Route::post('regenerate', [DuplicatesController::class, 'regenerate'])->name('duplicates.regenerate');
     });
@@ -382,7 +382,7 @@ Route::middleware('statamic.cp.authenticated')->group(function () {
     Route::resource('users', UsersController::class)->except('destroy');
     Route::patch('users/{user}/password', [PasswordController::class, 'update'])->name('users.password.update');
     if (TwoFactor::enabled()) {
-        Route::withoutMiddleware(RedirectIfTwoFactorSetupIncomplete::class)->middleware(RequireElevatedSession::class)->group(function () {
+        Route::withoutMiddleware(RedirectIfTwoFactorSetupIncomplete::class)->middleware(RequireElevatedSession::class)->group(function (): void {
             Route::post('two-factor/enable', [TwoFactorAuthenticationController::class, 'enable'])->name('users.two-factor.enable');
             Route::delete('two-factor', [TwoFactorAuthenticationController::class, 'disable'])->name('users.two-factor.disable');
             Route::post('two-factor/confirm', [TwoFactorAuthenticationController::class, 'confirm'])->name('users.two-factor.confirm');
@@ -408,7 +408,7 @@ Route::middleware('statamic.cp.authenticated')->group(function () {
         Route::get('graphiql', [GraphQLController::class, 'graphiql'])->name('graphql.graphiql');
     }
 
-    Route::group(['prefix' => 'fieldtypes'], function () {
+    Route::group(['prefix' => 'fieldtypes'], function (): void {
         Route::get('relationship', [RelationshipFieldtypeController::class, 'index'])->name('relationship.index');
         Route::post('relationship/data', [RelationshipFieldtypeController::class, 'data'])->name('relationship.data');
         Route::get('relationship/filters', [RelationshipFieldtypeController::class, 'filters'])->name('relationship.filters');
@@ -418,21 +418,21 @@ Route::middleware('statamic.cp.authenticated')->group(function () {
         Route::post('replicator/set', ReplicatorSetController::class)->name('replicator-fieldtype.set');
     });
 
-    Route::group(['prefix' => 'field-action-modal'], function () {
+    Route::group(['prefix' => 'field-action-modal'], function (): void {
         Route::post('resolve', [FieldActionModalController::class, 'resolve'])->name('resolve');
         Route::post('process', [FieldActionModalController::class, 'process'])->name('process');
     });
 
-    Route::group(['prefix' => 'api', 'as' => 'api.'], function () {
+    Route::group(['prefix' => 'api', 'as' => 'api.'], function (): void {
         Route::resource('templates', TemplatesController::class)->only('index');
     });
 
-    Route::group(['prefix' => 'preferences', 'as' => 'preferences.'], function () {
+    Route::group(['prefix' => 'preferences', 'as' => 'preferences.'], function (): void {
         Route::get('/', [PreferenceController::class, 'index'])->name('index');
         Route::get('edit', [UserPreferenceController::class, 'edit'])->name('user.edit');
         Route::patch('/', [UserPreferenceController::class, 'update'])->name('user.update');
 
-        Route::middleware([RequireStatamicPro::class, 'can:manage preferences'])->group(function () {
+        Route::middleware([RequireStatamicPro::class, 'can:manage preferences'])->group(function (): void {
             Route::get('roles/{role}/edit', [RolePreferenceController::class, 'edit'])->name('role.edit');
             Route::patch('roles/{role}', [RolePreferenceController::class, 'update'])->name('role.update');
             Route::get('default/edit', [DefaultPreferenceController::class, 'edit'])->name('default.edit');
@@ -444,13 +444,13 @@ Route::middleware('statamic.cp.authenticated')->group(function () {
 
     });
 
-    Route::group(['prefix' => 'nav', 'as' => 'preferences.nav.'], function () {
+    Route::group(['prefix' => 'nav', 'as' => 'preferences.nav.'], function (): void {
         Route::get('/', [NavController::class, 'index'])->name('index');
         Route::get('edit', [UserNavController::class, 'edit'])->name('user.edit');
         Route::patch('/', [UserNavController::class, 'update'])->name('user.update');
         Route::delete('/', [UserNavController::class, 'destroy'])->name('user.destroy');
 
-        Route::middleware([RequireStatamicPro::class, 'can:manage preferences'])->group(function () {
+        Route::middleware([RequireStatamicPro::class, 'can:manage preferences'])->group(function (): void {
             Route::get('roles/{role}/edit', [RoleNavController::class, 'edit'])->name('role.edit');
             Route::patch('roles/{role}', [RoleNavController::class, 'update'])->name('role.update');
             Route::delete('roles/{role}', [RoleNavController::class, 'destroy'])->name('role.destroy');
@@ -460,7 +460,7 @@ Route::middleware('statamic.cp.authenticated')->group(function () {
         });
     });
 
-    Route::group(['prefix' => 'passkeys'], function () {
+    Route::group(['prefix' => 'passkeys'], function (): void {
         Route::get('/', [PasskeyController::class, 'index'])->name('passkeys.view');
         Route::get('create', [PasskeyController::class, 'create'])->name('passkeys.create');
         Route::post('/', [PasskeyController::class, 'store'])->name('passkeys.store');
@@ -483,7 +483,7 @@ Route::middleware('statamic.cp.authenticated')->group(function () {
     if (config('statamic.users.elevated_sessions_enabled')) {
         Route::get('auth/confirm-password', [ElevatedSessionController::class, 'showForm'])->name('confirm-password');
 
-        Route::withoutMiddleware(RedirectIfTwoFactorSetupIncomplete::class)->group(function () {
+        Route::withoutMiddleware(RedirectIfTwoFactorSetupIncomplete::class)->group(function (): void {
             Route::get('elevated-session', [ElevatedSessionController::class, 'status'])->name('elevated-session.status');
             Route::get('elevated-session/passkey-options', [ElevatedSessionController::class, 'options'])->name('elevated-session.passkey-options')->middleware('throttle:statamic.cp.passkeys');
             Route::post('elevated-session', [ElevatedSessionController::class, 'confirm'])->name('elevated-session.confirm')->middleware('throttle:statamic.cp.auth');

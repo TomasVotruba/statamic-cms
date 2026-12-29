@@ -20,7 +20,7 @@ class UpdateSearchController extends CpController
 
         $availableIndexes = Search::indexes();
 
-        $indexes->each(function ($index) use ($availableIndexes) {
+        $indexes->each(function ($index) use ($availableIndexes): void {
             $name = Str::before($index, '::');
 
             $index = $availableIndexes->get($name) ?? throw new \InvalidArgumentException("Search index [{$name}] is not defined.");

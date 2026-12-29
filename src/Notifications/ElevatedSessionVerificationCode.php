@@ -28,7 +28,7 @@ class ElevatedSessionVerificationCode extends Notification
     {
         return (new MailMessage)
             ->subject(__('statamic::messages.elevated_session_verification_code_notification_subject'))
-            ->when(true, function ($mailMessage) {
+            ->when(true, function ($mailMessage): void {
                 collect(explode("\n", __('statamic::messages.elevated_session_verification_code_notification_body')))
                     ->filter()
                     ->each(fn ($line) => $mailMessage->line($line));

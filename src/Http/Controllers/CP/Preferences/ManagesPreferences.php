@@ -40,7 +40,7 @@ trait ManagesPreferences
 
         $fields->validate();
 
-        $fields->all()->each(function ($field) use ($item) {
+        $fields->all()->each(function ($field) use ($item): void {
             // Theme-specific workaround for lack of fallback logic.
             if ($field->handle() === 'theme') {
                 $item->setPreference('theme', $field->value());
@@ -83,7 +83,7 @@ trait ManagesPreferences
             'icon' => 'light/earth',
         ]);
 
-        Role::all()->each(function ($role) use (&$options) {
+        Role::all()->each(function ($role) use (&$options): void {
             $options->put($role->handle(), [
                 'label' => $role->title(),
                 'url' => cp_route('preferences.role.update', $role->handle()),

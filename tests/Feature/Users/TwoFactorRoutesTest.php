@@ -19,7 +19,7 @@ class TwoFactorRoutesTest extends TestCase
     {
         parent::resolveApplicationConfiguration($app);
 
-        $app->booted(function () {
+        $app->booted(function (): void {
             Route::get('/test-frontend-route', function () {
                 return 'ok';
             })->middleware('statamic.web');

@@ -15,7 +15,7 @@ class AddGraphQLPermission extends UpdateScript
     public function update()
     {
         if (config('statamic.graphql.enabled', false) && Statamic::pro()) {
-            Role::all()->each(function ($role) {
+            Role::all()->each(function ($role): void {
                 $this->updateRole($role);
             });
         }

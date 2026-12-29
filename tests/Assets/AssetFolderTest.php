@@ -189,13 +189,13 @@ class AssetFolderTest extends TestCase
             ->with('path/to/folder', false)
             ->once()
             ->andReturn(collect([
-                tap($this->mock(Asset::class), function ($asset) {
+                tap($this->mock(Asset::class), function ($asset): void {
                     $asset->shouldReceive('lastModified')->once()->andReturn(Carbon::now()->subMinutes(100));
                 }),
-                tap($this->mock(Asset::class), function ($asset) {
+                tap($this->mock(Asset::class), function ($asset): void {
                     $asset->shouldReceive('lastModified')->once()->andReturn(Carbon::now()->subMinutes(5));
                 }),
-                tap($this->mock(Asset::class), function ($asset) {
+                tap($this->mock(Asset::class), function ($asset): void {
                     $asset->shouldReceive('lastModified')->once()->andReturn(Carbon::now()->subMinutes(200));
                 }),
             ]));
@@ -366,12 +366,12 @@ class AssetFolderTest extends TestCase
             'destination/folder/five.txt',
         ]);
 
-        $paths->each(function ($path) use ($disk, $container) {
+        $paths->each(function ($path) use ($disk, $container): void {
             $disk->put($path, '');
             $container->makeAsset($path)->save();
         });
 
-        $paths->each(function ($path) use ($disk) {
+        $paths->each(function ($path) use ($disk): void {
             $metaPath = Str::beforeLast($path, '/').'/.meta/'.Str::afterLast($path, '/').'.yaml';
             $disk->assertExists($path);
             $disk->assertExists($metaPath);
@@ -467,12 +467,12 @@ class AssetFolderTest extends TestCase
             'destination/folder/five.txt',
         ]);
 
-        $paths->each(function ($path) use ($disk, $container) {
+        $paths->each(function ($path) use ($disk, $container): void {
             $disk->put($path, '');
             $container->makeAsset($path)->save();
         });
 
-        $paths->each(function ($path) use ($disk) {
+        $paths->each(function ($path) use ($disk): void {
             $metaPath = Str::beforeLast($path, '/').'/.meta/'.Str::afterLast($path, '/').'.yaml';
             $disk->assertExists($path);
             $disk->assertExists($metaPath);
@@ -570,7 +570,7 @@ class AssetFolderTest extends TestCase
             'destination/folder/five.txt',
         ]);
 
-        $paths->each(function ($path) use ($disk, $container) {
+        $paths->each(function ($path) use ($disk, $container): void {
             $disk->put($path, '');
             $container->makeAsset($path)->save();
         });
@@ -657,7 +657,7 @@ class AssetFolderTest extends TestCase
             'destination/folder/five.txt',
         ]);
 
-        $paths->each(function ($path) use ($disk, $container) {
+        $paths->each(function ($path) use ($disk, $container): void {
             $disk->put($path, '');
             $container->makeAsset($path)->save();
         });
@@ -742,7 +742,7 @@ class AssetFolderTest extends TestCase
             'destination/folder/five.txt',
         ]);
 
-        $paths->each(function ($path) use ($disk, $container) {
+        $paths->each(function ($path) use ($disk, $container): void {
             $disk->put($path, '');
             $container->makeAsset($path)->save();
         });

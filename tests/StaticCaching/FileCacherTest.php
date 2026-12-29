@@ -223,7 +223,7 @@ class FileCacherTest extends TestCase
 
         $cacher = $this->fileCacher(['path' => $path, 'base_url' => 'http://example.com', 'lock_hold_length' => 0], $writer, $cache);
 
-        $writer->concurrentRequest = function () use ($cacher, $url, &$regionKey) {
+        $writer->concurrentRequest = function () use ($cacher, $url, &$regionKey): void {
             $session = new Session($url);
             $regionKey = $session->pushRegion('Log in', [], 'antlers.html')->key();
 

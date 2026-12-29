@@ -30,7 +30,7 @@ class TermAssociationsWarmingTest extends TestCase
         // entries that use it, so the number of those queries is the number of builds.
         config(['statamic.system.fake_sql_queries' => true]);
         $queries = [];
-        Event::listen(QueryExecuted::class, function ($event) use (&$queries) {
+        Event::listen(QueryExecuted::class, function ($event) use (&$queries): void {
             if (str_contains($event->sql, 'tags')) {
                 $queries[] = $event->sql;
             }

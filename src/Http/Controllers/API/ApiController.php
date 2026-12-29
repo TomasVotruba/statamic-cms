@@ -143,7 +143,7 @@ class ApiController extends Controller
     protected function filter($query)
     {
         $this->getFilters()
-            ->each(function ($value, $filter) use ($query) {
+            ->each(function ($value, $filter) use ($query): void {
                 if ($value === 'true') {
                     $value = true;
                 } elseif ($value === 'false') {
@@ -225,7 +225,7 @@ class ApiController extends Controller
     protected function scope($query)
     {
         $this->getScopes()
-            ->each(function ($value, $handle) use ($query) {
+            ->each(function ($value, $handle) use ($query): void {
                 Scope::find($handle)?->apply($query, Arr::wrap($value));
             });
 
@@ -278,7 +278,7 @@ class ApiController extends Controller
         }
 
         collect(explode(',', $sorts))
-            ->each(function ($sort) use ($query) {
+            ->each(function ($sort) use ($query): void {
                 $order = 'asc';
 
                 if (Str::startsWith($sort, '-')) {

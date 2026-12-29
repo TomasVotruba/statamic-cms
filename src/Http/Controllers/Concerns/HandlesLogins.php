@@ -32,7 +32,7 @@ trait HandlesLogins
         return (new Timebox)->call(function ($timebox) use ($request) {
             $provider = $this->guard()->getProvider();
 
-            return tap($provider->retrieveByCredentials($request->only($this->username(), 'password')), function ($user) use ($provider, $request, $timebox) {
+            return tap($provider->retrieveByCredentials($request->only($this->username(), 'password')), function ($user) use ($provider, $request, $timebox): void {
                 if (! $user || ! $provider->validateCredentials($user, ['password' => $request->password])) {
                     $this->failAuthentication($request, $user);
                 }

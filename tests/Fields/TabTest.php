@@ -61,7 +61,7 @@ class TabTest extends TestCase
     public function it_gets_fields()
     {
         $tab = new Tab('test');
-        tap($tab->fields(), function ($fields) {
+        tap($tab->fields(), function ($fields): void {
             $this->assertInstanceOf(Fields::class, $fields);
             $this->assertCount(0, $fields->all());
         });
@@ -86,9 +86,9 @@ class TabTest extends TestCase
             ],
         ]);
 
-        tap($tab->fields(), function ($fields) {
+        tap($tab->fields(), function ($fields): void {
             $this->assertInstanceOf(Fields::class, $fields);
-            tap($fields->all(), function ($items) {
+            tap($fields->all(), function ($items): void {
                 $this->assertCount(2, $items->all());
                 $this->assertEveryItemIsInstanceOf(Field::class, $items);
                 $this->assertEquals(['one', 'two'], $items->map->handle()->values()->all());

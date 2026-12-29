@@ -385,19 +385,19 @@ class TermTest extends TestCase
     {
         $eventsHandled = 0;
 
-        Event::listen(function (TermCreating $event) use (&$eventsHandled) {
+        Event::listen(function (TermCreating $event) use (&$eventsHandled): void {
             $eventsHandled++;
             $this->assertTrue($event->term->isDirty());
         });
-        Event::listen(function (TermSaving $event) use (&$eventsHandled) {
+        Event::listen(function (TermSaving $event) use (&$eventsHandled): void {
             $eventsHandled++;
             $this->assertTrue($event->term->isDirty());
         });
-        Event::listen(function (TermCreated $event) use (&$eventsHandled) {
+        Event::listen(function (TermCreated $event) use (&$eventsHandled): void {
             $eventsHandled++;
             $this->assertTrue($event->term->isDirty());
         });
-        Event::listen(function (TermSaved $event) use (&$eventsHandled) {
+        Event::listen(function (TermSaved $event) use (&$eventsHandled): void {
             $eventsHandled++;
             $this->assertTrue($event->term->isDirty());
         });

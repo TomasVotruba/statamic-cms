@@ -66,7 +66,7 @@ trait GetsQueryResults
 
         Blink::put('tag-paginator', $paginator);
 
-        return tap($paginator, function ($paginator) {
+        return tap($paginator, function ($paginator): void {
             $paginator->setCollection($paginator->getCollection()->values());
         });
     }

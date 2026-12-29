@@ -51,7 +51,7 @@ class HasAugmentedDataTest extends TestCase
 
         $this->assertInstanceOf(Augmented::class, $thing->augmented());
 
-        tap($thing->augmented()->get('foo'), function ($value) use ($thing, $fieldtype) {
+        tap($thing->augmented()->get('foo'), function ($value) use ($thing, $fieldtype): void {
             $this->assertInstanceOf(Value::class, $value);
             $this->assertEquals('AUGMENTED FOO', $value->value());
             $this->assertEquals('FOO', $value->raw());

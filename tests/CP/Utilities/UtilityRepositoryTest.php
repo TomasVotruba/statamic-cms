@@ -44,7 +44,7 @@ class UtilityRepositoryTest extends TestCase
         $utilities = new UtilityRepository;
         $callbackRan = false;
 
-        $utilities->extend(function ($arg) use ($utilities, &$callbackRan) {
+        $utilities->extend(function ($arg) use ($utilities, &$callbackRan): void {
             $this->assertEquals($utilities, $arg);
             $callbackRan = true;
         });
@@ -67,7 +67,7 @@ class UtilityRepositoryTest extends TestCase
 
         $utilities = new UtilityRepository;
 
-        $utilities->extend(function ($utilities) {
+        $utilities->extend(function ($utilities): void {
             $utilities->register('test')
                 ->title(__('and')); // using a translation that will likely never change.
         });

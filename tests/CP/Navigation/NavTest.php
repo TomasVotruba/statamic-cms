@@ -244,7 +244,7 @@ class NavTest extends TestCase
 
         $this->assertFalse($item->isChild());
 
-        $item->children()->each(function ($item) {
+        $item->children()->each(function ($item): void {
             $this->assertTrue($item->isChild());
         });
     }
@@ -455,7 +455,7 @@ class NavTest extends TestCase
     {
         $this->actingAs(tap(User::make()->makeSuper())->save());
 
-        Nav::extend(function ($nav) {
+        Nav::extend(function ($nav): void {
             $nav->jedi('Yoda')->url('/yodas-hut')->icon('green-but-cute-alien');
         });
 
@@ -477,7 +477,7 @@ class NavTest extends TestCase
 
         $this->assertContains('Collections', $this->build()->get('Content')->map->display());
 
-        Nav::extend(function ($nav) {
+        Nav::extend(function ($nav): void {
             $nav->remove('Content', 'Collections');
         });
 
@@ -504,7 +504,7 @@ class NavTest extends TestCase
 
         $this->assertEquals(['Articles', 'Pages'], $collectionsChildren()->map->display()->all());
 
-        Nav::extend(function ($nav) {
+        Nav::extend(function ($nav): void {
             $nav->remove('Content', 'Collections', 'Articles');
         });
 
@@ -514,15 +514,15 @@ class NavTest extends TestCase
     #[Test]
     public function it_sets_the_url()
     {
-        tap(Nav::create('external-absolute')->url('http://domain.com'), function ($nav) {
+        tap(Nav::create('external-absolute')->url('http://domain.com'), function ($nav): void {
             $this->assertEquals('http://domain.com', $nav->url());
         });
 
-        tap(Nav::create('site-relative')->url('/foo/bar'), function ($nav) {
+        tap(Nav::create('site-relative')->url('/foo/bar'), function ($nav): void {
             $this->assertEquals('http://localhost/foo/bar', $nav->url());
         });
 
-        tap(Nav::create('cp-relative')->url('foo/bar'), function ($nav) {
+        tap(Nav::create('cp-relative')->url('foo/bar'), function ($nav): void {
             $this->assertEquals('http://localhost/cp/foo/bar', $nav->url());
         });
     }
@@ -530,15 +530,15 @@ class NavTest extends TestCase
     #[Test]
     public function it_gets_a_cleaner_editable_version_of_the_url()
     {
-        tap(Nav::create('external-absolute')->url('http://domain.com'), function ($nav) {
+        tap(Nav::create('external-absolute')->url('http://domain.com'), function ($nav): void {
             $this->assertEquals('http://domain.com', $nav->editableUrl());
         });
 
-        tap(Nav::create('site-relative')->url('/foo/bar'), function ($nav) {
+        tap(Nav::create('site-relative')->url('/foo/bar'), function ($nav): void {
             $this->assertEquals('/foo/bar', $nav->editableUrl());
         });
 
-        tap(Nav::create('cp-relative')->url('foo/bar'), function ($nav) {
+        tap(Nav::create('cp-relative')->url('foo/bar'), function ($nav): void {
             $this->assertEquals('/cp/foo/bar', $nav->editableUrl());
         });
     }
@@ -690,7 +690,7 @@ class NavTest extends TestCase
         $this->assertEquals(['B1', 'B2'], $item->original()->children()->map->display()->all());
         $this->assertEquals(['Droids', 'Droids'], $item->original()->children()->map->section()->all());
 
-        $item->children()->each(function ($item) {
+        $item->children()->each(function ($item): void {
             $this->assertInstanceOf(NavItem::class, $item->original());
         });
     }
@@ -713,7 +713,7 @@ class NavTest extends TestCase
         $this->actingAs(tap(User::make()->makeSuper())->save());
 
         // Ensure this extension gets applied on top of a fresh core nav state
-        Nav::extend(function ($nav) {
+        Nav::extend(function ($nav): void {
             $nav->jedi('Yoda '.rand()); // This `rand()` call forces a new nav item to be created
         });
 
@@ -730,7 +730,7 @@ class NavTest extends TestCase
     {
         $this->actingAs(tap(User::make()->makeSuper())->save());
 
-        Nav::extend(function ($nav) {
+        Nav::extend(function ($nav): void {
             $nav->remove('Top Level', 'Dashboard'); // Remove default top level dashboard item
         });
 

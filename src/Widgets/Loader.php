@@ -15,7 +15,7 @@ class Loader
 
     private function init($class, $config)
     {
-        return tap(app($class), function ($widget) use ($config) {
+        return tap(app($class), function ($widget) use ($config): void {
             $widget->setConfig($config);
         });
     }

@@ -116,7 +116,7 @@ class ManagerTest extends TestCase
         }
 
         if ($database) {
-            Schema::create('nocache_regions', function (Blueprint $table) {
+            Schema::create('nocache_regions', function (Blueprint $table): void {
                 $table->id();
                 $table->string('key')->unique();
                 $table->string('url')->index();
@@ -148,7 +148,7 @@ class ManagerTest extends TestCase
 
         StaticCache::extend('test', fn () => $cacher);
 
-        $writer->concurrentRequest = function () use ($cacher, $url, $sessionClass, &$regionKey) {
+        $writer->concurrentRequest = function () use ($cacher, $url, $sessionClass, &$regionKey): void {
             $session = new $sessionClass($url);
             $regionKey = $session->pushRegion('Log in', [], 'antlers.html')->key();
 

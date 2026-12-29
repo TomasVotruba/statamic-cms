@@ -17,7 +17,7 @@ trait QueriesOrderBys
             return $query->inRandomOrder();
         }
 
-        $orderBys->each(function ($orderBy) use ($query) {
+        $orderBys->each(function ($orderBy) use ($query): void {
             $query->orderBy($orderBy->sort, $orderBy->direction);
         });
     }

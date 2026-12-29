@@ -286,7 +286,7 @@ class SubmitForm
     {
         collect($assets)
             ->flatten()
-            ->each(function ($id) {
+            ->each(function ($id): void {
                 if ($asset = Asset::find($id)) {
                     $asset->delete();
                 }

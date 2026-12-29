@@ -172,7 +172,7 @@ class AugmentedTest extends TestCase
             }
         };
 
-        tap($augmented->get('foo'), function ($value) use ($fieldtype) {
+        tap($augmented->get('foo'), function ($value) use ($fieldtype): void {
             $this->assertInstanceOf(Value::class, $value);
             $this->assertEquals('bar', $value->raw());
             $this->assertEquals('AUGMENTED BAR', $value->value());
@@ -181,7 +181,7 @@ class AugmentedTest extends TestCase
             $this->assertEquals($this->blueprintThing, $value->augmentable());
         });
 
-        tap($augmented->get('slug'), function ($value) use ($fieldtype) {
+        tap($augmented->get('slug'), function ($value) use ($fieldtype): void {
             $this->assertInstanceOf(Value::class, $value);
             $this->assertEquals('the-thing', $value->raw());
             $this->assertEquals('AUGMENTED THE-THING', $value->value());
@@ -190,7 +190,7 @@ class AugmentedTest extends TestCase
             $this->assertEquals($this->blueprintThing, $value->augmentable());
         });
 
-        tap($augmented->get('baz'), function ($value) {
+        tap($augmented->get('baz'), function ($value): void {
             $this->assertInstanceOf(Value::class, $value);
             $this->assertEquals('qux', $value->raw());
             $this->assertEquals('qux', $value->value());
@@ -199,7 +199,7 @@ class AugmentedTest extends TestCase
             $this->assertEquals($this->blueprintThing, $value->augmentable());
         });
 
-        tap($augmented->get('the_slug'), function ($value) {
+        tap($augmented->get('the_slug'), function ($value): void {
             $this->assertInstanceOf(Value::class, $value);
             $this->assertEquals('the-thing', $value->raw());
             $this->assertEquals('the-thing', $value->value());
@@ -208,7 +208,7 @@ class AugmentedTest extends TestCase
             $this->assertEquals($this->blueprintThing, $value->augmentable());
         });
 
-        tap($augmented->get('hello'), function ($value) {
+        tap($augmented->get('hello'), function ($value): void {
             $this->assertInstanceOf(Value::class, $value);
             $this->assertEquals('world', $value->raw());
             $this->assertEquals('world', $value->value());
@@ -217,7 +217,7 @@ class AugmentedTest extends TestCase
             $this->assertEquals($this->blueprintThing, $value->augmentable());
         });
 
-        tap($augmented->get('unknown'), function ($value) {
+        tap($augmented->get('unknown'), function ($value): void {
             $this->assertInstanceOf(Value::class, $value);
             $this->assertNull($value->raw());
             $this->assertNull($value->value());
@@ -247,7 +247,7 @@ class AugmentedTest extends TestCase
             }
         };
 
-        tap($augmented->get('foo'), function ($value) {
+        tap($augmented->get('foo'), function ($value): void {
             $this->assertInstanceOf(Value::class, $value);
             $this->assertEquals('bar', $value->raw());
             $this->assertEquals('bar', $value->value());

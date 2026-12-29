@@ -153,7 +153,7 @@ class CreateEntryTest extends TestCase
             ->actingAs($user)
             ->get(cp_route('collections.entries.create', ['test', 'en']))
             ->assertOk()
-            ->assertInertia(function ($page) {
+            ->assertInertia(function ($page): void {
                 $fields = collect($page->toArray()['props']['blueprint']['tabs'])
                     ->flatMap(fn ($tab) => collect($tab['sections'])->flatMap(fn ($section) => $section['fields']))
                     ->keyBy('handle');

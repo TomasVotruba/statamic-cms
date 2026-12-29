@@ -172,7 +172,7 @@ class Arr extends Fieldtype
             return [];
         }
 
-        return [function ($handle, $value, Closure $fail) {
+        return [function ($handle, $value, Closure $fail): void {
             $values = collect($value);
 
             if ($values->has('null')) {

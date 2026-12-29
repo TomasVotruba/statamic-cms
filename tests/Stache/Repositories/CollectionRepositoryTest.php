@@ -52,25 +52,25 @@ class CollectionRepositoryTest extends TestCase
     #[Test]
     public function it_gets_a_collection_by_handle()
     {
-        tap($this->repo->findByHandle('alphabetical'), function ($collection) {
+        tap($this->repo->findByHandle('alphabetical'), function ($collection): void {
             $this->assertInstanceOf(Collection::class, $collection);
             $this->assertEquals('alphabetical', $collection->handle());
             $this->assertEquals('Alphabetical', $collection->title());
         });
 
-        tap($this->repo->findByHandle('blog'), function ($collection) {
+        tap($this->repo->findByHandle('blog'), function ($collection): void {
             $this->assertInstanceOf(Collection::class, $collection);
             $this->assertEquals('blog', $collection->handle());
             $this->assertEquals('Blog', $collection->title());
         });
 
-        tap($this->repo->findByHandle('numeric'), function ($collection) {
+        tap($this->repo->findByHandle('numeric'), function ($collection): void {
             $this->assertInstanceOf(Collection::class, $collection);
             $this->assertEquals('numeric', $collection->handle());
             $this->assertEquals('Numeric', $collection->title());
         });
 
-        tap($this->repo->findByHandle('pages'), function ($collection) {
+        tap($this->repo->findByHandle('pages'), function ($collection): void {
             $this->assertInstanceOf(Collection::class, $collection);
             $this->assertEquals('pages', $collection->handle());
             $this->assertEquals('Pages', $collection->title());

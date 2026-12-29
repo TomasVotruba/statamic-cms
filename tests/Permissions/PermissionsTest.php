@@ -35,7 +35,7 @@ class PermissionsTest extends TestCase
         $permission = $permissions->make('one');
         $this->assertCount(0, $permissions->all());
 
-        $permissions->register($permission, function ($p) {
+        $permissions->register($permission, function ($p): void {
             $p->value('adjusted');
         });
         $this->assertCount(1, $permissions->all());
@@ -61,7 +61,7 @@ class PermissionsTest extends TestCase
     {
         $permissions = new Permissions;
 
-        $permissions->register('one', function ($permission) use ($permissions) {
+        $permissions->register('one', function ($permission) use ($permissions): void {
             $permission->children([
                 $permissions->make('two'),
             ]);
@@ -79,18 +79,18 @@ class PermissionsTest extends TestCase
         $permissions = new Permissions;
 
         $one = $two = null;
-        $permissions->group('foo', 'Foo', function () use ($permissions, &$one, &$two) {
+        $permissions->group('foo', 'Foo', function () use ($permissions, &$one, &$two): void {
             $one = $permissions->register('one');
             $two = $permissions->register('two');
         });
 
         $three = null;
-        $permissions->group('bar', 'Bar', function () use ($permissions, &$three) {
+        $permissions->group('bar', 'Bar', function () use ($permissions, &$three): void {
             $three = $permissions->register('three');
         });
 
         $four = null;
-        $permissions->group('foo', function () use ($permissions, &$four) {
+        $permissions->group('foo', function () use ($permissions, &$four): void {
             $four = $permissions->register('four');
         });
 
@@ -107,7 +107,7 @@ class PermissionsTest extends TestCase
         $permissions = new Permissions;
         $callbackRan = false;
 
-        $permissions->extend(function ($arg) use ($permissions, &$callbackRan) {
+        $permissions->extend(function ($arg) use ($permissions, &$callbackRan): void {
             $this->assertEquals($permissions, $arg);
             $callbackRan = true;
         });
@@ -126,7 +126,7 @@ class PermissionsTest extends TestCase
         $permissions->register('one');
         $permissions->register('two');
 
-        $permissions->extend(function ($preference) {
+        $permissions->extend(function ($preference): void {
             $preference->register('three');
         });
 
@@ -145,7 +145,7 @@ class PermissionsTest extends TestCase
         $permissions = new Permissions;
 
         $callbackCount = 0;
-        $permissions->extend(function ($arg) use ($permissions, &$callbackCount) {
+        $permissions->extend(function ($arg) use ($permissions, &$callbackCount): void {
             $this->assertEquals($permissions, $arg);
             $callbackCount = true;
         });
@@ -363,7 +363,7 @@ class PermissionsTest extends TestCase
     {
         $permissions = new Permissions;
 
-        $permissions->register('one', function ($permission) {
+        $permissions->register('one', function ($permission): void {
             $permission->label('Test');
         });
 
@@ -376,15 +376,15 @@ class PermissionsTest extends TestCase
 
     public function setupComplicatedTest($permissions)
     {
-        $permissions->register('one', function ($permission) use ($permissions) {
+        $permissions->register('one', function ($permission) use ($permissions): void {
             $permission->children([
                 $permissions->make('child-one'),
                 $permissions->make('child-two'),
             ]);
         });
 
-        $permissions->group('test', 'Test Group', function () use ($permissions) {
-            $permissions->register('two', function ($permission) use ($permissions) {
+        $permissions->group('test', 'Test Group', function () use ($permissions): void {
+            $permissions->register('two', function ($permission) use ($permissions): void {
                 $permission->children([
                     $permissions->make('child-three')->children([
                         $permissions->make('nested-child'),
@@ -395,8 +395,8 @@ class PermissionsTest extends TestCase
 
         $permissions->register('three');
 
-        $permissions->group('group-with-replacements', 'Group with Replacements', function () use ($permissions) {
-            $permissions->register('four {placeholder}', function ($permission) use ($permissions) {
+        $permissions->group('group-with-replacements', 'Group with Replacements', function () use ($permissions): void {
+            $permissions->register('four {placeholder}', function ($permission) use ($permissions): void {
                 $permission->children([
                     $permissions->make('replaced child {placeholder}')->label('Replaced :placeholder')->children([
                         $permissions->make('replaced nested child {placeholder}')

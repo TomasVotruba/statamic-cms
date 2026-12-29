@@ -189,7 +189,7 @@ class TermRepository implements RepositoryContract
 
     protected function ensureAssociations()
     {
-        Taxonomy::all()->each(function ($taxonomy) {
+        Taxonomy::all()->each(function ($taxonomy): void {
             $this->store->store($taxonomy->handle())->index('associations');
         });
     }

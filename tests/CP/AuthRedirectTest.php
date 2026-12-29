@@ -22,8 +22,8 @@ class AuthRedirectTest extends TestCase
     {
         parent::resolveApplicationConfiguration($app);
 
-        Statamic::pushCpRoutes(function () {
-            Route::get('hammertime', function () {
+        Statamic::pushCpRoutes(function (): void {
+            Route::get('hammertime', function (): void {
                 throw new AuthorizationException("Can't touch this.");
             });
         });

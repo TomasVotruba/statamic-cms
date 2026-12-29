@@ -112,7 +112,7 @@ class Translate extends Command
 
                 return ! in_array($filename, $this->excluded);
             })
-            ->each(function ($file) use ($lang) {
+            ->each(function ($file) use ($lang): void {
                 $this->translateKeyFile($file, $lang);
             });
     }

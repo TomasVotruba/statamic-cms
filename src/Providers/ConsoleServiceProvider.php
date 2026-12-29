@@ -64,7 +64,7 @@ class ConsoleServiceProvider extends ServiceProvider
 
     public function boot()
     {
-        Artisan::starting(function ($artisan) {
+        Artisan::starting(function ($artisan): void {
             $artisan->resolveCommands($this->commands);
         });
 

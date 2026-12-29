@@ -80,7 +80,7 @@ EOL;
         $this->assertEquals(File::disk('test'), $item->disk());
         $this->assertEquals('example', $item->handle());
         $this->assertEquals('Example', $item->title());
-        tap($item->assets(), function ($assets) {
+        tap($item->assets(), function ($assets): void {
             $this->assertEveryItemIsInstanceOf(Asset::class, $assets);
             $this->assertEquals([
                 'a.txt' => ['title' => 'File A'],

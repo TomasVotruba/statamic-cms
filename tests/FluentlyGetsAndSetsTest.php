@@ -123,7 +123,7 @@ class Entry
     public function route($route = null)
     {
         return $this->fluentlyGetOrSet('route')
-            ->afterSetter(function ($route) {
+            ->afterSetter(function ($route): void {
                 $this->url = $route;
             })
             ->value($route);

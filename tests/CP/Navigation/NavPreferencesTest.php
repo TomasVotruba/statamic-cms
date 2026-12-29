@@ -1450,7 +1450,7 @@ class NavPreferencesTest extends TestCase
     #[Test]
     public function preferences_are_applied_after_addon_nav_extensions()
     {
-        Facades\CP\Nav::extend(function ($nav) {
+        Facades\CP\Nav::extend(function ($nav): void {
             $nav->tools('SEO Pro')
                 ->url('/cp/seo-pro')
                 ->children([
@@ -1478,7 +1478,7 @@ class NavPreferencesTest extends TestCase
     #[Test]
     public function it_can_rename_extended_sections_that_dont_follow_title_case_convention()
     {
-        Facades\CP\Nav::extend(function ($nav) {
+        Facades\CP\Nav::extend(function ($nav): void {
             $nav->name('SEO Settings')
                 ->section('SEO pro') // This being two words with 'pro' not being title case, caused a bug where preferences weren't properly applied
                 ->url('/cp/seo-pro');
@@ -1500,7 +1500,7 @@ class NavPreferencesTest extends TestCase
     #[Test]
     public function it_can_hide_extended_sections_that_dont_follow_title_case_convention()
     {
-        Facades\CP\Nav::extend(function ($nav) {
+        Facades\CP\Nav::extend(function ($nav): void {
             $nav->name('SEO Settings')
                 ->section('SEO pro') // This being two words with 'pro' not being title case, caused a bug where preferences weren't properly applied
                 ->url('/cp/seo-pro')
@@ -1527,7 +1527,7 @@ class NavPreferencesTest extends TestCase
     #[Test]
     public function it_can_create_new_items_in_extended_sections_that_dont_follow_title_case_convention()
     {
-        Facades\CP\Nav::extend(function ($nav) {
+        Facades\CP\Nav::extend(function ($nav): void {
             $nav->name('SEO Settings')
                 ->section('SEO pro') // This being two words with 'pro' not being title case, caused a bug where preferences weren't properly applied
                 ->url('/cp/seo-pro');
@@ -1554,7 +1554,7 @@ class NavPreferencesTest extends TestCase
     #[Test]
     public function it_hides_section_when_all_items_are_moved_out_of_section()
     {
-        Facades\CP\Nav::extend(function ($nav) {
+        Facades\CP\Nav::extend(function ($nav): void {
             $nav->name('SEO Settings')
                 ->section('SEO Pro')
                 ->url('/cp/seo-pro');

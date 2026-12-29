@@ -84,7 +84,7 @@ class Link extends Fieldtype
     {
         return [
             ...parent::rules(),
-            function ($attribute, $value, $fail) {
+            function ($attribute, $value, $fail): void {
                 $parent = $this->field->parent();
 
                 if ($this->field->handle() === 'redirect' && $parent instanceof Entry && $value === 'entry::'.$parent->id()) {

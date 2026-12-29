@@ -186,7 +186,7 @@ class MakeAddon extends GeneratorCommand
             return $this;
         }
 
-        $optional->each(function ($type) {
+        $optional->each(function ($type): void {
             $this->runOptionalAddonGenerator($type);
         });
 
@@ -201,7 +201,7 @@ class MakeAddon extends GeneratorCommand
     protected function installComposerDependencies()
     {
         spin(
-            function () {
+            function (): void {
                 try {
                     Composer::withoutQueue()->throwOnFailure()->install($this->addonPath());
                 } catch (ProcessException $exception) {
@@ -257,7 +257,7 @@ class MakeAddon extends GeneratorCommand
         $this->addRepositoryPath();
 
         spin(
-            function () {
+            function (): void {
                 try {
                     Composer::withoutQueue()->throwOnFailure()->require($this->package, '*@dev');
                 } catch (ProcessException $exception) {

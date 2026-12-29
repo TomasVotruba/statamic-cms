@@ -201,7 +201,7 @@ class CollectionEntriesStore extends ChildStore
             return;
         }
 
-        $collection->structure()->trees()->each(function ($tree) use ($id) {
+        $collection->structure()->trees()->each(function ($tree) use ($id): void {
             $tree
                 ->remove($id)
                 ->save();
@@ -370,7 +370,7 @@ class CollectionEntriesStore extends ChildStore
     {
         $copy = clone $entry;
 
-        Closure::bind(function () {
+        Closure::bind(function (): void {
             // A copy read from the cache doesn't carry these (see Entry::__sleep).
             $this->cachedKeys = $this->computedCallbackCache = $this->siteCache = $this->augmentationReferenceKey = null;
 

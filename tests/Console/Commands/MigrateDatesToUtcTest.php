@@ -39,7 +39,7 @@ class MigrateDatesToUtcTest extends TestCase
 
     protected function defineEnvironment($app)
     {
-        tap($app['config'], function ($config) {
+        tap($app['config'], function ($config): void {
             // Set the timezone to something different from UTC and what the commands would be run with.
             $config->set('app.timezone', 'America/New_York');
         });

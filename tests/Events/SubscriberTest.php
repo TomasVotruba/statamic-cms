@@ -82,7 +82,7 @@ class SubscriberTest extends TestCase
         $this->assertEventHandledCount(1, PunSaved::class);
         $this->assertEventHandledCount(1, PunDeleted::class);
 
-        StaticCachePunSubscriber::withoutListeners(function () {
+        StaticCachePunSubscriber::withoutListeners(function (): void {
             PunSaved::dispatch();
             PunDeleted::dispatch();
         });

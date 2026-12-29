@@ -45,7 +45,7 @@ class AssignRoles extends Action
 
     public function run($users, $values)
     {
-        $users->each(function ($user) use ($values) {
+        $users->each(function ($user) use ($values): void {
             foreach ($values['roles'] as $role) {
                 $user->assignRole($role);
             }

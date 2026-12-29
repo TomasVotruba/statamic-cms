@@ -52,7 +52,7 @@ trait HasNavBuilder
             'icon' => 'earth',
         ]);
 
-        Role::all()->each(function ($role) use (&$options) {
+        Role::all()->each(function ($role) use (&$options): void {
             $options->put($role->handle(), [
                 'label' => $role->title(),
                 'url' => cp_route('preferences.nav.role.update', $role->handle()),

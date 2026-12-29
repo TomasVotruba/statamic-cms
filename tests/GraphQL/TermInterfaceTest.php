@@ -25,19 +25,19 @@ class TermInterfaceTest extends TestCase
 
         Taxonomy::make('product_categories')->save();
         Taxonomy::make('tags')->save();
-        $catTypeOne = tap($this->partialMock(Blueprint::class), function ($m) {
+        $catTypeOne = tap($this->partialMock(Blueprint::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('category_type_one');
             $m->shouldReceive('addGqlTypes')->once();
         });
-        $catTypeTwo = tap($this->partialMock(Blueprint::class), function ($m) {
+        $catTypeTwo = tap($this->partialMock(Blueprint::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('category_type_two');
             $m->shouldReceive('addGqlTypes')->once();
         });
-        $tagTypeOne = tap($this->partialMock(Blueprint::class), function ($m) {
+        $tagTypeOne = tap($this->partialMock(Blueprint::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('tag_type_one');
             $m->shouldReceive('addGqlTypes')->once();
         });
-        $tagTypeTwo = tap($this->partialMock(Blueprint::class), function ($m) {
+        $tagTypeTwo = tap($this->partialMock(Blueprint::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('tag_type_two');
             $m->shouldReceive('addGqlTypes')->once();
         });

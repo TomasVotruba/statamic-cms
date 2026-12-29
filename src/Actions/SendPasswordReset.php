@@ -44,7 +44,7 @@ class SendPasswordReset extends Action
 
     public function run($users, $values)
     {
-        $users->each(function ($user) {
+        $users->each(function ($user): void {
             $user->password()
                 ? $user->generateTokenAndSendPasswordResetNotification()
                 : $user->generateTokenAndSendActivateAccountNotification();

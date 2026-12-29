@@ -20,7 +20,7 @@ class ClearStateTest extends TestCase
     {
         parent::resolveApplicationConfiguration($app);
 
-        $app->booted(function () {
+        $app->booted(function (): void {
             Route::get('/provide-to-script', function () {
                 Statamic::provideToScript(['request' => 'value']);
 

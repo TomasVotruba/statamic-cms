@@ -153,7 +153,7 @@ class GlideManager
 
         // Delete generated glide cache for asset.
         // Make sure to use the default cache path when clearing the cache
-        tap($this->server(), function ($server) use ($pathPrefix, $asset) {
+        tap($this->server(), function ($server) use ($pathPrefix, $asset): void {
             $customCallable = $server->getCachePathCallable();
             $server->setCachePathCallable(null);
             $server->deleteCache($pathPrefix.'/'.$asset->path());

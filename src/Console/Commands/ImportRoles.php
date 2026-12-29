@@ -71,7 +71,7 @@ class ImportRoles extends Command
         progress(
             label: 'Importing roles...',
             steps: $roles,
-            callback: function ($role) {
+            callback: function ($role): void {
                 $eloquentRole = Role::make($role->handle())
                     ->title($role->title())
                     ->permissions($role->permissions())

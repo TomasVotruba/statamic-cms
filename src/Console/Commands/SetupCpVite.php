@@ -154,7 +154,7 @@ class SetupCpVite extends Command
     private function appendViteSnippetToAppServiceProvider(): self
     {
         spin(
-            callback: function () {
+            callback: function (): void {
                 $this->addImportToAppServiceProvider('Statamic\\Statamic');
 
                 $this->addCodeToAppServiceProvidersBootMethod(<<<'PHP'

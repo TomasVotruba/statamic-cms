@@ -63,7 +63,7 @@ class InstallCollaboration extends Command
         }
 
         spin(
-            callback: function () {
+            callback: function (): void {
                 Process::run([
                     (new PhpExecutableFinder())->find(false) ?: 'php',
                     defined('ARTISAN_BINARY') ? ARTISAN_BINARY : 'artisan',
@@ -93,7 +93,7 @@ class InstallCollaboration extends Command
 
         if ($driver === 'Laravel Reverb') {
             spin(
-                callback: function () {
+                callback: function (): void {
                     Composer::withoutQueue()->throwOnFailure()->require('laravel/reverb', '@beta');
 
                     Process::run([
@@ -110,7 +110,7 @@ class InstallCollaboration extends Command
 
         if ($driver === 'Pusher') {
             spin(
-                callback: function () {
+                callback: function (): void {
                     Composer::withoutQueue()->throwOnFailure()->require('pusher/pusher-php-server');
 
                     $this->addPusherEnvironmentVariables();

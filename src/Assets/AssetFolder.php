@@ -152,7 +152,7 @@ class AssetFolder implements Arrayable, ContainsQueryableValues, Contract
 
         $cache->all()->keys()->filter(function ($path) {
             return Str::startsWith($path.'/', $this->path().'/');
-        })->each(function ($path) use ($cache) {
+        })->each(function ($path) use ($cache): void {
             $cache->forget($path);
         });
         $cache->save();

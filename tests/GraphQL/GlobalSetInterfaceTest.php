@@ -26,11 +26,11 @@ class GlobalSetInterfaceTest extends TestCase
         GlobalSet::make('social_media')->save();
         GlobalSet::make('company_details')->save();
         GlobalSet::make('without_blueprint')->save();
-        $social = tap($this->partialMock(Blueprint::class), function ($m) {
+        $social = tap($this->partialMock(Blueprint::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('article');
             $m->shouldReceive('addGqlTypes')->once();
         });
-        $company = tap($this->partialMock(Blueprint::class), function ($m) {
+        $company = tap($this->partialMock(Blueprint::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('art_directed');
             $m->shouldReceive('addGqlTypes')->once();
         });

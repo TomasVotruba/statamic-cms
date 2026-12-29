@@ -61,7 +61,7 @@ class NavigationTreeController extends CpController
 
     private function updateData(array $data, Blueprint $blueprint)
     {
-        collect($data)->each(function ($branch, $id) use ($blueprint) {
+        collect($data)->each(function ($branch, $id) use ($blueprint): void {
             $values = $blueprint->fields()
                 ->addValues($branch['values'] ?? [])
                 ->process()

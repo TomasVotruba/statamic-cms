@@ -194,10 +194,10 @@ class TermQueryBuilderTest extends TestCase
         Term::make('e')->taxonomy('tags')->data(['test' => 'raz'])->save();
 
         $terms = Term::query()
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->where('test', 'foo');
             })
-            ->orWhere(function ($query) {
+            ->orWhere(function ($query): void {
                 $query->where('test', 'baz');
             })
             ->orWhere('test', 'raz')
@@ -219,10 +219,10 @@ class TermQueryBuilderTest extends TestCase
         Term::make('f')->taxonomy('tags')->data(['test' => 'chaz'])->save();
 
         $terms = Term::query()
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->where('test', 'foo');
             })
-            ->orWhere(function ($query) {
+            ->orWhere(function ($query): void {
                 $query->whereIn('test', ['baz', 'raz']);
             })
             ->orWhere('test', 'chaz')
@@ -244,7 +244,7 @@ class TermQueryBuilderTest extends TestCase
 
         $terms = Term::query()
             ->where('test', 'foo')
-            ->orWhere(function ($query) {
+            ->orWhere(function ($query): void {
                 $query->whereNotIn('test', ['baz', 'raz']);
             })
             ->get();
@@ -838,7 +838,7 @@ class TermQueryBuilderTest extends TestCase
         $this->assertCount(2, $terms);
         $this->assertEquals(['b', 'c'], $terms->map->slug->all());
 
-        $terms = Term::query()->whereHas('terms_field', function ($subquery) {
+        $terms = Term::query()->whereHas('terms_field', function ($subquery): void {
             $subquery->where('title', 'a');
         })
             ->get();
@@ -846,7 +846,7 @@ class TermQueryBuilderTest extends TestCase
         $this->assertCount(1, $terms);
         $this->assertEquals(['b'], $terms->map->slug->all());
 
-        $terms = Term::query()->whereDoesntHave('terms_field', function ($subquery) {
+        $terms = Term::query()->whereDoesntHave('terms_field', function ($subquery): void {
             $subquery->where('title', 'a');
         })
             ->get();
@@ -871,7 +871,7 @@ class TermQueryBuilderTest extends TestCase
         $this->assertCount(2, $terms);
         $this->assertEquals(['b', 'c'], $terms->map->slug->all());
 
-        $terms = Term::query()->whereHas('terms_field', function ($subquery) {
+        $terms = Term::query()->whereHas('terms_field', function ($subquery): void {
             $subquery->where('slug', 'b');
         })
             ->get();
@@ -879,7 +879,7 @@ class TermQueryBuilderTest extends TestCase
         $this->assertCount(1, $terms);
         $this->assertEquals(['c'], $terms->map->slug->all());
 
-        $terms = Term::query()->whereDoesntHave('terms_field', function ($subquery) {
+        $terms = Term::query()->whereDoesntHave('terms_field', function ($subquery): void {
             $subquery->where('title', 'b');
         })
             ->get();

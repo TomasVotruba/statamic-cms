@@ -13,7 +13,7 @@ class AddPerEntryPermissions extends UpdateScript
 
     public function update()
     {
-        Role::all()->each(function ($role) {
+        Role::all()->each(function ($role): void {
             $this->updateRole($role);
         });
     }
@@ -23,21 +23,21 @@ class AddPerEntryPermissions extends UpdateScript
         $this->getMatchingPermissions($role->permissions(), '/^edit (\w+) entries$/')
             ->filter
             ->capture
-            ->each(function ($match) use ($role) {
+            ->each(function ($match) use ($role): void {
                 $role->addPermission("edit other authors {$match->capture} entries");
             });
 
         $this->getMatchingPermissions($role->permissions(), '/^publish (\w+) entries$/')
             ->filter
             ->capture
-            ->each(function ($match) use ($role) {
+            ->each(function ($match) use ($role): void {
                 $role->addPermission("publish other authors {$match->capture} entries");
             });
 
         $this->getMatchingPermissions($role->permissions(), '/^delete (\w+) entries$/')
             ->filter
             ->capture
-            ->each(function ($match) use ($role) {
+            ->each(function ($match) use ($role): void {
                 $role->addPermission("delete other authors {$match->capture} entries");
             });
 

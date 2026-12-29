@@ -807,7 +807,7 @@ class Collection implements Arrayable, ArrayAccess, AugmentableContract, Contain
             return false;
         }
 
-        $this->queryEntries()->get()->each(function ($entry) use ($withEvents) {
+        $this->queryEntries()->get()->each(function ($entry) use ($withEvents): void {
             $entry->deleteDescendants($withEvents);
             $withEvents ? $entry->delete() : $entry->deleteQuietly();
         });

@@ -76,7 +76,7 @@ class GlideClear extends Command
         $bar = $this->output->createProgressBar($files->count());
         $bar->setFormat('[%current%/%max%] Deleting <comment>%path%</comment>...');
 
-        $files->each(function ($path) use ($disk, $bar) {
+        $files->each(function ($path) use ($disk, $bar): void {
             $bar->setMessage($path, 'path');
             $disk->delete($path);
             $bar->advance();

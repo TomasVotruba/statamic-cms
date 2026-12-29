@@ -20,7 +20,7 @@ class StructuredEntryIndexUpdatesTest extends TestCase
     {
         $writes = 0;
 
-        Event::listen(KeyWritten::class, function ($event) use ($index, &$writes) {
+        Event::listen(KeyWritten::class, function ($event) use ($index, &$writes): void {
             if ($event->key === "stache::indexes::entries::pages::$index") {
                 $writes++;
             }

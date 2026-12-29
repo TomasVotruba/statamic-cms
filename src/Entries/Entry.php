@@ -265,14 +265,14 @@ class Entry implements Arrayable, ArrayAccess, Augmentable, BulkAugmentable, Con
         }
 
         if ($this->hasStructure()) {
-            tap($this->structure(), function ($structure) {
-                tap($structure->in($this->locale()), function ($tree) {
+            tap($this->structure(), function ($structure): void {
+                tap($structure->in($this->locale()), function ($tree): void {
                     // Ugly, but it's moving all the child pages to the parent. TODO: Tidy.
                     $parent = $this->parent();
                     if (optional($parent)->isRoot()) {
                         $parent = null;
                     }
-                    $this->page()?->pages()->all()->each(function ($child) use ($tree, $parent) {
+                    $this->page()?->pages()->all()->each(function ($child) use ($tree, $parent): void {
                         $tree->move($child->id(), optional($parent)->id());
                     });
                     $tree->remove($this);
@@ -295,7 +295,7 @@ class Entry implements Arrayable, ArrayAccess, Augmentable, BulkAugmentable, Con
 
     public function deleteDescendants($withEvents = true)
     {
-        $this->descendants()->each(function ($entry) use ($withEvents) {
+        $this->descendants()->each(function ($entry) use ($withEvents): void {
             $entry->deleteDescendants($withEvents);
             $withEvents ? $entry->delete() : $entry->deleteQuietly();
         });
@@ -311,7 +311,7 @@ class Entry implements Arrayable, ArrayAccess, Augmentable, BulkAugmentable, Con
             ->where('collection', $this->collectionHandle())
             ->where('origin', $this->id())
             ->get()
-            ->each(function ($loc) {
+            ->each(function ($loc): void {
                 $loc
                     ->origin(null)
                     ->data($this->data()->merge($loc->data()))
@@ -490,7 +490,7 @@ class Entry implements Arrayable, ArrayAccess, Augmentable, BulkAugmentable, Con
         if ($isNew && ! $this->hasOrigin() && $this->collection()->propagate()) {
             $this->collection()->sites()
                 ->reject($this->site()->handle())
-                ->each(function ($siteHandle) use ($withEvents) {
+                ->each(function ($siteHandle) use ($withEvents): void {
                     $this->makeLocalization($siteHandle)->{$withEvents ? 'save' : 'saveQuietly'}();
                 });
         }
@@ -923,7 +923,7 @@ class Entry implements Arrayable, ArrayAccess, Augmentable, BulkAugmentable, Con
 
     private function flushDescendantsCache($entry): void
     {
-        $entry->ancestors()->prepend($entry)->each(function ($entry) {
+        $entry->ancestors()->prepend($entry)->each(function ($entry): void {
             Blink::forget('entry-descendants-'.$entry->id());
             Blink::forget('entry-all-descendants-'.$entry->id());
         });
@@ -965,7 +965,7 @@ class Entry implements Arrayable, ArrayAccess, Augmentable, BulkAugmentable, Con
         $tree = $structure->in($site);
         $parent = optional($parent)->in($site);
 
-        return function ($entry) use ($parent, $tree) {
+        return function ($entry) use ($parent, $tree): void {
             if (! $parent || $parent->isRoot()) {
                 $tree->append($entry);
             } else {

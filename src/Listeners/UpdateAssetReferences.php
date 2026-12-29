@@ -89,7 +89,7 @@ class UpdateAssetReferences extends Subscriber implements ShouldQueue
 
         $this
             ->getItemsContainingData()
-            ->each(function ($item) use ($container, $originalPath, $newPath, &$hasUpdatedItems) {
+            ->each(function ($item) use ($container, $originalPath, $newPath, &$hasUpdatedItems): void {
                 $updated = AssetReferenceUpdater::item($item)
                     ->filterByContainer($container)
                     ->updateReferences($originalPath, $newPath);

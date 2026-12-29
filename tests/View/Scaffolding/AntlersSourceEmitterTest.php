@@ -455,7 +455,7 @@ ANTLERS;
         $emit = new AntlersSourceEmitter;
 
         try {
-            $emit->withCountedVariable('set', function ($varName) {
+            $emit->withCountedVariable('set', function ($varName): void {
                 throw new \Exception('Test exception');
             });
         } catch (\Exception $e) {
@@ -471,13 +471,13 @@ ANTLERS;
 
         $vars = [];
 
-        $emit->withCountedVariable('set', function ($var1) use (&$vars, $emit) {
+        $emit->withCountedVariable('set', function ($var1) use (&$vars, $emit): void {
             $vars[] = $var1;
 
-            $emit->withCountedVariable('set', function ($var2) use (&$vars, $emit) {
+            $emit->withCountedVariable('set', function ($var2) use (&$vars, $emit): void {
                 $vars[] = $var2;
 
-                $emit->withCountedVariable('set', function ($var3) use (&$vars) {
+                $emit->withCountedVariable('set', function ($var3) use (&$vars): void {
                     $vars[] = $var3;
                 });
             });
@@ -643,7 +643,7 @@ ANTLERS;
         $emit = new AntlersSourceEmitter;
 
         try {
-            $emit->withCountedVariable(['var1', 'var2', 'var3'], function ($v1, $v2, $v3) {
+            $emit->withCountedVariable(['var1', 'var2', 'var3'], function ($v1, $v2, $v3): void {
                 throw new \Exception('Test exception');
             });
         } catch (\Exception $e) {
@@ -825,7 +825,7 @@ ANTLERS;
         $emit->setFinalNewline(true);
         $emit->setPreferComponentSyntax(false);
 
-        $emit->isolate(function ($e) {
+        $emit->isolate(function ($e): void {
             $this->assertEquals(2, $e->getIndentSize());
             $this->assertEquals("\t", $e->getIndentChar());
             $this->assertTrue($e->getFinalNewline());

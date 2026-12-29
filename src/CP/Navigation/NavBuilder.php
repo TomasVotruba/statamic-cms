@@ -122,7 +122,7 @@ class NavBuilder
         collect($this->items)
             ->flatMap(fn ($item) => $item->children())
             ->filter(fn ($item) => $item->children())
-            ->whenNotEmpty(function ($item) {
+            ->whenNotEmpty(function ($item): void {
                 throw new Exception('Nav children have exceeded their nesting limit.');
             });
 
@@ -141,7 +141,7 @@ class NavBuilder
         collect($this->items)
             ->flatMap(fn ($item) => $item->children())
             ->reject(fn ($item) => is_null($item->view()))
-            ->whenNotEmpty(function ($item) {
+            ->whenNotEmpty(function ($item): void {
                 throw new Exception('Nav children cannot specify views.');
             });
 
@@ -258,7 +258,7 @@ class NavBuilder
         collect($this->items)
             ->reject(fn ($item) => $item->isChild())
             ->filter(fn ($item) => $item->section())
-            ->each(function ($item) use (&$sections) {
+            ->each(function ($item) use (&$sections): void {
                 $this->sectionsOriginalItemIds[$item->section()][] = $item->id();
             });
 
@@ -744,7 +744,7 @@ class NavBuilder
 
         collect($childrenOverrides)
             ->map(fn ($config, $key) => $this->userModifyChild($config, $section, $key, $item))
-            ->each(function ($item, $key) use (&$itemChildren) {
+            ->each(function ($item, $key) use (&$itemChildren): void {
                 $item
                     ? $itemChildren->put($key, $item)
                     : $itemChildren->forget($key);
@@ -921,7 +921,7 @@ class NavBuilder
             ->reject(fn ($item) => $item->isChild())
             ->reject(fn ($item) => $this->withHidden ? false : $item->isHidden())
             ->filter(fn ($item) => $item->section())
-            ->each(function ($item) use (&$sections) {
+            ->each(function ($item) use (&$sections): void {
                 $sections[$item->section()][] = $item;
             });
 

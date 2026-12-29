@@ -754,7 +754,7 @@ EOT;
 
     public function test_conditions_reach_into_the_cascade()
     {
-        $cascade = $this->mock(Cascade::class, function ($m) {
+        $cascade = $this->mock(Cascade::class, function ($m): void {
             $value = new LabeledValue('entry', 'Privacy Statement Type');
 
             $m->shouldReceive('get')->with('configuration')->andReturn([

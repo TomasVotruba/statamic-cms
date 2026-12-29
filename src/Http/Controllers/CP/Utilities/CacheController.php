@@ -215,7 +215,7 @@ class CacheController extends CpController
         $input = $request->validate([
             'url' => [
                 'bail', 'required', 'string', 'max:2048',
-                function ($attribute, $value, $fail) use ($warmableUrls) {
+                function ($attribute, $value, $fail) use ($warmableUrls): void {
                     if (! $warmableUrls->contains($value)) {
                         $fail(__('validation.in', ['attribute' => $attribute]));
                     }

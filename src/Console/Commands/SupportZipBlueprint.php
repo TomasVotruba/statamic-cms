@@ -43,7 +43,7 @@ class SupportZipBlueprint extends Command
 
         $zip->addFile($path = $blueprint->path(), $this->relativePath($path));
 
-        $this->getFieldsets($blueprint)->each(function ($fieldset) use ($zip) {
+        $this->getFieldsets($blueprint)->each(function ($fieldset) use ($zip): void {
             $zip->addFile($path = $fieldset->path(), $this->relativePath($path));
         });
 

@@ -19,7 +19,7 @@ trait UnlinksPaths
             $paths = func_get_args();
         }
 
-        collect($paths)->each(function ($path) {
+        collect($paths)->each(function ($path): void {
             $this->unlinkablePaths[] = $path;
         });
     }
@@ -29,7 +29,7 @@ trait UnlinksPaths
      */
     public function unlinkPaths()
     {
-        collect($this->unlinkablePaths)->each(function ($path) {
+        collect($this->unlinkablePaths)->each(function ($path): void {
             @unlink($path);
         });
     }

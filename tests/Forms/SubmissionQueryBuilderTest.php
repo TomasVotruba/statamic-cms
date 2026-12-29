@@ -122,10 +122,10 @@ class SubmissionQueryBuilderTest extends TestCase
         FormSubmission::make()->form($form)->data(['id' => 'e', 'test' => 'raz'])->save();
 
         $submissions = FormSubmission::query()
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->where('test', 'foo');
             })
-            ->orWhere(function ($query) {
+            ->orWhere(function ($query): void {
                 $query->where('test', 'baz');
             })
             ->orWhere('test', 'raz')
@@ -147,10 +147,10 @@ class SubmissionQueryBuilderTest extends TestCase
         FormSubmission::make()->form($form)->data(['id' => 'f', 'test' => 'chaz'])->save();
 
         $submissions = FormSubmission::query()
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->where('test', 'foo');
             })
-            ->orWhere(function ($query) {
+            ->orWhere(function ($query): void {
                 $query->whereIn('test', ['baz', 'raz']);
             })
             ->orWhere('test', 'chaz')
@@ -172,7 +172,7 @@ class SubmissionQueryBuilderTest extends TestCase
 
         $submissions = FormSubmission::query()
             ->where('test', 'foo')
-            ->orWhere(function ($query) {
+            ->orWhere(function ($query): void {
                 $query->whereNotIn('test', ['baz', 'raz']);
             })
             ->get();

@@ -14,7 +14,7 @@ trait QueriesScopes
                 return Scope::find($handle);
             })
             ->filter()
-            ->each(function ($scope) use ($query) {
+            ->each(function ($scope) use ($query): void {
                 $scope->apply($query, $this->params);
             });
     }

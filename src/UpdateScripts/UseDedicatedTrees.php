@@ -24,7 +24,7 @@ class UseDedicatedTrees extends UpdateScript
 
     private function updateCollections()
     {
-        Collection::whereStructured()->each(function ($collection) {
+        Collection::whereStructured()->each(function ($collection): void {
             $yaml = YAML::file($collection->path())->parse();
             $tree = $yaml['structure']['tree'] ?? null;
 
@@ -44,7 +44,7 @@ class UseDedicatedTrees extends UpdateScript
 
     private function updateNavs()
     {
-        Nav::all()->each(function ($nav) {
+        Nav::all()->each(function ($nav): void {
             $this->navTrees($nav)->each->save();
             $nav->save();
         });

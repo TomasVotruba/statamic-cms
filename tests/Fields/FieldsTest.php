@@ -23,7 +23,7 @@ class FieldsTest extends TestCase
     {
         $fields = new Fields;
 
-        tap($fields->all(), function ($items) {
+        tap($fields->all(), function ($items): void {
             $this->assertInstanceOf(Collection::class, $items);
             $this->assertCount(0, $items);
         });
@@ -74,7 +74,7 @@ class FieldsTest extends TestCase
             ],
         ]);
 
-        tap($fields->all(), function ($items) {
+        tap($fields->all(), function ($items): void {
             $this->assertCount(7, $items);
             $this->assertEveryItemIsInstanceOf(Field::class, $items);
             $handles = ['one', 'two', 'three', 'a_foo', 'a_bar', 'b_foo', 'b_bar'];
@@ -870,7 +870,7 @@ class FieldsTest extends TestCase
 
         $fields = $fields->addValues(['one' => 'foo', 'two' => 'bar', 'three' => 'baz']);
 
-        tap($fields->augment(), function ($augmented) use ($fields) {
+        tap($fields->augment(), function ($augmented) use ($fields): void {
             $this->assertNotSame($fields, $augmented);
             $this->assertEquals([
                 'one' => 'foo',
@@ -882,7 +882,7 @@ class FieldsTest extends TestCase
             ], $augmented->values()->all());
         });
 
-        tap($fields->shallowAugment(), function ($augmented) use ($fields) {
+        tap($fields->shallowAugment(), function ($augmented) use ($fields): void {
             $this->assertNotSame($fields, $augmented);
             $this->assertEquals([
                 'one' => 'foo',

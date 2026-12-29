@@ -56,7 +56,7 @@ class Search
 
     public function updateWithinIndexes(Searchable $searchable)
     {
-        $this->indexes()->each(function ($index) use ($searchable) {
+        $this->indexes()->each(function ($index) use ($searchable): void {
             $shouldIndex = $index->shouldIndex($searchable);
             $exists = $index->exists();
 
@@ -72,7 +72,7 @@ class Search
 
     public function deleteFromIndexes(Searchable $searchable)
     {
-        $this->indexes()->each(function ($index) use ($searchable) {
+        $this->indexes()->each(function ($index) use ($searchable): void {
             if ($index->exists()) {
                 $index->delete($searchable);
             }

@@ -105,7 +105,7 @@ class UpdateNavigationTest extends TestCase
             ->title('Existing')
             ->maxDepth(1)
             ->expectsRoot(false)
-            ->tap(function ($nav) {
+            ->tap(function ($nav): void {
                 $nav->makeTree('en')->save();
                 $nav->save();
             });

@@ -191,7 +191,7 @@ class Multisite extends Command
 
         $this->components->task(
             description: 'Updating site config...',
-            task: function () use ($siteConfig) {
+            task: function () use ($siteConfig): void {
                 Site::setSites([$this->siteHandle => $siteConfig])->save();
             }
         );
@@ -205,7 +205,7 @@ class Multisite extends Command
 
         $this->components->task(
             description: 'Clearing Stache...',
-            task: function () {
+            task: function (): void {
                 Stache::disableUpdatingIndexes();
                 Stache::clear();
             }
@@ -216,10 +216,10 @@ class Multisite extends Command
 
     private function convertCollections(): self
     {
-        Collection::all()->each(function ($collection) {
+        Collection::all()->each(function ($collection): void {
             $this->components->task(
                 description: "Updating collection [{$collection->handle()}]...",
-                task: function () use ($collection) {
+                task: function () use ($collection): void {
                     $this->moveCollectionContent($collection);
                     $this->moveCollectionTrees($collection);
                     $this->updateCollection($collection);
@@ -238,7 +238,7 @@ class Multisite extends Command
 
         File::makeDirectory("{$base}/{$this->siteHandle}");
 
-        File::getFiles($base)->each(function ($file) use ($base) {
+        File::getFiles($base)->each(function ($file) use ($base): void {
             $filename = pathinfo($file, PATHINFO_BASENAME);
             File::move($file, "{$base}/{$this->siteHandle}/{$filename}");
         });
@@ -274,7 +274,7 @@ class Multisite extends Command
         File::makeDirectory($newDirectory);
 
         collect(File::getFiles($originalDirectory))
-            ->each(function ($path) use ($originalDirectory, $newDirectory) {
+            ->each(function ($path) use ($originalDirectory, $newDirectory): void {
                 $basename = pathinfo($path, PATHINFO_BASENAME);
 
                 File::move(
@@ -292,10 +292,10 @@ class Multisite extends Command
     {
         Config::set('statamic.system.multisite', true);
 
-        Nav::all()->each(function ($nav) {
+        Nav::all()->each(function ($nav): void {
             $this->components->task(
                 description: "Updating nav [{$nav->handle()}]...",
-                task: function () use ($nav) {
+                task: function () use ($nav): void {
                     $this->moveNav($nav);
                 }
             );
@@ -315,10 +315,10 @@ class Multisite extends Command
 
     private function addPermissions(): self
     {
-        Role::all()->each(function ($role) {
+        Role::all()->each(function ($role): void {
             $this->components->task(
                 description: "Adding site permissions to [{$role->handle()}] role...",
-                task: function () use ($role) {
+                task: function () use ($role): void {
                     $role->addPermission("access {$this->siteHandle} site");
                     $role->save();
                 }
@@ -332,7 +332,7 @@ class Multisite extends Command
     {
         $this->components->task(
             description: 'Clearing cache...',
-            task: function () {
+            task: function (): void {
                 Cache::clear();
             }
         );

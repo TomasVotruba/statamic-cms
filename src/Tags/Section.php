@@ -27,7 +27,7 @@ class Section extends Tags
 
     private function storeInViewFactory($name, $contents)
     {
-        tap(view()->shared('__env'), function ($view) use ($name, $contents) {
+        tap(view()->shared('__env'), function ($view) use ($name, $contents): void {
             $view->startSection($name);
             echo $contents;
             $view->stopSection($name);

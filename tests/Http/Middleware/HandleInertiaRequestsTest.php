@@ -17,7 +17,7 @@ class HandleInertiaRequestsTest extends TestCase
     {
         parent::resolveApplicationConfiguration($app);
 
-        Statamic::pushCpRoutes(function () {
+        Statamic::pushCpRoutes(function (): void {
             Route::get('streamed-download-test', function () {
                 return response()->streamDownload(fn () => print 'id,name', 'data.csv');
             });

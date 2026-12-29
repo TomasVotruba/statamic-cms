@@ -24,7 +24,7 @@ class ElevatedSessionFormTest extends TestCase
     {
         parent::resolveApplicationConfiguration($app);
 
-        $app->booted(function () {
+        $app->booted(function (): void {
             Route::get('/test-elevated-form', function () {
                 return Parse::template('{{ user:elevated_session_form }}content{{ /user:elevated_session_form }}', trusted: true);
             });

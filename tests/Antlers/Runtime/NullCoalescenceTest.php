@@ -74,7 +74,7 @@ EOT;
 
         $this->assertSame('Statamic', $this->renderString($template, $data));
 
-        $cascade = $this->mock(Cascade::class, function ($m) {
+        $cascade = $this->mock(Cascade::class, function ($m): void {
             $m->shouldReceive('get')->with('settings')->andReturn(null);
         });
 

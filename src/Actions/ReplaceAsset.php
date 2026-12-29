@@ -74,7 +74,7 @@ class ReplaceAsset extends Action
                 'max_files' => 1,
                 'validate' => [
                     'required',
-                    function ($attribute, $value, $fail) use ($asset) {
+                    function ($attribute, $value, $fail) use ($asset): void {
                         if (in_array($asset->id(), Arr::wrap($value))) {
                             $fail('statamic::validation.asset_replace_same')->translate();
                         }

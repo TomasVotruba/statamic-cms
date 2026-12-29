@@ -57,7 +57,7 @@ class RemoteUrlValidatorTest extends TestCase
     #[Test]
     public function it_resolves_an_ip_literal_host_to_itself_without_using_the_resolver()
     {
-        $resolved = $this->validator(function () {
+        $resolved = $this->validator(function (): void {
             throw new \Exception('The resolver should not be called for an IP literal.');
         })->resolve('https://93.184.216.34/foo.jpg');
 
@@ -316,7 +316,7 @@ class RemoteUrlValidatorTest extends TestCase
     #[Test]
     public function it_parses_without_resolving_the_host()
     {
-        $parsed = $this->validator(function () {
+        $parsed = $this->validator(function (): void {
             throw new \Exception('The resolver should not be called when parsing.');
         })->parse('https://unknown.test/foo.jpg?w=100');
 

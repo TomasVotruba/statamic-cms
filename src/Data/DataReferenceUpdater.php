@@ -176,7 +176,7 @@ abstract class DataReferenceUpdater
     protected function updateNestedFieldValues($fields, $dottedPrefix)
     {
         $this->fieldsWithReferenceUpdates($fields)
-            ->each(function ($field) use ($dottedPrefix) {
+            ->each(function ($field) use ($dottedPrefix): void {
                 $fieldKey = $dottedPrefix.$field->handle();
                 $fieldData = Arr::get($this->item->data()->all(), $fieldKey);
 
@@ -224,7 +224,7 @@ abstract class DataReferenceUpdater
             return;
         }
 
-        GitSubscriber::withoutListeners(function () {
+        GitSubscriber::withoutListeners(function (): void {
             $this->item->save();
         });
     }

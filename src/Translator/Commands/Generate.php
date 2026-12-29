@@ -134,7 +134,7 @@ class Generate extends Command
             })
             ->filter()
             ->groupBy('file')
-            ->each(function ($items, $file) {
+            ->each(function ($items, $file): void {
                 foreach ($this->languages() as $lang) {
                     $keys = $items->map->string
                         ->merge($this->additionalKeys[$file] ?? [])

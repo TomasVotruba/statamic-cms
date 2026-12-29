@@ -89,7 +89,7 @@ EOT;
 
     public function test_strict_variable_syntax_can_be_used_for_loops()
     {
-        $cascade = $this->mock(Cascade::class, function ($m) {
+        $cascade = $this->mock(Cascade::class, function ($m): void {
             $m->shouldReceive('get')->with('theme')->andReturn([
                 'social_links' => [
                     'one',
@@ -125,7 +125,7 @@ EOT;
 
         // Reset the callbacks from any other tests.
         GlobalRuntimeState::$peekCallbacks = [];
-        GlobalRuntimeState::$peekCallbacks[] = function (NodeProcessor $processor) use (&$isPaired) {
+        GlobalRuntimeState::$peekCallbacks[] = function (NodeProcessor $processor) use (&$isPaired): void {
             $isPaired = $processor->getPathDataManager()->getIsPaired();
         };
 

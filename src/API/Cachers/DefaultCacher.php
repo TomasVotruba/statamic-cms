@@ -51,7 +51,7 @@ class DefaultCacher extends AbstractCacher
     {
         Cache::forget($this->getGenerationKey());
 
-        $this->getTrackedResponses()->each(function ($key) {
+        $this->getTrackedResponses()->each(function ($key): void {
             Cache::forget($key);
         });
 

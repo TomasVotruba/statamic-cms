@@ -47,14 +47,14 @@ class AssetContainerRepositoryTest extends TestCase
     #[Test]
     public function it_gets_an_asset_container_by_handle()
     {
-        tap($this->repo->findByHandle('main'), function ($container) {
+        tap($this->repo->findByHandle('main'), function ($container): void {
             $this->assertInstanceOf(AssetContainer::class, $container);
             $this->assertEquals('main', $container->id());
             $this->assertEquals('main', $container->handle());
             $this->assertEquals('Main Assets', $container->title());
         });
 
-        tap($this->repo->findByHandle('another'), function ($container) {
+        tap($this->repo->findByHandle('another'), function ($container): void {
             $this->assertInstanceOf(AssetContainer::class, $container);
             $this->assertEquals('another', $container->id());
             $this->assertEquals('another', $container->handle());

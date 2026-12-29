@@ -126,7 +126,7 @@ class User extends BaseUser
 
         $this->roles = $this->roles ?? collect();
 
-        $roles->each(function ($role) {
+        $roles->each(function ($role): void {
             $this->roles->put($role->id(), $role);
         });
 
@@ -139,7 +139,7 @@ class User extends BaseUser
             return is_string($role) ? Role::find($role) : $role;
         })->filter();
 
-        $roles->each(function ($role) {
+        $roles->each(function ($role): void {
             $this->roles->forget($role->id());
         });
 
@@ -192,7 +192,7 @@ class User extends BaseUser
 
         $this->groups = $this->groups ?? collect();
 
-        $groups->each(function ($group) {
+        $groups->each(function ($group): void {
             $this->groups->put($group->id(), $group);
         });
 
@@ -205,7 +205,7 @@ class User extends BaseUser
             return is_string($group) ? UserGroup::find($group) : $group;
         })->filter();
 
-        $groups->each(function ($group) {
+        $groups->each(function ($group): void {
             $this->groups->forget($group->id());
         });
 

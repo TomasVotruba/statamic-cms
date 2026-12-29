@@ -72,10 +72,10 @@ class UserQueryBuilderTest extends TestCase
         User::make()->email('sauron@precious.com')->data(['name' => 'Sauron'])->save();
 
         $users = User::query()
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->where('name', 'Gandalf');
             })
-            ->orWhere(function ($query) {
+            ->orWhere(function ($query): void {
                 $query->where('name', 'Frodo')->orWhere('name', 'Aragorn');
             })
             ->orWhere('email', 'sauron@precious.com')
@@ -96,10 +96,10 @@ class UserQueryBuilderTest extends TestCase
         User::make()->email('sauron@precious.com')->data(['name' => 'Sauron'])->save();
 
         $users = User::query()
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->where('name', 'Gandalf');
             })
-            ->orWhere(function ($query) {
+            ->orWhere(function ($query): void {
                 $query->where('name', 'Frodo')->orWhereIn('name', ['Gandalf', 'Aragorn']);
             })
             ->orWhere('email', 'sauron@precious.com')
@@ -164,14 +164,14 @@ class UserQueryBuilderTest extends TestCase
         User::make()->email('smeagol@precious.com')->data(['name' => 'Smeagol'])->save();
         User::make()->email('frodo@precious.com')->data(['name' => 'Frodo'])->save();
 
-        $users = User::query()->when(true, function ($query) {
+        $users = User::query()->when(true, function ($query): void {
             $query->where('email', 'gandalf@precious.com');
         })->get();
 
         $this->assertCount(1, $users);
         $this->assertEquals(['Gandalf'], $users->map->name->all());
 
-        $users = User::query()->when(false, function ($query) {
+        $users = User::query()->when(false, function ($query): void {
             $query->where('email', 'gandalf@precious.com');
         })->get();
 
@@ -186,14 +186,14 @@ class UserQueryBuilderTest extends TestCase
         User::make()->email('smeagol@precious.com')->data(['name' => 'Smeagol'])->save();
         User::make()->email('frodo@precious.com')->data(['name' => 'Frodo'])->save();
 
-        $users = User::query()->unless(true, function ($query) {
+        $users = User::query()->unless(true, function ($query): void {
             $query->where('email', 'gandalf@precious.com');
         })->get();
 
         $this->assertCount(3, $users);
         $this->assertEquals(['Gandalf', 'Smeagol', 'Frodo'], $users->map->name->all());
 
-        $users = User::query()->unless(false, function ($query) {
+        $users = User::query()->unless(false, function ($query): void {
             $query->where('email', 'gandalf@precious.com');
         })->get();
 
@@ -208,7 +208,7 @@ class UserQueryBuilderTest extends TestCase
         User::make()->email('smeagol@precious.com')->data(['name' => 'Smeagol'])->save();
         User::make()->email('frodo@precious.com')->data(['name' => 'Frodo'])->save();
 
-        $users = User::query()->tap(function ($query) {
+        $users = User::query()->tap(function ($query): void {
             $query->where('email', 'gandalf@precious.com');
         })->get();
 
@@ -228,7 +228,7 @@ class UserQueryBuilderTest extends TestCase
         User::make()->email('smeagol@precious.com')->data(['name' => 'Smeagol'])->save();
         User::make()->email('frodo@precious.com')->data(['name' => 'Frodo', 'entries_field' => 1])->save();
 
-        $entries = User::query()->whereHas('entries_field', function ($subquery) {
+        $entries = User::query()->whereHas('entries_field', function ($subquery): void {
             $subquery->where('title', 'Post 2');
         })
             ->get();
@@ -236,7 +236,7 @@ class UserQueryBuilderTest extends TestCase
         $this->assertCount(1, $entries);
         $this->assertEquals(['Gandalf'], $entries->map->name->all());
 
-        $entries = User::query()->whereDoesntHave('entries_field', function ($subquery) {
+        $entries = User::query()->whereDoesntHave('entries_field', function ($subquery): void {
             $subquery->where('title', 'Post 2');
         })
             ->get();
@@ -257,7 +257,7 @@ class UserQueryBuilderTest extends TestCase
         User::make()->email('smeagol@precious.com')->data(['name' => 'Smeagol'])->save();
         User::make()->email('frodo@precious.com')->data(['name' => 'Frodo', 'entries_field' => [1, 2]])->save();
 
-        $users = User::query()->whereHas('entries_field', function ($subquery) {
+        $users = User::query()->whereHas('entries_field', function ($subquery): void {
             $subquery->where('title', 'Post 2');
         })
             ->get();
@@ -265,7 +265,7 @@ class UserQueryBuilderTest extends TestCase
         $this->assertCount(2, $users);
         $this->assertEquals(['Gandalf', 'Frodo'], $users->map->name->all());
 
-        $users = User::query()->whereDoesntHave('entries_field', function ($subquery) {
+        $users = User::query()->whereDoesntHave('entries_field', function ($subquery): void {
             $subquery->where('title', 'Post 2');
         })
             ->get();

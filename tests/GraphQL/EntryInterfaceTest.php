@@ -25,19 +25,19 @@ class EntryInterfaceTest extends TestCase
 
         Collection::make('blog_posts')->save();
         Collection::make('menu_items')->save();
-        $article = tap($this->partialMock(Blueprint::class), function ($m) {
+        $article = tap($this->partialMock(Blueprint::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('article');
             $m->shouldReceive('addGqlTypes')->once();
         });
-        $artDirected = tap($this->partialMock(Blueprint::class), function ($m) {
+        $artDirected = tap($this->partialMock(Blueprint::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('art_directed');
             $m->shouldReceive('addGqlTypes')->once();
         });
-        $appetizer = tap($this->partialMock(Blueprint::class), function ($m) {
+        $appetizer = tap($this->partialMock(Blueprint::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('appetizer');
             $m->shouldReceive('addGqlTypes')->once();
         });
-        $entree = tap($this->partialMock(Blueprint::class), function ($m) {
+        $entree = tap($this->partialMock(Blueprint::class), function ($m): void {
             $m->shouldReceive('handle')->andReturn('entree');
             $m->shouldReceive('addGqlTypes')->once();
         });

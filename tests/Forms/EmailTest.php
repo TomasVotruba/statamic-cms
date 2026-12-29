@@ -736,7 +736,7 @@ class EmailTest extends TestCase
         $body = $email->render();
 
         // Attacker-controlled values are escaped, not emitted as live markup.
-        $assertEscaped = function ($raw, $escaped) use ($body) {
+        $assertEscaped = function ($raw, $escaped) use ($body): void {
             $this->assertStringNotContainsString($raw, $body);
             $this->assertStringContainsString($escaped, $body);
         };

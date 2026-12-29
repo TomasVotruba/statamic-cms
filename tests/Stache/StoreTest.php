@@ -48,7 +48,7 @@ class StoreTest extends TestCase
         Cache::put($cacheKey, ['foo', 'bar']);
 
         $cacheHits = 0;
-        Event::listen(CacheHit::class, function ($event) use (&$cacheHits, $cacheKey) {
+        Event::listen(CacheHit::class, function ($event) use (&$cacheHits, $cacheKey): void {
             if ($event->key === $cacheKey) {
                 $cacheHits++;
             }
@@ -70,7 +70,7 @@ class StoreTest extends TestCase
         Cache::put($cacheKey, ['foo', 'bar']);
 
         $cacheHits = 0;
-        Event::listen(CacheHit::class, function ($event) use (&$cacheHits, $cacheKey) {
+        Event::listen(CacheHit::class, function ($event) use (&$cacheHits, $cacheKey): void {
             if ($event->key === $cacheKey) {
                 $cacheHits++;
             }
@@ -92,7 +92,7 @@ class StoreTest extends TestCase
         Cache::put($cacheKey, ['foo', 'bar']);
 
         $cacheHits = 0;
-        Event::listen(CacheHit::class, function ($event) use (&$cacheHits, $cacheKey) {
+        Event::listen(CacheHit::class, function ($event) use (&$cacheHits, $cacheKey): void {
             if ($event->key === $cacheKey) {
                 $cacheHits++;
             }

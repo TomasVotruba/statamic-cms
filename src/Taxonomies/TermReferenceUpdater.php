@@ -33,7 +33,7 @@ class TermReferenceUpdater extends DataReferenceUpdater
     protected function recursivelyUpdateFields($fields, $dottedPrefix = null)
     {
         $this->fieldsWithReferenceUpdates($fields)
-            ->each(function ($field) use ($dottedPrefix) {
+            ->each(function ($field) use ($dottedPrefix): void {
                 $data = $this->item->data()->all();
                 $dottedKey = $dottedPrefix.$field->handle();
                 $oldData = Arr::get($data, $dottedKey);

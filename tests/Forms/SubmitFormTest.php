@@ -256,7 +256,7 @@ class SubmitFormTest extends TestCase
     {
         $this->form->data(['submission_limit' => 1])->save();
 
-        Event::listen(FormSubmitted::class, function () use (&$lockWasAvailable) {
+        Event::listen(FormSubmitted::class, function () use (&$lockWasAvailable): void {
             $lockWasAvailable = Cache::lock('form-submission-limit-contact')->get();
         });
 
@@ -569,7 +569,7 @@ class SubmitFormTest extends TestCase
     #[Test]
     public function it_throws_validation_exception_from_event_listener()
     {
-        Event::listen(FormSubmitted::class, function () {
+        Event::listen(FormSubmitted::class, function (): void {
             throw ValidationException::withMessages(['custom' => 'Custom validation error']);
         });
 
@@ -760,7 +760,7 @@ class SubmitFormTest extends TestCase
         $seen = [];
 
         foreach ([FormSubmitted::class, SubmissionCreated::class, SubmissionSaved::class, SubmissionFinalized::class] as $event) {
-            Event::listen($event, function ($event) use (&$seen) {
+            Event::listen($event, function ($event) use (&$seen): void {
                 $path = $event->submission->get('avatar')[0] ?? null;
                 $seen[class_basename($event)] = [$path, (bool) Asset::find("avatars::{$path}")];
             });
@@ -868,7 +868,7 @@ class SubmitFormTest extends TestCase
         Event::listen(FormSubmitted::class, fn ($event) => $event->submission->markAsSpam());
 
         $saved = null;
-        Event::listen(SubmissionSaved::class, function ($event) use (&$saved) {
+        Event::listen(SubmissionSaved::class, function ($event) use (&$saved): void {
             $saved = $event->submission->get('avatar');
         });
 
@@ -981,7 +981,7 @@ class SubmitFormTest extends TestCase
         $this->assertEquals(['SubmissionSaving', 'SubmissionSaved'], $this->takeEvents($events));
 
         $creating = null;
-        Event::listen(SubmissionCreating::class, function ($event) use (&$creating) {
+        Event::listen(SubmissionCreating::class, function ($event) use (&$creating): void {
             $creating = [$event->submission->get('message'), $event->submission->get('_partial')];
         });
 
@@ -1686,7 +1686,7 @@ class SubmitFormTest extends TestCase
 
         $id = $result->submission->id();
 
-        Event::listen(FormSubmitted::class, function ($event) {
+        Event::listen(FormSubmitted::class, function ($event): void {
             $event->submission->markAsSpam();
 
             throw ValidationException::withMessages(['email' => 'Nope']);
@@ -1800,7 +1800,7 @@ class SubmitFormTest extends TestCase
 
         $form = $this->uploadForm();
 
-        Event::listen(FormSubmitted::class, function () {
+        Event::listen(FormSubmitted::class, function (): void {
             throw ValidationException::withMessages(['custom' => 'Error']);
         });
 

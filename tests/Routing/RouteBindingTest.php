@@ -35,8 +35,8 @@ class RouteBindingTest extends TestCase
     {
         parent::resolveApplicationConfiguration($app);
 
-        $app->booted(function () {
-            Route::middleware(SubstituteBindings::class)->group(function () {
+        $app->booted(function (): void {
+            Route::middleware(SubstituteBindings::class)->group(function (): void {
                 collect([
                     // entries and collections
                     'cp/custom/collections/{collection}',

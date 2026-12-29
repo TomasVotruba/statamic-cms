@@ -345,7 +345,7 @@ class Entries
     {
         collect($this->params)->filter(function ($value, $key) {
             return $key === 'taxonomy' || Str::startsWith($key, 'taxonomy:');
-        })->each(function ($values, $param) use ($query) {
+        })->each(function ($values, $param) use ($query): void {
             $taxonomy = substr($param, 9);
             [$taxonomy, $modifier] = array_pad(explode(':', $taxonomy), 2, null);
 

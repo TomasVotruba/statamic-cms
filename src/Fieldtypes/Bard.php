@@ -721,8 +721,8 @@ class Bard extends Replicator
     public function addGqlTypes()
     {
         $types = collect($this->flattenedSetsConfig())
-            ->each(function ($set, $handle) {
-                $this->fields($handle)->all()->each(function ($field) {
+            ->each(function ($set, $handle): void {
+                $this->fields($handle)->all()->each(function ($field): void {
                     $field->fieldtype()->addGqlTypes();
                 });
             })
@@ -903,7 +903,7 @@ class Bard extends Replicator
         $flat = collect(Arr::dot($data));
 
         $flat->filter(fn ($value, $key) => preg_match('/(.*)\.(type)/', $key) && $value === 'image')
-            ->each(function ($value, $key) use (&$data, $newValue, $oldValue, $container) {
+            ->each(function ($value, $key) use (&$data, $newValue, $oldValue, $container): void {
                 $srcKey = str_replace('.type', '.attrs.src', $key);
 
                 if (Arr::get($data, $srcKey) === "asset::{$container}::{$oldValue}") {
@@ -912,7 +912,7 @@ class Bard extends Replicator
             });
 
         $flat->filter(fn ($value, $key) => preg_match('/(.*)\.(type)/', $key) && $value === 'link')
-            ->each(function ($value, $key) use (&$data, $newValue, $oldValue, $container) {
+            ->each(function ($value, $key) use (&$data, $newValue, $oldValue, $container): void {
                 $hrefKey = str_replace('.type', '.attrs.href', $key);
 
                 if (Arr::get($data, $hrefKey) === "statamic://asset::{$container}::{$oldValue}") {
@@ -929,7 +929,7 @@ class Bard extends Replicator
             return;
         }
 
-        collect($data)->each(function ($set, $setKey) use ($updater) {
+        collect($data)->each(function ($set, $setKey) use ($updater): void {
             $setHandle = Arr::get($set, 'attrs.values.type');
             $fields = Arr::get($this->flattenedSetsConfig(), "{$setHandle}.fields");
 

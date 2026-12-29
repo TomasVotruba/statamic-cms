@@ -33,7 +33,7 @@ class RoleRepositoryTest extends TestCase
     #[Test]
     public function it_gets_a_role()
     {
-        tap($this->repo->find('one'), function ($role) {
+        tap($this->repo->find('one'), function ($role): void {
             $this->assertInstanceOf(Role::class, $role);
             $this->assertEquals('one', $role->handle());
             $this->assertEquals('One', $role->title());
@@ -41,7 +41,7 @@ class RoleRepositoryTest extends TestCase
             $this->assertFalse($role->isSuper());
         });
 
-        tap($this->repo->find('empty'), function ($role) {
+        tap($this->repo->find('empty'), function ($role): void {
             $this->assertInstanceOf(Role::class, $role);
             $this->assertEquals('empty', $role->handle());
             $this->assertEquals('Empty', $role->title());
@@ -49,7 +49,7 @@ class RoleRepositoryTest extends TestCase
             $this->assertFalse($role->isSuper());
         });
 
-        tap($this->repo->find('super'), function ($role) {
+        tap($this->repo->find('super'), function ($role): void {
             $this->assertInstanceOf(Role::class, $role);
             $this->assertEquals('super', $role->handle());
             $this->assertEquals('Super', $role->title());
@@ -75,7 +75,7 @@ class RoleRepositoryTest extends TestCase
         File::shouldReceive('exists')->andReturnTrue();
         File::shouldReceive('get')->andReturn('');
 
-        tap($this->repo->all(), function ($roles) {
+        tap($this->repo->all(), function ($roles): void {
             $this->assertInstanceOf(Collection::class, $roles);
             $this->assertCount(0, $roles);
         });
@@ -89,7 +89,7 @@ class RoleRepositoryTest extends TestCase
     {
         File::shouldReceive('exists')->andReturnFalse();
 
-        tap($this->repo->all(), function ($roles) {
+        tap($this->repo->all(), function ($roles): void {
             $this->assertInstanceOf(Collection::class, $roles);
             $this->assertCount(0, $roles);
         });

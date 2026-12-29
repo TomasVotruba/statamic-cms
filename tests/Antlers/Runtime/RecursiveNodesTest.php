@@ -148,7 +148,7 @@ class RecursiveNodesTest extends ParserTestCase
         // output later to verify that the tree is built correctly, otherwise the
         // HTML output of this navigation tree is just insane.
         GlobalRuntimeState::$peekCallbacks = [];
-        GlobalRuntimeState::$peekCallbacks[] = function (NodeProcessor $processor) use (&$runtimeTree) {
+        GlobalRuntimeState::$peekCallbacks[] = function (NodeProcessor $processor) use (&$runtimeTree): void {
             $activeData = $processor->getActiveData();
             $curDepth = $activeData['depth'];
             $title = $activeData['title'];

@@ -33,11 +33,11 @@ class NavsTest extends TestCase
     #[Test]
     public function it_queries_navs()
     {
-        Nav::make('links')->title('Links')->maxDepth(1)->expectsRoot(false)->tap(function ($nav) {
+        Nav::make('links')->title('Links')->maxDepth(1)->expectsRoot(false)->tap(function ($nav): void {
             $nav->makeTree('en')->save();
             $nav->save();
         });
-        Nav::make('footer')->title('Footer')->maxDepth(1)->expectsRoot(false)->tap(function ($nav) {
+        Nav::make('footer')->title('Footer')->maxDepth(1)->expectsRoot(false)->tap(function ($nav): void {
             $nav->makeTree('en')->save();
             $nav->save();
         });
@@ -68,11 +68,11 @@ GQL;
     #[Test]
     public function it_queries_only_allowed_sub_resources()
     {
-        Nav::make('links')->title('Links')->maxDepth(1)->expectsRoot(false)->tap(function ($nav) {
+        Nav::make('links')->title('Links')->maxDepth(1)->expectsRoot(false)->tap(function ($nav): void {
             $nav->makeTree('en')->save();
             $nav->save();
         });
-        Nav::make('footer')->title('Footer')->maxDepth(1)->expectsRoot(false)->tap(function ($nav) {
+        Nav::make('footer')->title('Footer')->maxDepth(1)->expectsRoot(false)->tap(function ($nav): void {
             $nav->makeTree('en')->save();
             $nav->save();
         });

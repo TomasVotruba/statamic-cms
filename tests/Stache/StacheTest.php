@@ -56,7 +56,7 @@ class StacheTest extends TestCase
         );
 
         $this->assertEquals($this->stache, $return);
-        tap($this->stache->stores(), function ($stores) {
+        tap($this->stache->stores(), function ($stores): void {
             $this->assertEquals(1, $stores->count());
             $this->assertEquals('collections', $stores->keys()->first());
             $this->assertInstanceOf(CollectionsStore::class, $stores->first());
@@ -70,7 +70,7 @@ class StacheTest extends TestCase
         $this->stache->sites(['en']); // store expects the stache to have site(s)
         $this->assertTrue($this->stache->stores()->isEmpty());
 
-        $mockStore = $this->mock(CollectionsStore::class, function ($mock) {
+        $mockStore = $this->mock(CollectionsStore::class, function ($mock): void {
             $mock->shouldReceive('warm')->never();
             $mock->shouldReceive('clear')->never();
             $mock->shouldReceive('key')->andReturn('collections');
@@ -99,7 +99,7 @@ class StacheTest extends TestCase
         ]);
 
         $this->assertEquals($this->stache, $return);
-        tap($this->stache->stores(), function ($stores) {
+        tap($this->stache->stores(), function ($stores): void {
             $this->assertEquals(2, $stores->count());
             $this->assertEquals(['collections', 'entries'], $stores->keys()->all());
             $this->assertInstanceOf(CollectionsStore::class, $stores['collections']);

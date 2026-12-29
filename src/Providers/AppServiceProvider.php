@@ -50,7 +50,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot()
     {
-        $this->app->booted(function () {
+        $this->app->booted(function (): void {
             $this->registerMiddlewareGroup();
             Statamic::runBootedCallbacks();
             $this->loadRoutesFrom("{$this->root}/routes/routes.php");
@@ -60,7 +60,7 @@ class AppServiceProvider extends ServiceProvider
             Event::listen(\Laravel\Octane\Events\RequestReceived::class, fn () => Ffmpeg::clearBinaryCache());
         }
 
-        Event::listen(JobProcessing::class, function () {
+        Event::listen(JobProcessing::class, function (): void {
             if (Statamic::isWorker()) {
                 StructureTag::forgetTrees();
             }
@@ -78,7 +78,7 @@ class AppServiceProvider extends ServiceProvider
 
         $this->loadViewsFrom("{$this->root}/resources/views", 'statamic');
 
-        collect($this->configFiles)->each(function ($config) {
+        collect($this->configFiles)->each(function ($config): void {
             $this->publishes(["{$this->root}/config/$config.php" => config_path("statamic/$config.php")], 'statamic');
         });
 
@@ -176,7 +176,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function register()
     {
-        collect($this->configFiles)->each(function ($config) {
+        collect($this->configFiles)->each(function ($config): void {
             $this->mergeConfigFrom("{$this->root}/config/$config.php", "statamic.$config");
         });
 
@@ -202,7 +202,7 @@ class AppServiceProvider extends ServiceProvider
             \Statamic\Contracts\Tokens\TokenRepository::class => \Statamic\Tokens\FileTokenRepository::class,
             \Statamic\Contracts\Addons\SettingsRepository::class => \Statamic\Addons\FileSettingsRepository::class,
             \Statamic\Contracts\Revisions\RevisionRepository::class => \Statamic\Revisions\RevisionRepository::class,
-        ])->each(function ($concrete, $abstract) {
+        ])->each(function ($concrete, $abstract): void {
             if (! $this->app->bound($abstract)) {
                 Statamic::repository($abstract, $concrete);
             }
@@ -263,7 +263,7 @@ class AppServiceProvider extends ServiceProvider
             'terms' => fn () => Facades\Term::query(),
             'assets' => fn () => Facades\Asset::query(),
             'users' => fn () => Facades\User::query(),
-        ])->each(function ($binding, $alias) {
+        ])->each(function ($binding, $alias): void {
             app()->bind('statamic.queries.'.$alias, $binding);
         });
 
@@ -403,13 +403,13 @@ class AppServiceProvider extends ServiceProvider
             return session()->get('statamic_elevated_session_verification_code')['code'] ?? null;
         });
 
-        Session::macro('elevate', function () {
+        Session::macro('elevate', function (): void {
             /** @var \Illuminate\Session\Store $this */
             $this->put('statamic_elevated_session', now()->timestamp);
             $this->forget('statamic_elevated_session_verification_code');
         });
 
-        Session::macro('sendElevatedSessionVerificationCodeIfRequired', function () {
+        Session::macro('sendElevatedSessionVerificationCodeIfRequired', function (): void {
             if ($timestamp = session()->get('statamic_elevated_session_verification_code')['generated_at'] ?? null) {
                 if ($timestamp > now()->subMinutes(5)->timestamp) {
                     return;
@@ -419,7 +419,7 @@ class AppServiceProvider extends ServiceProvider
             $this->sendElevatedSessionVerificationCode();
         });
 
-        Session::macro('sendElevatedSessionVerificationCode', function () {
+        Session::macro('sendElevatedSessionVerificationCode', function (): void {
             session()->put(
                 key: 'statamic_elevated_session_verification_code',
                 value: ['code' => $verificationCode = Str::random(20), 'generated_at' => now()->timestamp],

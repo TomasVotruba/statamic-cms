@@ -24,7 +24,7 @@ class DuplicateAsset extends Action
 
     public function run($items, $values)
     {
-        $items->each(function ($item) {
+        $items->each(function ($item): void {
             $path = $this->generatePath($item);
 
             Storage::disk($item->container()->diskHandle())->copy($item->path(), $path);

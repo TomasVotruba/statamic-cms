@@ -122,7 +122,7 @@ class AssetInterface extends InterfaceType
 
     public static function addTypes()
     {
-        GraphQL::addTypes(AssetContainer::all()->each(function ($container) {
+        GraphQL::addTypes(AssetContainer::all()->each(function ($container): void {
             $container->blueprint()->addGqlTypes();
         })->mapInto(AssetType::class)->all());
     }

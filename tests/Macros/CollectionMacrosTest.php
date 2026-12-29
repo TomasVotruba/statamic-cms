@@ -12,17 +12,17 @@ class CollectionMacrosTest extends TestCase
     #[Test]
     public function to_augmented_array()
     {
-        $one = tap($this->mock(Augmentable::class), function ($m) {
+        $one = tap($this->mock(Augmentable::class), function ($m): void {
             $m->shouldReceive('toAugmentedArray')->with(null)->once()->andReturn('first');
             $m->shouldNotReceive('toArray');
         });
 
-        $two = tap($this->mock(Augmentable::class), function ($m) {
+        $two = tap($this->mock(Augmentable::class), function ($m): void {
             $m->shouldReceive('toAugmentedArray')->with(null)->once()->andReturn('second');
             $m->shouldNotReceive('toArray');
         });
 
-        $three = tap($this->mock(Arrayable::class), function ($m) {
+        $three = tap($this->mock(Arrayable::class), function ($m): void {
             $m->shouldNotReceive('toAugmentedArray');
             $m->shouldReceive('toArray')->once()->andReturn('third');
         });
@@ -36,17 +36,17 @@ class CollectionMacrosTest extends TestCase
     #[Test]
     public function to_augmented_array_with_selected_keys()
     {
-        $one = tap($this->mock(Augmentable::class), function ($m) {
+        $one = tap($this->mock(Augmentable::class), function ($m): void {
             $m->shouldReceive('toAugmentedArray')->with(['foo', 'bar'])->once()->andReturn('first');
             $m->shouldNotReceive('toArray');
         });
 
-        $two = tap($this->mock(Augmentable::class), function ($m) {
+        $two = tap($this->mock(Augmentable::class), function ($m): void {
             $m->shouldReceive('toAugmentedArray')->with(['foo', 'bar'])->once()->andReturn('second');
             $m->shouldNotReceive('toArray');
         });
 
-        $three = tap($this->mock(Arrayable::class), function ($m) {
+        $three = tap($this->mock(Arrayable::class), function ($m): void {
             $m->shouldNotReceive('toAugmentedArray');
             $m->shouldReceive('toArray')->once()->andReturn('third');
         });

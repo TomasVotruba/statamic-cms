@@ -491,7 +491,7 @@ class BardTest extends TestCase
     #[Test]
     public function it_transforms_v2_formatted_content_into_prosemirror_structure()
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->andReturn('random-string-1');
         });
 
@@ -551,7 +551,7 @@ class BardTest extends TestCase
     #[Test]
     public function it_transforms_v2_formatted_content_with_only_sets_into_prosemirror_structure()
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->andReturn('random-string-1');
         });
 
@@ -711,7 +711,7 @@ class BardTest extends TestCase
     #[DataProvider('groupedSetsProvider')]
     public function it_preloads($areSetsGrouped)
     {
-        $this->partialMock(RowId::class, function (MockInterface $mock) {
+        $this->partialMock(RowId::class, function (MockInterface $mock): void {
             $mock->shouldReceive('generate')->andReturn(
                 'random-string-1',
                 'random-string-2',

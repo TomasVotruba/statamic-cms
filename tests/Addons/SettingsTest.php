@@ -266,7 +266,7 @@ class SettingsTest extends TestCase
         $addon = $this->makeFromPackage();
         $settings = new Settings($addon, ['website_name' => '{{ config:app:url }}', 'foo' => 'bar']);
 
-        $this->mock(SettingsRepository::class, function ($mock) use ($settings) {
+        $this->mock(SettingsRepository::class, function ($mock) use ($settings): void {
             $mock->shouldReceive('save')->with($settings)->andReturn(true)->once();
         });
 
@@ -290,7 +290,7 @@ class SettingsTest extends TestCase
         $addon = $this->makeFromPackage();
         $settings = new Settings($addon, ['website_name' => '{{ config:app:url }}', 'foo' => 'bar']);
 
-        $this->mock(SettingsRepository::class, function ($mock) use ($settings) {
+        $this->mock(SettingsRepository::class, function ($mock) use ($settings): void {
             $mock->shouldReceive('save')->with($settings)->andReturn(true)->never();
         });
 
@@ -307,7 +307,7 @@ class SettingsTest extends TestCase
         $addon = $this->makeFromPackage();
         $settings = new Settings($addon, ['website_name' => '{{ config:app:url }}', 'foo' => 'bar']);
 
-        $this->mock(SettingsRepository::class, function ($mock) use ($settings) {
+        $this->mock(SettingsRepository::class, function ($mock) use ($settings): void {
             $mock->shouldReceive('delete')->with($settings)->andReturn(true)->once();
         });
 

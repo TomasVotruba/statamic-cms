@@ -13,8 +13,8 @@ class RemoveParentField extends UpdateScript
 
     public function update()
     {
-        Collection::all()->each(function ($collection) {
-            $collection->entryBlueprints()->each(function ($blueprint) use ($collection) {
+        Collection::all()->each(function ($collection): void {
+            $collection->entryBlueprints()->each(function ($blueprint) use ($collection): void {
                 if ($collection->hasStructure() && $blueprint->hasField('parent')) {
                     $blueprint->removeField('parent')->save();
 

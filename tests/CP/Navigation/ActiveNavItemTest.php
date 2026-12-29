@@ -48,7 +48,7 @@ class ActiveNavItemTest extends TestCase
         parent::resolveApplicationConfiguration($app);
 
         // Set up test routes for fake SEO Pro extension
-        $app->booted(function () {
+        $app->booted(function (): void {
             Route::get('cp/seo-pro', fn () => 'test');
             Route::get('cp/seo-pro/section-defaults', fn () => 'test');
             Route::get('cp/seo-pro/section-defaults/pages', fn () => 'test');
@@ -110,7 +110,7 @@ class ActiveNavItemTest extends TestCase
         ];
         $this->assertEquals($collectionsChildrenUrls, Cache::get(NavBuilder::UNRESOLVED_CHILDREN_URLS_CACHE_KEY)->get('content::collections'));
         $this->assertEquals($collectionsChildrenUrls, Blink::get(NavBuilder::UNRESOLVED_CHILDREN_URLS_CACHE_KEY)->get('content::collections'));
-        collect($collectionsChildrenUrls)->each(function ($url) {
+        collect($collectionsChildrenUrls)->each(function ($url): void {
             $this->assertTrue(Cache::get(NavBuilder::ALL_URLS_CACHE_KEY)->contains($url));
             $this->assertTrue(Blink::get(NavBuilder::ALL_URLS_CACHE_KEY)->contains($url));
         });
@@ -135,7 +135,7 @@ class ActiveNavItemTest extends TestCase
         ];
         $this->assertEquals($updatedChildrenUrls, Cache::get(NavBuilder::UNRESOLVED_CHILDREN_URLS_CACHE_KEY)->get('content::collections'));
         $this->assertEquals($updatedChildrenUrls, Blink::get(NavBuilder::UNRESOLVED_CHILDREN_URLS_CACHE_KEY)->get('content::collections'));
-        collect($updatedChildrenUrls)->each(function ($url) {
+        collect($updatedChildrenUrls)->each(function ($url): void {
             $this->assertTrue(Cache::get(NavBuilder::ALL_URLS_CACHE_KEY)->contains($url));
             $this->assertTrue(Blink::get(NavBuilder::ALL_URLS_CACHE_KEY)->contains($url));
         });
@@ -237,7 +237,7 @@ class ActiveNavItemTest extends TestCase
     #[Test]
     public function it_can_check_if_parent_extension_with_array_based_children_item_is_active()
     {
-        Facades\CP\Nav::extend(function ($nav) {
+        Facades\CP\Nav::extend(function ($nav): void {
             $nav->tools('SEO Pro')
                 ->url('/cp/seo-pro')
                 ->children([
@@ -262,7 +262,7 @@ class ActiveNavItemTest extends TestCase
     #[Test]
     public function it_can_check_when_parent_and_array_based_child_extension_items_are_active()
     {
-        Facades\CP\Nav::extend(function ($nav) {
+        Facades\CP\Nav::extend(function ($nav): void {
             $nav->tools('SEO Pro')
                 ->url('/cp/seo-pro')
                 ->children([
@@ -287,7 +287,7 @@ class ActiveNavItemTest extends TestCase
     #[Test]
     public function it_can_check_when_parent_and_array_based_descendant_of_child_extension_item_is_active()
     {
-        Facades\CP\Nav::extend(function ($nav) {
+        Facades\CP\Nav::extend(function ($nav): void {
             $nav->tools('SEO Pro')
                 ->url('/cp/seo-pro')
                 ->children([
@@ -312,7 +312,7 @@ class ActiveNavItemTest extends TestCase
     #[Test]
     public function it_builds_extension_children_closure_when_not_active()
     {
-        Facades\CP\Nav::extend(function ($nav) {
+        Facades\CP\Nav::extend(function ($nav): void {
             $nav->tools('SEO Pro')
                 ->url('/cp/seo-pro')
                 ->children(function () use ($nav) {
@@ -338,7 +338,7 @@ class ActiveNavItemTest extends TestCase
     #[Test]
     public function it_resolves_extension_children_closure_and_can_check_when_parent_item_is_active()
     {
-        Facades\CP\Nav::extend(function ($nav) {
+        Facades\CP\Nav::extend(function ($nav): void {
             $nav->tools('SEO Pro')
                 ->url('/cp/seo-pro')
                 ->children(function () use ($nav) {
@@ -365,7 +365,7 @@ class ActiveNavItemTest extends TestCase
     #[Test]
     public function it_resolves_extension_children_closure_and_can_check_when_parent_and_child_item_are_active()
     {
-        Facades\CP\Nav::extend(function ($nav) {
+        Facades\CP\Nav::extend(function ($nav): void {
             $nav->tools('SEO Pro')
                 ->url('/cp/seo-pro')
                 ->children(function () use ($nav) {
@@ -392,7 +392,7 @@ class ActiveNavItemTest extends TestCase
     #[Test]
     public function it_resolves_extension_children_closure_and_can_check_when_parent_and_descendant_of_child_item_is_active()
     {
-        Facades\CP\Nav::extend(function ($nav) {
+        Facades\CP\Nav::extend(function ($nav): void {
             $nav->tools('SEO Pro')
                 ->url('/cp/seo-pro')
                 ->children(function () use ($nav) {
@@ -567,7 +567,7 @@ class ActiveNavItemTest extends TestCase
     #[Test]
     public function active_nav_descendant_url_still_functions_properly_when_parent_item_has_no_children()
     {
-        Facades\CP\Nav::extend(function ($nav) {
+        Facades\CP\Nav::extend(function ($nav): void {
             $nav->tools('Schopify')->url('/cp/totally-custom-url');
         });
 
@@ -594,7 +594,7 @@ class ActiveNavItemTest extends TestCase
         Facades\Taxonomy::make('categories')->title('Categories')->save();
 
         // Remove `Products` and `Categories` from core parents, and add to `Schopify` extension item as children
-        Facades\CP\Nav::extend(function ($nav) {
+        Facades\CP\Nav::extend(function ($nav): void {
             $nav->remove('Content', 'Collections', 'Products');
             $nav->remove('Content', 'Taxonomies', 'Categories');
 
@@ -647,7 +647,7 @@ class ActiveNavItemTest extends TestCase
         Facades\Taxonomy::make('categories')->title('Categories')->save();
 
         // Remove `Products` and `Categories` from core parents, and add to `Schopify` extension item as children
-        Facades\CP\Nav::extend(function ($nav) {
+        Facades\CP\Nav::extend(function ($nav): void {
             $nav->remove('Content', 'Collections', 'Products');
             $nav->remove('Content', 'Taxonomies', 'Categories');
 
@@ -694,7 +694,7 @@ class ActiveNavItemTest extends TestCase
         Facades\Taxonomy::make('categories')->title('Categories')->save();
 
         // Remove `Products` and `Categories` from core parents, and add to `Schopify` extension item as children
-        Facades\CP\Nav::extend(function ($nav) {
+        Facades\CP\Nav::extend(function ($nav): void {
             $nav->remove('Content', 'Collections', 'Products');
             $nav->remove('Content', 'Taxonomies', 'Categories');
 
