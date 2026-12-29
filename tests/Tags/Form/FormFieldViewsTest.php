@@ -71,7 +71,7 @@ class FormFieldViewsTest extends FormTestCase
             'multiple choice' => [['type' => 'radio', 'options' => $options], 'checked'],
         ];
 
-        return collect(['antlers', 'blade'])->flatMap(fn ($language) => collect($fields)->mapWithKeys(fn ($field, $name) => [
+        return collect(['antlers', 'blade'])->flatMap(fn ($language) => collect($fields)->mapWithKeys(fn ($field, $name): array => [
             "{$name} ({$language})" => [$language, ...$field],
         ]))->all();
     }
@@ -171,7 +171,7 @@ class FormFieldViewsTest extends FormTestCase
 
     public static function paragraphTextProvider()
     {
-        return collect(['antlers', 'blade'])->flatMap(fn ($language) => [
+        return collect(['antlers', 'blade'])->flatMap(fn ($language): array => [
             "plain text ({$language})" => [$language, 'Hi'],
             "inline html ({$language})" => [$language, '<strong>Hi</strong>'],
             "block html ({$language})" => [$language, '<ul><li>One</li></ul>'],
@@ -180,7 +180,7 @@ class FormFieldViewsTest extends FormTestCase
 
     public static function currencyStepProvider()
     {
-        return collect(['antlers', 'blade'])->flatMap(fn ($language) => [
+        return collect(['antlers', 'blade'])->flatMap(fn ($language): array => [
             "two decimals ({$language})" => [$language, 'USD', '0.01'],
             "no decimals ({$language})" => [$language, 'JPY', '1'],
         ])->all();

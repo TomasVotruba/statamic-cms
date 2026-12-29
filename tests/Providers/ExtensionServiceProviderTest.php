@@ -58,7 +58,7 @@ class ExtensionServiceProviderTest extends TestCase
     {
         $registered = $this->app['statamic.form-js-drivers'];
 
-        $expected = $registered->mapWithKeys(fn ($class) => [$class::handle() => $class]);
+        $expected = $registered->mapWithKeys(fn ($class): array => [$class::handle() => $class]);
 
         $this->assertNotEmpty($registered);
         $this->assertEquals($expected->all(), $registered->all());

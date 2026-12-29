@@ -28,7 +28,7 @@ class TwoFactorRoutesTest extends TestCase
                 return 'setup page';
             })->middleware('statamic.web');
 
-            Route::get('/login', fn () => 'login page')->name('login');
+            Route::get('/login', fn (): string => 'login page')->name('login');
         });
     }
 

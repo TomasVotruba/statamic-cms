@@ -98,7 +98,7 @@ class FluentTagTest extends TestCase
         $this->mock(Loader::class)
             ->shouldReceive('load')
             ->withArgs(
-                fn ($arg1, $arg2) => $arg1 === 'foo' && Arr::get($arg2, 'content') === 'the content'
+                fn ($arg1, $arg2): bool => $arg1 === 'foo' && Arr::get($arg2, 'content') === 'the content'
             )
             ->once()
             ->andReturn($tag);

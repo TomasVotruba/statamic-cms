@@ -65,7 +65,7 @@ class EntriesTest extends TestCase
     public static function augmentQueryBuilderProvider()
     {
         return [
-            'published (default, no where clause)' => [['456', '123'], fn ($q) => null],
+            'published (default, no where clause)' => [['456', '123'], fn ($q): null => null],
             'status published (explicit where status clause)' => [['456', '123'], fn ($q) => $q->whereStatus('published')],
             'status draft' => [['draft'], fn ($q) => $q->whereStatus('draft')],
             'status scheduled' => [['scheduled'], fn ($q) => $q->whereStatus('scheduled')],

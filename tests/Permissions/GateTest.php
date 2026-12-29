@@ -54,7 +54,7 @@ class GateTest extends TestCase
 
         // Add a gate, which is how someone would define
         // something completely separate from Statamic.
-        Gate::define('gate', fn ($user) => $user->email === 'allowed@domain.com' ? true : null);
+        Gate::define('gate', fn ($user): ?true => $user->email === 'allowed@domain.com' ? true : null);
 
         $this->actingAs($userCallback()->save());
 

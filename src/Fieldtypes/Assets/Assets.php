@@ -167,7 +167,7 @@ class Assets extends Fieldtype
                         'instructions' => __('statamic::fieldtypes.assets.config.query_scopes'),
                         'type' => 'taggable',
                         'options' => Scope::all()
-                            ->reject(fn ($scope) => $scope instanceof Filter)
+                            ->reject(fn ($scope): bool => $scope instanceof Filter)
                             ->map->handle()
                             ->values()
                             ->all(),
@@ -248,7 +248,7 @@ class Assets extends Fieldtype
     private function containerForPreload($container)
     {
         // It's the same for every assets field that uses the container, and a page can have a lot of them.
-        return Blink::once('assets-fieldtype-container-'.$container->handle().'-'.User::current()?->id(), fn () => [
+        return Blink::once('assets-fieldtype-container-'.$container->handle().'-'.User::current()?->id(), fn (): array => [
             'id' => $container->id(),
             'title' => $container->title(),
             'edit_url' => $container->editUrl(),
@@ -381,7 +381,7 @@ class Assets extends Fieldtype
         $action = Action::for($assetFolder, [
             'container' => $container->handle(),
             'folder' => $folder,
-        ])->first(fn ($action) => get_class($action) === RenameAssetFolder::class)?->toArray();
+        ])->first(fn ($action): bool => get_class($action) === RenameAssetFolder::class)?->toArray();
 
         return [
             'url' => cp_route('assets.folders.actions.run', $container),
@@ -415,7 +415,7 @@ class Assets extends Fieldtype
         }
 
         $ids = collect($values)
-            ->map(fn ($value) => $this->container()->handle().'::'.$value)
+            ->map(fn ($value): string => $this->container()->handle().'::'.$value)
             ->all();
 
         $query = $this->container()->queryAssets()->whereIn('path', $values);

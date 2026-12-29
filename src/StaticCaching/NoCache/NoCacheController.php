@@ -37,8 +37,8 @@ class NoCacheController
             'csrf' => csrf_token(),
             'regions' => $session
                 ->regionKeys()
-                ->mapWithKeys(fn (string $key) => [$key => $this->render($session, $replacer, $key)])
-                ->reject(fn (?string $contents) => is_null($contents)),
+                ->mapWithKeys(fn (string $key): array => [$key => $this->render($session, $replacer, $key)])
+                ->reject(fn (?string $contents): bool => is_null($contents)),
         ];
     }
 

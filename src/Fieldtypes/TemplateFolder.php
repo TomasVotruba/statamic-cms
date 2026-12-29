@@ -32,7 +32,7 @@ class TemplateFolder extends Relationship
             return collect(new RecursiveIteratorIterator(
                 new RecursiveCallbackFilterIterator(
                     new RecursiveDirectoryIterator($path, FilesystemIterator::SKIP_DOTS | FilesystemIterator::FOLLOW_SYMLINKS),
-                    fn ($file) => $file->isDir() && ! str_starts_with($file->getFilename(), '.') && ! in_array($file->getBaseName(), ['node_modules'])
+                    fn ($file): bool => $file->isDir() && ! str_starts_with($file->getFilename(), '.') && ! in_array($file->getBaseName(), ['node_modules'])
                 ),
                 RecursiveIteratorIterator::SELF_FIRST
             ))->map(fn ($file) => Str::of($file->getPathname())
@@ -40,6 +40,6 @@ class TemplateFolder extends Relationship
                 ->replace('\\', '/')
                 ->toString()
             );
-        })->map(fn ($folder) => ['id' => $folder, 'title' => $folder])->sort()->values();
+        })->map(fn ($folder): array => ['id' => $folder, 'title' => $folder])->sort()->values();
     }
 }

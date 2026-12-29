@@ -15,7 +15,7 @@ class AuthorizeQueryScopes extends Middleware
 
         $forbidden = collect($args['query_scope'] ?? [])
             ->keys()
-            ->filter(fn ($filter) => ! $allowedScopes->contains($filter));
+            ->filter(fn ($filter): bool => ! $allowedScopes->contains($filter));
 
         if ($forbidden->isNotEmpty()) {
             throw ValidationException::withMessages([

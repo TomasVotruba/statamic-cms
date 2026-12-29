@@ -49,12 +49,12 @@ class ActiveNavItemTest extends TestCase
 
         // Set up test routes for fake SEO Pro extension
         $app->booted(function () {
-            Route::get('cp/seo-pro', fn () => 'test');
-            Route::get('cp/seo-pro/section-defaults', fn () => 'test');
-            Route::get('cp/seo-pro/section-defaults/pages', fn () => 'test');
-            Route::get('cp/seo-pro/section-defaults/articles', fn () => 'test');
-            Route::get('cp/totally-custom-url', fn () => 'test');
-            Route::get('cp/totally-custom-url/deeper/descendant', fn () => 'test');
+            Route::get('cp/seo-pro', fn (): string => 'test');
+            Route::get('cp/seo-pro/section-defaults', fn (): string => 'test');
+            Route::get('cp/seo-pro/section-defaults/pages', fn (): string => 'test');
+            Route::get('cp/seo-pro/section-defaults/articles', fn (): string => 'test');
+            Route::get('cp/totally-custom-url', fn (): string => 'test');
+            Route::get('cp/totally-custom-url/deeper/descendant', fn (): string => 'test');
         });
     }
 

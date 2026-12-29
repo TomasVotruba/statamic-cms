@@ -178,7 +178,7 @@ abstract class AbstractJsDriver implements JsDriver
      */
     protected function flattenFields(array|Collection $fields): Collection
     {
-        return collect($fields)->flatMap(fn ($field) => [
+        return collect($fields)->flatMap(fn ($field): array => [
             $field,
             ...$this->flattenFields(Arr::get($field, 'fields') ?? [])->all(),
         ]);

@@ -72,13 +72,13 @@ class EditEntryTest extends TestCase
             ->get($ownDate->editUrl())
             ->assertInertia(fn (Assert $page) => $page
                 ->component('entries/Edit')
-                ->where('localizedFields', fn ($fields) => in_array('date', $fields->all())));
+                ->where('localizedFields', fn ($fields): bool => in_array('date', $fields->all())));
 
         $this
             ->actingAs($user)
             ->get($inheritedDate->editUrl())
             ->assertInertia(fn (Assert $page) => $page
                 ->component('entries/Edit')
-                ->where('localizedFields', fn ($fields) => ! in_array('date', $fields->all())));
+                ->where('localizedFields', fn ($fields): bool => ! in_array('date', $fields->all())));
     }
 }

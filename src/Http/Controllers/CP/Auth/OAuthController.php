@@ -20,8 +20,8 @@ class OAuthController extends CpController
 
         return Inertia::render('users/OAuth', [
             'providers' => OAuth::providers()
-                ->reject(fn (Provider $provider) => $provider->isStateless())
-                ->map(fn (Provider $provider) => [
+                ->reject(fn (Provider $provider): bool => $provider->isStateless())
+                ->map(fn (Provider $provider): array => [
                     'name' => $provider->name(),
                     'label' => $provider->label(),
                     'icon' => Statamic::svg('oauth/'.$provider->name()),

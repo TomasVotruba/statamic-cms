@@ -33,7 +33,7 @@ trait OutputsItems
             'total_chunks' => $items->count(),
         ];
 
-        return $items->map(fn ($chunk) => array_merge([
+        return $items->map(fn ($chunk): array => array_merge([
             $key => $chunk,
         ], $extra))->all();
     }

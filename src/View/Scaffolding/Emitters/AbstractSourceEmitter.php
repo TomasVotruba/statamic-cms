@@ -289,7 +289,7 @@ abstract class AbstractSourceEmitter implements Stringable
     public function condition(array $branches): static
     {
         $builder = $this->getConditionBuilder();
-        $this->content .= $builder->build($branches, fn ($template) => $this->indentText($template));
+        $this->content .= $builder->build($branches, fn ($template): string => $this->indentText($template));
 
         return $this;
     }

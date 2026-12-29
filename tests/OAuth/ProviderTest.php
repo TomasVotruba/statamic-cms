@@ -63,7 +63,7 @@ class ProviderTest extends TestCase
     public function it_gets_user_data_using_a_callback()
     {
         $provider = $this->provider();
-        $provider->withUserData(fn () => ['custom' => 'data']);
+        $provider->withUserData(fn (): array => ['custom' => 'data']);
 
         $data = $provider->userData($this->socialite());
 

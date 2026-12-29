@@ -34,7 +34,7 @@ class SitesController extends CpController
     private function values(): array
     {
         $sites = collect(Site::config())
-            ->map(fn ($site, $handle) => array_merge(['handle' => $handle], $site))
+            ->map(fn ($site, $handle): array => array_merge(['handle' => $handle], $site))
             ->values()
             ->all();
 

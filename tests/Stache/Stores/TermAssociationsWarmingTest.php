@@ -69,7 +69,7 @@ class TermAssociationsWarmingTest extends TestCase
 
         $this->assertEquals(
             [['1', 'alfa'], ['1', 'bravo'], ['2', 'bravo'], ['2', 'charlie']],
-            collect($associations())->map(fn ($row) => [$row['entry'], $row['slug']])->sort()->values()->all()
+            collect($associations())->map(fn ($row): array => [$row['entry'], $row['slug']])->sort()->values()->all()
         );
 
         $entry->set('tags', [])->save();

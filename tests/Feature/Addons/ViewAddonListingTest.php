@@ -64,7 +64,7 @@ class ViewAddonListingTest extends TestCase
         Facades\Addon::shouldReceive('get')->with('vendor/test-addon')->andReturn($testAddon);
 
         // It doesn't need to be a real blueprint, it just needs to be bound.
-        $this->app->bind('statamic.addons.seo-pro.settings_blueprint', fn () => []);
+        $this->app->bind('statamic.addons.seo-pro.settings_blueprint', fn (): array => []);
 
         $this
             ->actingAs(User::make()->makeSuper()->save())

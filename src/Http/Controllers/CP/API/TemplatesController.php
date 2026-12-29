@@ -16,7 +16,7 @@ class TemplatesController extends CpController
             return collect(new RecursiveIteratorIterator(
                 new RecursiveCallbackFilterIterator(
                     new RecursiveDirectoryIterator($path, RecursiveDirectoryIterator::SKIP_DOTS | RecursiveDirectoryIterator::FOLLOW_SYMLINKS),
-                    fn ($file) => ! str_starts_with($file->getFilename(), '.') && ! in_array($file->getBaseName(), ['node_modules'])
+                    fn ($file): bool => ! str_starts_with($file->getFilename(), '.') && ! in_array($file->getBaseName(), ['node_modules'])
                 )
             ))->map(fn ($file) => Str::of($file->getPathname())
                 ->after($path.DIRECTORY_SEPARATOR)

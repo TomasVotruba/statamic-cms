@@ -93,7 +93,7 @@ class ServiceProvider extends LaravelServiceProvider
             );
         });
 
-        $this->app->singleton(ResponseStatusTracker::class, fn () => new ResponseStatusTracker);
+        $this->app->singleton(ResponseStatusTracker::class, fn (): ResponseStatusTracker => new ResponseStatusTracker);
     }
 
     public function boot()

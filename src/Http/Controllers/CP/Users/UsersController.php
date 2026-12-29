@@ -157,8 +157,8 @@ class UsersController extends CpController
         $expiry = config("auth.passwords.{$broker}.expire") / 60;
 
         $additional = $fields->all()
-            ->reject(fn ($field) => in_array($field->handle(), ['roles', 'groups', 'super']))
-            ->reject(fn ($field) => in_array($field->visibility(), ['read_only', 'computed']))
+            ->reject(fn ($field): bool => in_array($field->handle(), ['roles', 'groups', 'super']))
+            ->reject(fn ($field): bool => in_array($field->visibility(), ['read_only', 'computed']))
             ->keys();
 
         $viewData = [

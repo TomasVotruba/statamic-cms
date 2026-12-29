@@ -271,7 +271,7 @@ class TermsTest extends TestCase
         $provider = $this->makeProvider(null, [
             'searchables' => 'content',
             'query_scope' => 'custom_terms_scope',
-            'filter' => fn ($term) => $term->slug() !== 'b',
+            'filter' => fn ($term): bool => $term->slug() !== 'b',
         ]);
 
         $this->assertEquals(['term::tags::a::en'], $provider->provide()->all());

@@ -57,7 +57,7 @@ class Bard extends Replicator
 
         $defaultButtons = $containers->isEmpty()
             ? collect(static::$defaultButtons)
-                ->reject(fn ($value) => $value === 'image')
+                ->reject(fn ($value): bool => $value === 'image')
                 ->values()->all()
             : static::$defaultButtons;
 
@@ -902,7 +902,7 @@ class Bard extends Replicator
 
         $flat = collect(Arr::dot($data));
 
-        $flat->filter(fn ($value, $key) => preg_match('/(.*)\.(type)/', $key) && $value === 'image')
+        $flat->filter(fn ($value, $key): bool => preg_match('/(.*)\.(type)/', $key) && $value === 'image')
             ->each(function ($value, $key) use (&$data, $newValue, $oldValue, $container) {
                 $srcKey = str_replace('.type', '.attrs.src', $key);
 
@@ -911,7 +911,7 @@ class Bard extends Replicator
                 }
             });
 
-        $flat->filter(fn ($value, $key) => preg_match('/(.*)\.(type)/', $key) && $value === 'link')
+        $flat->filter(fn ($value, $key): bool => preg_match('/(.*)\.(type)/', $key) && $value === 'link')
             ->each(function ($value, $key) use (&$data, $newValue, $oldValue, $container) {
                 $hrefKey = str_replace('.type', '.attrs.href', $key);
 

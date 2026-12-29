@@ -141,7 +141,7 @@ class JavascriptComposer
 
     private function icons()
     {
-        return Icon::sets()->mapWithKeys(fn (IconSet $set) => [
+        return Icon::sets()->mapWithKeys(fn (IconSet $set): array => [
             $set->name() => $set->contents(),
         ]);
     }

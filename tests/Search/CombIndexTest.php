@@ -240,7 +240,7 @@ class CombIndexTest extends TestCase
     private function expectIndexLock(?\Closure $acquired = null, ?\Closure $released = null)
     {
         $lock = Mockery::mock(Lock::class);
-        $lock->shouldReceive('block')->withArgs(fn ($seconds, $callback) => $callback instanceof \Closure)->once()->andReturnUsing(function ($seconds, $callback) use ($acquired, $released) {
+        $lock->shouldReceive('block')->withArgs(fn ($seconds, $callback): bool => $callback instanceof \Closure)->once()->andReturnUsing(function ($seconds, $callback) use ($acquired, $released) {
             if ($acquired) {
                 $acquired();
             }

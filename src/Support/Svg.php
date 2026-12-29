@@ -54,7 +54,7 @@ class Svg
     {
         return preg_replace_callback(
             '/<style([^>]*)>(.*?)<\/style>/si',
-            fn ($matches) => '<style'.$matches[1].'>'.static::sanitizeCss($matches[2]).'</style>',
+            fn ($matches): string => '<style'.$matches[1].'>'.static::sanitizeCss($matches[2]).'</style>',
             $svg
         );
     }

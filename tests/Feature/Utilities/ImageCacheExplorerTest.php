@@ -519,7 +519,7 @@ class ImageCacheExplorerTest extends TestCase
 
         $manifestKey = ImageGenerator::assetCacheManifestKey($asset);
         $keys = Glide::cacheStore()->get($manifestKey);
-        $hybridKeys = collect($keys)->filter(fn ($key) => str_starts_with($key, 'hybrid::'))->values()->all();
+        $hybridKeys = collect($keys)->filter(fn ($key): bool => str_starts_with($key, 'hybrid::'))->values()->all();
         $disk = Storage::disk('image-cache-explorer');
         $size = collect($disk->allFiles('containers/blog/'.$asset->path()))->sum(fn ($path) => $disk->size($path));
         $otherFiles = $disk->allFiles('containers/blog/'.$otherAsset->path());
@@ -528,7 +528,7 @@ class ImageCacheExplorerTest extends TestCase
             ->assertOk()
             ->assertJsonPath('count', 2)
             ->assertJsonPath('size', $size)
-            ->assertJsonPath('message', fn ($message) => str_contains($message, 'for nested/photo.jpg in '));
+            ->assertJsonPath('message', fn ($message): bool => str_contains($message, 'for nested/photo.jpg in '));
 
         $this->assertSame([], $disk->allFiles('containers/blog/'.$asset->path()));
         $this->assertSame($otherFiles, $disk->allFiles('containers/blog/'.$otherAsset->path()));
@@ -571,8 +571,8 @@ class ImageCacheExplorerTest extends TestCase
         $path = app(ImageGenerator::class)->generateByAsset($asset, ['w' => 10]);
         $manifestKey = ImageGenerator::assetCacheManifestKey($asset);
         $recipes = collect(Glide::cacheStore()->get($manifestKey))
-            ->filter(fn ($key) => str_starts_with($key, 'hybrid::'))
-            ->mapWithKeys(fn ($key) => [$key => Glide::cacheStore()->get($key)]);
+            ->filter(fn ($key): bool => str_starts_with($key, 'hybrid::'))
+            ->mapWithKeys(fn ($key): array => [$key => Glide::cacheStore()->get($key)]);
 
         $this->get($url)->assertOk();
 
@@ -647,7 +647,7 @@ class ImageCacheExplorerTest extends TestCase
         $manifestKey = ImageGenerator::assetCacheManifestKey($asset);
         $keys = Glide::cacheStore()->get($manifestKey);
         $this->assertCount(2, $keys);
-        $hybridKeys = collect($keys)->filter(fn ($key) => str_starts_with($key, 'hybrid::'))->values()->all();
+        $hybridKeys = collect($keys)->filter(fn ($key): bool => str_starts_with($key, 'hybrid::'))->values()->all();
 
         $disk = Storage::disk('image-cache-explorer');
         $disk->put('containers/blog/deleted.jpg/old.jpg', 'orphan');
@@ -661,7 +661,7 @@ class ImageCacheExplorerTest extends TestCase
             ->assertOk()
             ->assertJsonPath('count', 2)
             ->assertJsonPath('size', $size)
-            ->assertJsonPath('message', fn ($message) => str_starts_with($message, 'Cleared 2 cached images (')
+            ->assertJsonPath('message', fn ($message): bool => str_starts_with($message, 'Cleared 2 cached images (')
                 && str_contains($message, 'from Editorial in '));
 
         $this->assertSame([], $disk->allFiles('containers/blog'));

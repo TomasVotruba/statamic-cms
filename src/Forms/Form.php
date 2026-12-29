@@ -150,14 +150,14 @@ class Form implements Arrayable, Augmentable, ContainsQueryableValues, FormContr
         $validate = Arr::get($field, 'field.validate');
         $validateRules = is_string($validate) ? explode('|', $validate) : ($validate ?? []);
 
-        $isEmailRule = fn ($rule) => is_string($rule) && ($rule === 'email' || str_starts_with($rule, 'email:'));
+        $isEmailRule = fn ($rule): bool => is_string($rule) && ($rule === 'email' || str_starts_with($rule, 'email:'));
 
         if (Arr::get($field, 'field.type') === 'text' && collect($validateRules)->contains($isEmailRule)) {
             Arr::set($field, 'field.type', 'email');
             Arr::pull($field, 'field.input_type');
 
             $remainingValidationRules = collect($validateRules)
-                ->reject(fn ($rule) => $rule === 'email')
+                ->reject(fn ($rule): bool => $rule === 'email')
                 ->values();
 
             if ($remainingValidationRules->isEmpty()) {
@@ -167,14 +167,14 @@ class Form implements Arrayable, Augmentable, ContainsQueryableValues, FormContr
             }
         }
 
-        $isUrlRule = fn ($rule) => is_string($rule) && ($rule === 'url' || str_starts_with($rule, 'url:'));
+        $isUrlRule = fn ($rule): bool => is_string($rule) && ($rule === 'url' || str_starts_with($rule, 'url:'));
 
         if (Arr::get($field, 'field.type') === 'text' && collect($validateRules)->contains($isUrlRule)) {
             Arr::set($field, 'field.type', 'website');
             Arr::pull($field, 'field.input_type');
 
             $remainingValidationRules = collect($validateRules)
-                ->reject(fn ($rule) => $rule === 'url')
+                ->reject(fn ($rule): bool => $rule === 'url')
                 ->values();
 
             if ($remainingValidationRules->isEmpty()) {
@@ -314,14 +314,14 @@ class Form implements Arrayable, Augmentable, ContainsQueryableValues, FormContr
     {
         return $this->fluentlyGetOrSet('connections')
             ->getter(fn ($connections) => collect($connections))
-            ->setter(fn ($connections) => collect($connections)->map(fn ($config) => $this->ensureConnectionIds($config)))
+            ->setter(fn ($connections) => collect($connections)->map(fn ($config): array => $this->ensureConnectionIds($config)))
             ->args(func_get_args());
     }
 
     private function ensureConnectionIds($config): array
     {
         return array_map(
-            fn (array $connection) => ['id' => Str::random(8), ...$connection],
+            fn (array $connection): array => ['id' => Str::random(8), ...$connection],
             Connector::normalizeConnections($config)
         );
     }
@@ -374,7 +374,7 @@ class Form implements Arrayable, Augmentable, ContainsQueryableValues, FormContr
 
     public function sections(): Collection
     {
-        return $this->pages()->flatMap(fn (Tab $page) => $page->expandedSections());
+        return $this->pages()->flatMap(fn (Tab $page): Collection => $page->expandedSections());
     }
 
     public function pages(): Collection
@@ -473,7 +473,7 @@ class Form implements Arrayable, Augmentable, ContainsQueryableValues, FormContr
     {
         return $this->connections()
             ->filter()
-            ->map(fn (array $connections) => array_map(fn (array $connection) => Arr::removeNullValues($connection), $connections))
+            ->map(fn (array $connections): array => array_map(fn (array $connection) => Arr::removeNullValues($connection), $connections))
             ->all();
     }
 
@@ -562,7 +562,7 @@ class Form implements Arrayable, Augmentable, ContainsQueryableValues, FormContr
 
     public function status(): string
     {
-        return Blink::once('form-status-'.$this->handle(), fn () => match (true) {
+        return Blink::once('form-status-'.$this->handle(), fn (): string => match (true) {
             $this->closingDateHasPassed() => 'closed',
             $this->submissionLimitReached() => 'limit_reached',
             default => 'open',

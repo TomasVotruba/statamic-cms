@@ -152,7 +152,7 @@ class ParserTest extends TestCase
             }
         };
 
-        \Statamic\Facades\Markdown::extend('custom', fn () => $customParser);
+        \Statamic\Facades\Markdown::extend('custom', fn (): object => $customParser);
 
         $this->assertSame('a test', $markdownValue->value());
     }

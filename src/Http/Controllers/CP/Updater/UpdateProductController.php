@@ -35,14 +35,14 @@ class UpdateProductController extends CpController
             ->merge(
                 Addon::all()
                     ->filter->existsOnMarketplace()
-                    ->reject(fn ($addon) => $addon->marketplaceSlug() === $marketplaceProductSlug)
-                    ->map(fn ($addon) => [
+                    ->reject(fn ($addon): bool => $addon->marketplaceSlug() === $marketplaceProductSlug)
+                    ->map(fn ($addon): array => [
                         'text' => $addon->name(),
                         'icon' => 'updates',
                         'url' => cp_route('updater.product', $addon->marketplaceSlug()),
                     ])
             )
-            ->reject(fn ($link) => $link['url'] === request()->url())
+            ->reject(fn ($link): bool => $link['url'] === request()->url())
             ->values()
             ->all();
 

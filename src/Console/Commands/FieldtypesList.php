@@ -30,7 +30,7 @@ class FieldtypesList extends Command
 
         $this->components->info('Statamic '.$data['statamic_version']);
 
-        $this->table(['Handle', 'Title', 'Selectable', 'Class'], array_map(fn ($fieldtype) => [
+        $this->table(['Handle', 'Title', 'Selectable', 'Class'], array_map(fn ($fieldtype): array => [
             $fieldtype['handle'],
             $fieldtype['title'],
             $fieldtype['selectable'] ? 'Yes' : 'No',

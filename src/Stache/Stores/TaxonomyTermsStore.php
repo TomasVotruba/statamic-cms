@@ -133,7 +133,7 @@ class TaxonomyTermsStore extends ChildStore
         $indexes = $this->resolveIndexes()->except('associations');
         $associations = $this->index('associations');
 
-        $rows = $terms->map(fn ($value, $slug) => [
+        $rows = $terms->map(fn ($value, $slug): array => [
             'value' => $value,
             'slug' => $slug,
             'entry' => $entry->id(),
@@ -148,7 +148,7 @@ class TaxonomyTermsStore extends ChildStore
         //
         // A slug made of digits is a number here, having been an array key, and a string where the
         // associations were built from the entries, so slugs are compared as strings.
-        $comparable = fn ($rows) => array_map(fn ($row) => ['slug' => (string) $row['slug']] + $row, $rows);
+        $comparable = fn ($rows): array => array_map(fn ($row): array => ['slug' => (string) $row['slug']] + $row, $rows);
 
         if ($comparable($associations->forEntry($entry->id())) !== $comparable($rows)) {
             $associations->forgetEntry($entry->id());

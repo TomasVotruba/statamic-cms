@@ -10,7 +10,7 @@ class ScopeRepository
     {
         return app('statamic.scopes')
             ->map(fn ($class) => app($class))
-            ->reject(fn ($class) => in_array($class->handle(), $this->removed))
+            ->reject(fn ($class): bool => in_array($class->handle(), $this->removed))
             ->filter()
             ->values();
     }
@@ -41,7 +41,7 @@ class ScopeRepository
     public function filters($key, $context = [])
     {
         return $this->all()
-            ->filter(fn ($filter) => $filter instanceof Filter)
+            ->filter(fn ($filter): bool => $filter instanceof Filter)
             ->each->context($context)
             ->filter->visibleTo($key)
             ->values();

@@ -62,7 +62,7 @@ class SubmitForm
         }
 
         return Cache::lock('form-submission-limit-'.$this->form->handle(), 60)
-            ->block(30, fn () => $this->process($data, $files));
+            ->block(30, fn (): SubmissionResult => $this->process($data, $files));
     }
 
     private function process(array $data, array $files): SubmissionResult
@@ -142,11 +142,11 @@ class SubmitForm
     private function normalizeFiles(array $files): array
     {
         return $this->form->blueprint()->fields()->all()
-            ->filter(fn ($field) => in_array($field->fieldtype()->handle(), ['assets', 'files', 'form_upload']))
+            ->filter(fn ($field): bool => in_array($field->fieldtype()->handle(), ['assets', 'files', 'form_upload']))
             ->keys()
             ->when($this->page, fn ($handles) => $handles->intersect($this->fieldHandles($this->page)))
-            ->filter(fn ($handle) => isset($files[$handle]))
-            ->mapWithKeys(fn ($handle) => [$handle => Arr::wrap($files[$handle])])
+            ->filter(fn ($handle): bool => isset($files[$handle]))
+            ->mapWithKeys(fn ($handle): array => [$handle => Arr::wrap($files[$handle])])
             ->all();
     }
 
@@ -278,7 +278,7 @@ class SubmitForm
         $fields = $this->form->blueprint()->fields()->all();
 
         return collect($uploads)
-            ->filter(fn ($value, $handle) => in_array($fields->get($handle)?->type(), $types))
+            ->filter(fn ($value, $handle): bool => in_array($fields->get($handle)?->type(), $types))
             ->all();
     }
 
@@ -313,7 +313,7 @@ class SubmitForm
     {
         return collect($this->uploadsOfType($uploads, [$type]))
             ->flatten()
-            ->filter(fn ($path) => is_string($path) && $path !== '' && ! str_contains($path, '..'));
+            ->filter(fn ($path): bool => is_string($path) && $path !== '' && ! str_contains($path, '..'));
     }
 
     public function validate(array $data, array $files = [], ?array $only = null): void
@@ -368,7 +368,7 @@ class SubmitForm
                 // when the submission is finalized.
                 $stored = Arr::wrap($this->submission?->get($handle));
 
-                if (collect(Arr::wrap($field->value()))->contains(fn ($value) => ! in_array($value, $stored, true))) {
+                if (collect(Arr::wrap($field->value()))->contains(fn ($value): bool => ! in_array($value, $stored, true))) {
                     $rules[$handle] = array_merge($rules[$handle] ?? [], ['prohibited']);
 
                     return $rules;
@@ -379,7 +379,7 @@ class SubmitForm
                 }
 
                 $rules[$handle] = collect($rules[$handle])
-                    ->reject(fn ($rule) => is_string($rule) && ($rule === 'array' || str_starts_with($rule, 'max:') || str_starts_with($rule, 'min:')))
+                    ->reject(fn ($rule): bool => is_string($rule) && ($rule === 'array' || str_starts_with($rule, 'max:') || str_starts_with($rule, 'min:')))
                     ->values()
                     ->all();
 

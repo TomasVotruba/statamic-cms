@@ -317,7 +317,7 @@ class FormLogicTest extends TestCase
             ],
         ]))->save();
 
-        $field = fn (string $handle) => ['type' => 'inline', 'handle' => $handle, 'fieldtype' => 'short_answer', 'config' => ['type' => 'short_answer', 'display' => ucfirst($handle)]];
+        $field = fn (string $handle): array => ['type' => 'inline', 'handle' => $handle, 'fieldtype' => 'short_answer', 'config' => ['type' => 'short_answer', 'display' => ucfirst($handle)]];
 
         $payload = [
             'pages' => [
@@ -499,7 +499,7 @@ class FormLogicTest extends TestCase
 
     private function makeMultiPageForm($pages = 2)
     {
-        $pages = collect(range(1, $pages))->map(fn ($i) => [
+        $pages = collect(range(1, $pages))->map(fn ($i): array => [
             'id' => "page_{$i}",
             'display' => "Page {$i}",
             'sections' => [['fields' => [['handle' => "field_{$i}", 'field' => ['type' => 'short_answer', 'display' => "Field {$i}"]]]]],

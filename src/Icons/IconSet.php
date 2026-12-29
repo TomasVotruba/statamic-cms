@@ -50,7 +50,7 @@ class IconSet
     private function files(): Collection
     {
         return collect($this->filesystem->files($this->directory))
-            ->filter(fn ($file) => strtolower($file->getExtension()) === 'svg')
+            ->filter(fn ($file): bool => strtolower($file->getExtension()) === 'svg')
             ->keyBy(fn ($file) => $file->getBasename('.svg'));
     }
 }

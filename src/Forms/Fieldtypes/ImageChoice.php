@@ -131,7 +131,7 @@ class ImageChoice extends FormFieldtype
     public function chartOptions(FieldResponses $responses): ?Collection
     {
         return collect($this->toField()->fieldtype()->preload()['options'])
-            ->map(fn ($option) => new ChartOption($option['key'], $option['label'], image: $option['image'], badge: $option['letter']));
+            ->map(fn ($option): ChartOption => new ChartOption($option['key'], $option['label'], image: $option['image'], badge: $option['letter']));
     }
 
     public function example(): ?array

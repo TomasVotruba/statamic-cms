@@ -119,6 +119,6 @@ class ScheduledEntriesTest extends TestCase
     private function scheduledJobEvents()
     {
         return collect($this->app->make(Schedule::class)->events())
-            ->filter(fn ($event) => $event->description === HandleEntrySchedule::class);
+            ->filter(fn ($event): bool => $event->description === HandleEntrySchedule::class);
     }
 }

@@ -55,8 +55,8 @@ class Collection extends Filter
 
         return collect($this->context['collections'])
             ->map(fn ($collection) => Facades\Collection::findByHandle($collection))
-            ->filter(fn ($collection) => $collection && $user->can('view', $collection))
-            ->mapWithKeys(fn ($collection) => [$collection->handle() => $collection->title()]);
+            ->filter(fn ($collection): bool => $collection && $user->can('view', $collection))
+            ->mapWithKeys(fn ($collection): array => [$collection->handle() => $collection->title()]);
     }
 
     private function authorizeCollectionAccess(array $collections): void

@@ -128,7 +128,7 @@ class UsersTest extends TestCase
 
         $items = $this->fieldtype()->getIndexItems(new Request(['paginate' => false]));
 
-        $this->assertFalse($items->contains(fn ($item) => $item['id'] === 'current'));
+        $this->assertFalse($items->contains(fn ($item): bool => $item['id'] === 'current'));
     }
 
     #[Test]
@@ -140,12 +140,12 @@ class UsersTest extends TestCase
 
         $this->assertTrue(
             $fieldtype->getIndexItems(new Request(['paginate' => false, 'search' => 'curr']))
-                ->contains(fn ($item) => $item['id'] === 'current')
+                ->contains(fn ($item): bool => $item['id'] === 'current')
         );
 
         $this->assertFalse(
             $fieldtype->getIndexItems(new Request(['paginate' => false, 'search' => 'zzz']))
-                ->contains(fn ($item) => $item['id'] === 'current')
+                ->contains(fn ($item): bool => $item['id'] === 'current')
         );
     }
 

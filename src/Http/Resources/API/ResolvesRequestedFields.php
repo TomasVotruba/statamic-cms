@@ -17,7 +17,7 @@ trait ResolvesRequestedFields
         }
 
         return collect(explode(',', $fields))
-            ->map(fn ($field) => trim($field))
+            ->map(fn ($field): string => trim($field))
             ->filter()
             ->values()
             ->all();

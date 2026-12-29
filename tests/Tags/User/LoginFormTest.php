@@ -326,7 +326,7 @@ EOT
 
         $this->assertFalse(auth()->check());
 
-        Event::assertDispatched(TwoFactorAuthenticationChallenged::class, fn ($event) => $event->user->id === 1);
+        Event::assertDispatched(TwoFactorAuthenticationChallenged::class, fn ($event): bool => $event->user->id === 1);
     }
 
     #[Test]

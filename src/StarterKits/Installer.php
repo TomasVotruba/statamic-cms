@@ -301,7 +301,7 @@ final class Installer
     protected function instantiateModules(): self
     {
         $this->modules = collect(['top_level' => $this->config()->all()])
-            ->map(fn ($config, $key) => $this->instantiateModuleRecursively($config, $key))
+            ->map(fn ($config, $key): InstallableModule|array => $this->instantiateModuleRecursively($config, $key))
             ->flatten()
             ->filter()
             ->each(fn ($module) => $module->validate());
@@ -318,7 +318,7 @@ final class Installer
 
         if ($modules = Arr::get($config, 'modules')) {
             $instantiated = collect($modules)
-                ->map(fn ($config, $childKey) => $this->instantiateModule($config, $this->normalizeModuleKey($key, $childKey)))
+                ->map(fn ($config, $childKey): InstallableModule|array|bool => $this->instantiateModule($config, $this->normalizeModuleKey($key, $childKey)))
                 ->prepend($instantiated, $key)
                 ->filter()
                 ->all();
@@ -457,7 +457,7 @@ final class Installer
 
         collect($hooks)
             ->filter(fn ($hook) => $this->files->exists($this->starterKitPath($hook)))
-            ->each(fn ($hook) => $this->installFile($this->starterKitPath($hook), base_path($hook), $this->console()));
+            ->each(fn ($hook): Installer => $this->installFile($this->starterKitPath($hook), base_path($hook), $this->console()));
 
         return $this;
     }

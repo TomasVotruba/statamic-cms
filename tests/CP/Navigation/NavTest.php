@@ -497,7 +497,7 @@ class NavTest extends TestCase
         $collectionsChildren = function () {
             return $this->build()
                 ->get('Content')
-                ->first(fn ($item) => $item->display() === 'Collections')
+                ->first(fn ($item): bool => $item->display() === 'Collections')
                 ->resolveChildren()
                 ->children();
         };

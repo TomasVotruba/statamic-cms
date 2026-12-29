@@ -23,6 +23,6 @@ class NavsQuery extends Query
     {
         $allowed = ResourceAuthorizer::allowedSubResources('graphql', 'navs');
 
-        return Nav::all()->filter(fn ($nav) => in_array($nav->handle(), $allowed));
+        return Nav::all()->filter(fn ($nav): bool => in_array($nav->handle(), $allowed));
     }
 }

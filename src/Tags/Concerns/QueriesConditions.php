@@ -30,7 +30,7 @@ trait QueriesConditions
     {
         return $this->params
             ->filter(fn ($value, $param) => Str::contains($param, ':'))
-            ->reject(fn ($value, $param) => $value === '');
+            ->reject(fn ($value, $param): bool => $value === '');
     }
 
     protected function isQueryingCondition($field)

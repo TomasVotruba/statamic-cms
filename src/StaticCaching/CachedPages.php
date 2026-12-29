@@ -52,7 +52,7 @@ class CachedPages
     public function uncached(): Collection
     {
         return collect($this->statuses()['uncached'])
-            ->map(fn ($url) => $this->page($url, Request::create($url)->getSchemeAndHttpHost()))
+            ->map(fn ($url): array => $this->page($url, Request::create($url)->getSchemeAndHttpHost()))
             ->values();
     }
 
@@ -68,7 +68,7 @@ class CachedPages
 
             return [
                 'total' => $urls->count(),
-                'uncached' => $urls->reject(fn ($url) => $this->isCached($url))->values()->all(),
+                'uncached' => $urls->reject(fn ($url): bool => $this->isCached($url))->values()->all(),
             ];
         });
     }
@@ -161,15 +161,15 @@ class CachedPages
                 return [$rule];
             }
 
-            return $sites->map(fn ($site) => rtrim($site->absoluteUrl(), '/').'/'.ltrim($rule, '/'))->values()->all();
+            return $sites->map(fn ($site): string => rtrim($site->absoluteUrl(), '/').'/'.ltrim($rule, '/'))->values()->all();
         })->unique()->values();
 
         if ($this->cacher instanceof FileCacher) {
             // Static files can outlive the URL index when the application cache is cleared.
             $unindexed = $rules
-                ->reject(fn ($rule) => str_ends_with($rule, '*') || $pages->contains('url', $rule))
-                ->filter(fn ($url) => Site::findByUrl($url) && $this->isCached($url))
-                ->map(fn ($url) => $this->page($url, Request::create($url)->getSchemeAndHttpHost()));
+                ->reject(fn ($rule): bool => str_ends_with($rule, '*') || $pages->contains('url', $rule))
+                ->filter(fn ($url): bool => Site::findByUrl($url) && $this->isCached($url))
+                ->map(fn ($url): array => $this->page($url, Request::create($url)->getSchemeAndHttpHost()));
 
             $pages = $pages->merge($unindexed)->unique('url');
         }
@@ -196,7 +196,7 @@ class CachedPages
 
         $remaining = $this->all()->pluck('url');
 
-        return $pages->reject(fn ($page) => $remaining->contains($page['url'])
+        return $pages->reject(fn ($page): bool => $remaining->contains($page['url'])
             || ($this->cacher instanceof FileCacher && $this->isCached($page['url'])))->count();
     }
 }

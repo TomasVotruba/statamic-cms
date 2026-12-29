@@ -67,7 +67,7 @@ class EmailConnectionTemplateSyntax implements DataAwareRule, ValidationRule
         }
 
         $connection = collect(Email::normalizeConnections($this->form->connections()->get(Email::handle(), [])))
-            ->first(fn (array $connection) => Arr::get($connection, 'id') === $id);
+            ->first(fn (array $connection): bool => Arr::get($connection, 'id') === $id);
 
         if (! $connection || ! array_key_exists($key, $connection)) {
             return [];
@@ -79,7 +79,7 @@ class EmailConnectionTemplateSyntax implements DataAwareRule, ValidationRule
             return $values;
         }
 
-        $legacyAddresses = collect($values)->flatMap(fn (string $value) => array_map(trim(...), explode(',', $value)));
+        $legacyAddresses = collect($values)->flatMap(fn (string $value): array => array_map(trim(...), explode(',', $value)));
 
         return [...$values, ...$legacyAddresses];
     }

@@ -44,7 +44,7 @@ class Group extends FormFieldtype
     private function children(): array
     {
         return collect($this->config('fields', []))
-            ->reject(fn ($child) => $this->isUnsupportedChild($child))
+            ->reject(fn ($child): bool => $this->isUnsupportedChild($child))
             ->map(function ($child) {
                 if (! $this->isInlineChild($child)) {
                     return $child;

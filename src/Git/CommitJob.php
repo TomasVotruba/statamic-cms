@@ -38,7 +38,7 @@ class CommitJob implements ShouldBeUnique, ShouldQueue
         $message = $this->message;
 
         if ($coalesced) {
-            $trailers = $users->map(fn ($u) => "Co-Authored-By: {$u['name']} <{$u['email']}>")->implode("\n");
+            $trailers = $users->map(fn ($u): string => "Co-Authored-By: {$u['name']} <{$u['email']}>")->implode("\n");
             $message = ($message ?? __('Content saved'))."\n\n".$trailers;
         }
 

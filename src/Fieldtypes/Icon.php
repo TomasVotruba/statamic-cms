@@ -26,7 +26,7 @@ class Icon extends Fieldtype
         $set = $this->iconSet();
 
         return $set->name() === 'default'
-            ? $set->names()->mapWithKeys(fn ($name) => [$name => null])->all()
+            ? $set->names()->mapWithKeys(fn ($name): array => [$name => null])->all()
             : $set->contents();
     }
 
@@ -99,7 +99,7 @@ class Icon extends Fieldtype
     private function iconSetOptions(): array
     {
         return Icons::sets()
-            ->mapWithKeys(fn (IconSet $set) => [$set->name() => Str::headline($set->name())])
+            ->mapWithKeys(fn (IconSet $set): array => [$set->name() => Str::headline($set->name())])
             ->prepend(__('Default'), 'default')
             ->all();
     }

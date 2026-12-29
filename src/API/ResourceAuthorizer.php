@@ -39,14 +39,14 @@ class ResourceAuthorizer extends AbstractAuthorizer
 
         if ($config === true || Arr::get($config, '*.enabled') === true) {
             $config = collect($this->getAllHandlesForResource($queriedResource))
-                ->mapWithKeys(fn ($subResource) => [$subResource => true])
+                ->mapWithKeys(fn ($subResource): array => [$subResource => true])
                 ->merge(is_array($config) ? $config : []);
         }
 
         return collect($config)
-            ->mapWithKeys(fn ($value, $key) => is_int($key) ? [$value => true] : [$key => $value])
-            ->reject(fn ($config, $resource) => $resource === '*')
-            ->reject(fn ($config, $resource) => $config === false)
+            ->mapWithKeys(fn ($value, $key): array => is_int($key) ? [$value => true] : [$key => $value])
+            ->reject(fn ($config, $resource): bool => $resource === '*')
+            ->reject(fn ($config, $resource): bool => $config === false)
             ->keys()
             ->all();
     }

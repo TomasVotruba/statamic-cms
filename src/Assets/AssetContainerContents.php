@@ -39,7 +39,7 @@ class AssetContainerContents
             return collect($this->getRawFlysystemDirectoryListing())
                 ->keyBy('path')
                 ->map(fn ($file) => $this->normalizeFlysystemAttributes($file))
-                ->pipe(fn ($files) => $this->ensureMissingDirectoriesExist($files))
+                ->pipe(fn ($files): Collection => $this->ensureMissingDirectoriesExist($files))
                 ->sortKeys();
         });
     }
@@ -90,7 +90,7 @@ class AssetContainerContents
     private function ensureMissingDirectoriesExist(Collection $files): Collection
     {
         $files
-            ->filter(fn ($item) => $item['type'] === 'file')
+            ->filter(fn ($item): bool => $item['type'] === 'file')
             ->each(function ($file) use ($files) {
                 $dirname = $file['dirname'];
 

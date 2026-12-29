@@ -226,10 +226,10 @@ abstract class Fieldtype implements Arrayable
     {
         $fields = $this->configFieldItems();
         $extras = collect($this->extraConfigFieldItems());
-        $extraSections = $extras->filter(fn ($_, $key) => is_int($key));
+        $extraSections = $extras->filter(fn ($_, $key): bool => is_int($key));
         $extraFields = $extras
-            ->reject(fn ($_, $key) => is_int($key))
-            ->map(fn ($field, $handle) => compact('handle', 'field'))
+            ->reject(fn ($_, $key): bool => is_int($key))
+            ->map(fn ($field, $handle): array => compact('handle', 'field'))
             ->values()->all();
 
         if (empty($fields) && $extras->isEmpty()) {
@@ -242,7 +242,7 @@ abstract class Fieldtype implements Arrayable
             if (! empty($fields) || ! empty($extraFields)) {
                 $sections[] = [
                     'fields' => collect($fields)
-                        ->map(fn ($field, $handle) => compact('handle', 'field'))
+                        ->map(fn ($field, $handle): array => compact('handle', 'field'))
                         ->merge($extraFields)
                         ->values()->all(),
                 ];
@@ -250,7 +250,7 @@ abstract class Fieldtype implements Arrayable
         } else {
             $sections = collect($fields)->map(function ($section) {
                 $section['fields'] = collect($section['fields'])
-                    ->map(fn ($field, $handle) => compact('handle', 'field'))
+                    ->map(fn ($field, $handle): array => compact('handle', 'field'))
                     ->values()->all();
 
                 return $section;
@@ -271,7 +271,7 @@ abstract class Fieldtype implements Arrayable
 
         return array_merge($sections, $extraSections->map(function ($section) {
             $section['fields'] = collect($section['fields'] ?? [])
-                ->map(fn ($field, $handle) => compact('handle', 'field'))
+                ->map(fn ($field, $handle): array => compact('handle', 'field'))
                 ->values()->all();
 
             return $section;
@@ -295,8 +295,8 @@ abstract class Fieldtype implements Arrayable
 
         $fields = collect($this->configFieldItems());
         $extras = collect($this->extraConfigFieldItems());
-        $extraSections = $extras->filter(fn ($_, $key) => is_int($key));
-        $extraFields = $extras->reject(fn ($_, $key) => is_int($key));
+        $extraSections = $extras->filter(fn ($_, $key): bool => is_int($key));
+        $extraFields = $extras->reject(fn ($_, $key): bool => is_int($key));
 
         if ($this->configFieldsUseSections()) {
             $fields = $fields->flatMap(fn ($section) => $section['fields']);

@@ -45,8 +45,8 @@ class Breadcrumbs
                     url: $primaryNavItem->url(),
                     icon: $primaryNavItem->icon(),
                     links: $section['items']
-                        ->reject(fn (NavItem $navItem) => $navItem === $primaryNavItem)
-                        ->map(fn (NavItem $navItem) => [
+                        ->reject(fn (NavItem $navItem): bool => $navItem === $primaryNavItem)
+                        ->map(fn (NavItem $navItem): array => [
                             'icon' => $navItem->icon(),
                             'text' => $navItem->display(),
                             'url' => $navItem->url(),
@@ -60,8 +60,8 @@ class Breadcrumbs
                     url: $secondaryNavItem->url(),
                     icon: $secondaryNavItem->icon(),
                     links: $primaryNavItem->children()
-                        ->reject(fn (NavItem $navItem) => $navItem === $secondaryNavItem)
-                        ->map(fn (NavItem $navItem) => [
+                        ->reject(fn (NavItem $navItem): bool => $navItem === $secondaryNavItem)
+                        ->map(fn (NavItem $navItem): array => [
                             'icon' => $navItem->icon(),
                             'text' => $navItem->display(),
                             'url' => $navItem->url(),

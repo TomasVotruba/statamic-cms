@@ -154,7 +154,7 @@ class ForgotPasswordTest extends TestCase
             return is_null($key) ? 'null' : $key;
         };
 
-        return collect(static::externalUrls())->mapWithKeys(fn ($url) => [$keyFn($url) => [$url]])->all();
+        return collect(static::externalUrls())->mapWithKeys(fn ($url): array => [$keyFn($url) => [$url]])->all();
     }
 
     private function createUser(): void

@@ -24,6 +24,6 @@ class MinMax extends Insight
             'max' => number_format($numeric?->max() ?? 0, $precision),
             'prefix' => $this->config('prefix'),
             'suffix' => $this->config('suffix'),
-        ], fn ($value) => $value !== null);
+        ], fn ($value): bool => $value !== null);
     }
 }

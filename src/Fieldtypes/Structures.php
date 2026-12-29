@@ -46,7 +46,7 @@ class Structures extends Relationship
     public function getIndexItems($request)
     {
         return Structure::all()
-            ->filter(fn ($structure) => $this->authorizeStructure($structure))
+            ->filter(fn ($structure): bool => $this->authorizeStructure($structure))
             ->map(function ($structure) {
                 return [
                     'id' => $this->getStructureId($structure),

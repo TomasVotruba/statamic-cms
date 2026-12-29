@@ -344,9 +344,9 @@ class AppServiceProvider extends ServiceProvider
         $addons = Addon::all();
 
         AboutCommand::add('Statamic', [
-            'Version' => fn () => Statamic::version().' '.(Statamic::pro() ? '<fg=yellow;options=bold>PRO</>' : 'Solo'),
+            'Version' => fn (): string => Statamic::version().' '.(Statamic::pro() ? '<fg=yellow;options=bold>PRO</>' : 'Solo'),
             'Addons' => $addons->count(),
-            'License Key' => fn () => Config::getLicenseKey() ? 'Set' : 'Not set',
+            'License Key' => fn (): string => Config::getLicenseKey() ? 'Set' : 'Not set',
             'Stache Watcher' => fn () => $this->stacheWatcher(),
             'Static Caching' => config('statamic.static_caching.strategy') ?: 'Disabled',
             'Sites' => fn () => $this->sitesAboutCommandInfo(),

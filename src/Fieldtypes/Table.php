@@ -9,6 +9,13 @@ use Statamic\GraphQL\Types\TableRowType;
 use Tiptap\Core\DOMParser;
 use Tiptap\Editor;
 use Tiptap\Marks;
+use Tiptap\Marks\Bold;
+use Tiptap\Marks\Code;
+use Tiptap\Marks\Italic;
+use Tiptap\Marks\Strike;
+use Tiptap\Marks\Subscript;
+use Tiptap\Marks\Superscript;
+use Tiptap\Marks\Underline;
 use Tiptap\Nodes;
 use TypeError;
 
@@ -125,7 +132,7 @@ class Table extends Fieldtype
                 return str_replace(['&quot;', '&#039;', "\u{A0}"], ['"', "'", '&nbsp;'], $match[0]);
             }
 
-            return preg_replace_callback('/="([^"]*)"/', fn ($attribute) => '="'.strtr(
+            return preg_replace_callback('/="([^"]*)"/', fn ($attribute): string => '="'.strtr(
                 html_entity_decode($attribute[1], ENT_QUOTES | ENT_HTML5, 'UTF-8'),
                 ['&' => '&amp;', '"' => '&quot;', "\u{A0}" => '&nbsp;', '<' => '&lt;', '>' => '&gt;'],
             ).'"', $match[0]);
@@ -135,15 +142,15 @@ class Table extends Fieldtype
     private function richTextEditor(): Editor
     {
         $marks = [
-            'bold' => fn () => new Marks\Bold,
-            'italic' => fn () => new Marks\Italic,
-            'underline' => fn () => new Marks\Underline,
-            'strikethrough' => fn () => new Marks\Strike,
-            'small' => fn () => new Small,
-            'superscript' => fn () => new Marks\Superscript,
-            'subscript' => fn () => new Marks\Subscript,
-            'code' => fn () => new Marks\Code,
-            'anchor' => fn () => new class(['HTMLAttributes' => [], 'allowedProtocols' => self::LINK_PROTOCOLS]) extends Marks\Link
+            'bold' => fn (): Bold => new Marks\Bold,
+            'italic' => fn (): Italic => new Marks\Italic,
+            'underline' => fn (): Underline => new Marks\Underline,
+            'strikethrough' => fn (): Strike => new Marks\Strike,
+            'small' => fn (): Small => new Small,
+            'superscript' => fn (): Superscript => new Marks\Superscript,
+            'subscript' => fn (): Subscript => new Marks\Subscript,
+            'code' => fn (): Code => new Marks\Code,
+            'anchor' => fn (): object => new class(['HTMLAttributes' => [], 'allowedProtocols' => self::LINK_PROTOCOLS]) extends Marks\Link
             {
                 public function addAttributes()
                 {

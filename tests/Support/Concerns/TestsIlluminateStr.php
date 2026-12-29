@@ -816,7 +816,7 @@ trait TestsIlluminateStr
 
     public function testRandomStringFactoryCanBeSet()
     {
-        Str::createRandomStringsUsing(fn ($length) => 'length:'.$length);
+        Str::createRandomStringsUsing(fn ($length): string => 'length:'.$length);
 
         $this->assertSame('length:7', Str::random(7));
         $this->assertSame('length:7', Str::random(7));
@@ -848,7 +848,7 @@ trait TestsIlluminateStr
 
     public function testItCanSpecifyAFallbackForARandomStringSequence()
     {
-        Str::createRandomStringsUsingSequence([Str::random(), Str::random()], fn () => throw new Exception('Out of random strings.'));
+        Str::createRandomStringsUsingSequence([Str::random(), Str::random()], fn (): never => throw new Exception('Out of random strings.'));
         Str::random();
         Str::random();
 
@@ -1668,7 +1668,7 @@ trait TestsIlluminateStr
 
     public function testItCanSpecifyAFallbackForASequence()
     {
-        Str::createUuidsUsingSequence([Str::uuid(), Str::uuid()], fn () => throw new Exception('Out of Uuids.'));
+        Str::createUuidsUsingSequence([Str::uuid(), Str::uuid()], fn (): never => throw new Exception('Out of Uuids.'));
         Str::uuid();
         Str::uuid();
 
@@ -1772,7 +1772,7 @@ trait TestsIlluminateStr
     {
         Str::createUlidsUsingSequence(
             [Str::ulid(), Str::ulid()],
-            fn () => throw new Exception('Out of Ulids'),
+            fn (): never => throw new Exception('Out of Ulids'),
         );
         Str::ulid();
         Str::ulid();

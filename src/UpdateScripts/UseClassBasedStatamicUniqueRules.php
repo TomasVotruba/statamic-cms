@@ -16,7 +16,7 @@ class UseClassBasedStatamicUniqueRules extends UpdateScript
         collect()
             ->merge(File::getFilesRecursively(resource_path('blueprints')))
             ->merge(File::getFilesRecursively(resource_path('fieldsets')))
-            ->filter(fn ($path) => in_array(pathinfo($path)['extension'], ['yaml', 'yml']))
+            ->filter(fn ($path): bool => in_array(pathinfo($path)['extension'], ['yaml', 'yml']))
             ->each(fn ($path) => $this->updateStringBasedRules($path));
     }
 

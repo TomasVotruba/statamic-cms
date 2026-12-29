@@ -84,8 +84,8 @@ class Palette
         Facades\CP\Nav::build()
             ->flatMap(fn (array $section) => $section['items'])
             ->filter(fn (NavItem $item) => $item->url())
-            ->flatMap(fn (NavItem $item) => $item->commandPaletteLinks())
-            ->each(fn (Link $link) => $this->addCommand($link));
+            ->flatMap(fn (NavItem $item): array => $item->commandPaletteLinks())
+            ->each(fn (Link $link): Palette => $this->addCommand($link));
 
         return $this;
     }
@@ -98,34 +98,34 @@ class Palette
 
         Facades\Collection::all()
             ->flatMap(fn ($collection) => $collection->entryBlueprintCommandPaletteLinks())
-            ->each(fn (Link $link) => $this->addCommand($link));
+            ->each(fn (Link $link): Palette => $this->addCommand($link));
 
         Facades\Taxonomy::all()
             ->flatMap(fn ($taxonomy) => $taxonomy->termBlueprintCommandPaletteLinks())
-            ->each(fn (Link $link) => $this->addCommand($link));
+            ->each(fn (Link $link): Palette => $this->addCommand($link));
 
         Facades\Nav::all()
             ->map(fn ($nav) => $nav->blueprintCommandPaletteLink())
-            ->each(fn (Link $link) => $this->addCommand($link));
+            ->each(fn (Link $link): Palette => $this->addCommand($link));
 
         Facades\AssetContainer::all()
             ->map(fn ($container) => $container->blueprintCommandPaletteLink())
-            ->each(fn (Link $link) => $this->addCommand($link));
+            ->each(fn (Link $link): Palette => $this->addCommand($link));
 
         Facades\GlobalSet::all()
             ->map(fn ($set) => $set->blueprintCommandPaletteLink())
-            ->each(fn (Link $link) => $this->addCommand($link));
+            ->each(fn (Link $link): Palette => $this->addCommand($link));
 
         $this->addCommand(Facades\User::blueprintCommandPaletteLink());
         $this->addCommand(Facades\UserGroup::blueprintCommandPaletteLink());
 
         Facades\Blueprint::getRenderableAdditionalNamespaces()
             ->flatMap(fn ($namespace) => $namespace['blueprints']->map(fn ($renderable) => $renderable['command_palette_link']))
-            ->each(fn (Link $link) => $this->addCommand($link));
+            ->each(fn (Link $link): Palette => $this->addCommand($link));
 
         Facades\Fieldset::all()
-            ->map(fn (Fieldset $fieldset) => $fieldset->commandPaletteLink())
-            ->each(fn (Link $link) => $this->addCommand($link));
+            ->map(fn (Fieldset $fieldset): Link => $fieldset->commandPaletteLink())
+            ->each(fn (Link $link): Palette => $this->addCommand($link));
 
         return $this;
     }

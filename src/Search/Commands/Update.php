@@ -82,7 +82,7 @@ class Update extends Command
 
         // They might have entered a handle as it appears in the config, but if it
         // should be localized we'll get all of the localized versions.
-        if ($indexes = $this->indexes()->filter(fn ($index) => $index->handle() === $arg)->all()) {
+        if ($indexes = $this->indexes()->filter(fn ($index): bool => $index->handle() === $arg)->all()) {
             return $indexes;
         }
 

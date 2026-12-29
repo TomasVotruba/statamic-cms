@@ -23,14 +23,14 @@ trait QueriesFilters
                     'values' => $values,
                 ];
             })
-            ->filter(fn ($filter) => $filter->filterInstance != null)
+            ->filter(fn ($filter): bool => $filter->filterInstance != null)
             ->each(function ($filter) use ($query) {
                 $filter->filterInstance->apply($query, $filter->values);
             })
             ->mapWithKeys(function ($filter, $handle) use (&$values, &$badges) {
                 return [$handle => $filter->filterInstance->badge($filter->values)];
             })
-            ->reject(fn ($badges) => empty($badges))
+            ->reject(fn ($badges): bool => empty($badges))
             ->all();
     }
 }

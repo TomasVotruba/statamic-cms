@@ -23,7 +23,7 @@ class FakeSubmissionGenerator
     public function generate(FormContract $form): array
     {
         return $form->blueprint()->fields()->all()
-            ->mapWithKeys(fn (Field $field) => [$field->handle() => $field->fieldtype()->fakeValue($this->faker)])
+            ->mapWithKeys(fn (Field $field): array => [$field->handle() => $field->fieldtype()->fakeValue($this->faker)])
             ->all();
     }
 }

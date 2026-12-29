@@ -14,7 +14,7 @@ class PolicyTestCase extends TestCase
 
     protected function withSites(array $sites)
     {
-        $this->setSites(collect($sites)->mapWithKeys(fn ($site) => [
+        $this->setSites(collect($sites)->mapWithKeys(fn ($site): array => [
             $site => ['locale' => $site, 'url' => '/'],
         ]));
     }

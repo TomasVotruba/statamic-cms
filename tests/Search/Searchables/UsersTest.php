@@ -157,7 +157,7 @@ class UsersTest extends TestCase
         $provider = $this->makeProvider(null, [
             'searchables' => 'all',
             'query_scope' => 'custom_users_scope',
-            'filter' => fn ($user) => $user->email() !== 'b@test.com',
+            'filter' => fn ($user): bool => $user->email() !== 'b@test.com',
         ]);
 
         $this->assertEquals(['user::a'], $provider->provide()->all());

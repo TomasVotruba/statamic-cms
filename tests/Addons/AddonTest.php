@@ -226,7 +226,7 @@ class AddonTest extends TestCase
     public function it_checks_if_addon_has_settings_blueprint()
     {
         // It doesn't need to be a real blueprint, it just needs to be bound.
-        $this->app->bind('statamic.addons.test-addon.settings_blueprint', fn () => []);
+        $this->app->bind('statamic.addons.test-addon.settings_blueprint', fn (): array => []);
 
         $this->assertTrue($this->makeFromPackage(['slug' => 'test-addon'])->hasSettingsBlueprint());
         $this->assertFalse($this->makeFromPackage(['slug' => 'another-addon'])->hasSettingsBlueprint());
@@ -243,7 +243,7 @@ class AddonTest extends TestCase
     #[Test]
     public function it_gets_the_settings_blueprint()
     {
-        $this->app->bind('statamic.addons.test-addon.settings_blueprint', fn () => [
+        $this->app->bind('statamic.addons.test-addon.settings_blueprint', fn (): array => [
             'tabs' => [
                 'main' => [
                     'sections' => [

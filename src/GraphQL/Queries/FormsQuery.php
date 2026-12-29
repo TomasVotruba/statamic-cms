@@ -23,6 +23,6 @@ class FormsQuery extends Query
     {
         $allowed = ResourceAuthorizer::allowedSubResources('graphql', 'forms');
 
-        return Form::all()->filter(fn ($form) => in_array($form->handle(), $allowed));
+        return Form::all()->filter(fn ($form): bool => in_array($form->handle(), $allowed));
     }
 }

@@ -185,7 +185,7 @@ class RolesController extends CpController
 
         $unregistered = $role->permissions()
             ->diff($registered)
-            ->reject(fn ($permission) => $permission === 'super');
+            ->reject(fn ($permission): bool => $permission === 'super');
 
         return collect($permissions)->merge($unregistered)->unique()->values()->all();
     }

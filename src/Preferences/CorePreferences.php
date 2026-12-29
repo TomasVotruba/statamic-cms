@@ -90,7 +90,7 @@ class CorePreferences
             'zh_CN' => 'Chinese (China)',
             'zh_TW' => 'Chinese (Taiwan)',
         ])->when(extension_loaded('intl'), fn ($locales) => $locales
-            ->map(fn ($label, $locale) => [
+            ->map(fn ($label, $locale): array => [
                 'label' => Locale::getDisplayName($locale, $current),
                 'native' => Locale::getDisplayName($locale, $locale),
             ])

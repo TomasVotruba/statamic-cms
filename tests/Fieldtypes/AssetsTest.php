@@ -249,7 +249,7 @@ class AssetsTest extends TestCase
     #[Test]
     public function it_keeps_rules_that_are_not_strings()
     {
-        $closure = fn ($attribute, $value, $fail) => null;
+        $closure = fn ($attribute, $value, $fail): null => null;
 
         $replaced = $this->fieldtype(['validate' => ['required', $closure]])->fieldRules();
 

@@ -84,7 +84,7 @@ class FormConnectController extends CpController
     {
         return $form->formFields()->fields()
             ->filter(fn (FormField $field) => $field->fieldtype()->collectsValue())
-            ->map(fn (FormField $field) => [
+            ->map(fn (FormField $field): array => [
                 'handle' => $field->handle(),
                 'icon' => $field->fieldtype()->icon(),
                 'category' => $field->fieldtype()->categories()[0] ?? 'other',

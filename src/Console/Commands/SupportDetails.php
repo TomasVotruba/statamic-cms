@@ -51,7 +51,7 @@ class SupportDetails extends AboutCommand
             $this->components->twoColumnDetail('  <fg=green;options=bold>'.$section.'</>');
 
             $data->pipe(fn ($data) => $section !== 'Environment' ? $data->sort() : $data)
-                ->reject(fn ($detail) => $this->shouldExcludeSupportDetail($detail[0]))
+                ->reject(fn ($detail): bool => $this->shouldExcludeSupportDetail($detail[0]))
                 ->each(function ($detail) {
                     [$label, $value] = $detail;
 
@@ -66,7 +66,7 @@ class SupportDetails extends AboutCommand
     protected function displayJson($data): void
     {
         $data = $data->map(fn ($sectionData) => $sectionData
-            ->reject(fn ($detail) => $this->shouldExcludeSupportDetail($detail[0]))
+            ->reject(fn ($detail): bool => $this->shouldExcludeSupportDetail($detail[0]))
             ->values());
 
         parent::displayJson($data);

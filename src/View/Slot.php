@@ -153,7 +153,7 @@ class Slot implements Htmlable
                 'template' => $this->template,
                 'data' => serialize(Region::filterCacheable($this->data)),
                 'params' => serialize(Region::filterCacheable($this->params)),
-            ], fn ($value) => $value !== null);
+            ], fn ($value): bool => $value !== null);
         } catch (Throwable $e) {
             throw new RuntimeException("The {$this->displayName()} cannot be cached because its scope contains values that cannot be serialized{$this->unserializableKeys()}.", previous: $e);
         }

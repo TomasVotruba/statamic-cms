@@ -21,7 +21,7 @@ class ViewUserListingTest extends TestCase
             ->assertSuccessful()
             ->assertInertia(fn ($page) => $page
                 ->component('users/Index')
-                ->where('columns', fn ($columns) => $this->visibility($columns) == [
+                ->where('columns', fn ($columns): bool => $this->visibility($columns) == [
                     'email' => true,
                     'name' => true,
                     'roles' => true,
@@ -43,14 +43,14 @@ class ViewUserListingTest extends TestCase
             ->assertSuccessful()
             ->assertInertia(fn ($page) => $page
                 ->component('user-groups/Show')
-                ->where('listingConfig.columns', fn ($columns) => $this->visibility($columns)['email'] === true)
+                ->where('listingConfig.columns', fn ($columns): bool => $this->visibility($columns)['email'] === true)
             );
     }
 
     private function visibility($columns): array
     {
         return collect(json_decode(json_encode($columns), true))
-            ->mapWithKeys(fn (array $column) => [$column['field'] => $column['visible']])
+            ->mapWithKeys(fn (array $column): array => [$column['field'] => $column['visible']])
             ->all();
     }
 }

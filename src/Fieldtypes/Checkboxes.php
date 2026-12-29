@@ -77,7 +77,7 @@ class Checkboxes extends Fieldtype
     public function process($data)
     {
         return collect($this->traitProcess($data))
-            ->reject(fn ($value) => $value === null)
+            ->reject(fn ($value): bool => $value === null)
             ->values()
             ->all();
     }

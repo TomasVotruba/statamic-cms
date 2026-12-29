@@ -42,7 +42,7 @@ trait TestsIlluminateArr
         $this->assertFalse(Arr::accessible(12.34));
         $this->assertFalse(Arr::accessible(true));
         $this->assertFalse(Arr::accessible(new \DateTime));
-        $this->assertFalse(Arr::accessible(static fn () => null));
+        $this->assertFalse(Arr::accessible(static fn (): null => null));
     }
 
     public function testArrayable(): void
@@ -61,7 +61,7 @@ trait TestsIlluminateArr
         $this->assertFalse(Arr::arrayable(12.34));
         $this->assertFalse(Arr::arrayable(true));
         $this->assertFalse(Arr::arrayable(new \DateTime));
-        $this->assertFalse(Arr::arrayable(static fn () => null));
+        $this->assertFalse(Arr::arrayable(static fn (): null => null));
     }
 
     public function testAdd()
@@ -301,7 +301,7 @@ trait TestsIlluminateArr
         $array = array_values(Arr::whereNotNull(['a', null, 'b', null, 'c']));
         $this->assertEquals(['a', 'b', 'c'], $array);
 
-        $array = array_values(Arr::whereNotNull([null, 1, 'string', 0.0, false, [], $class = new stdClass(), $function = fn () => null]));
+        $array = array_values(Arr::whereNotNull([null, 1, 'string', 0.0, false, [], $class = new stdClass(), $function = fn (): null => null]));
         $this->assertEquals([1, 'string', 0.0, false, [], $class, $function], $array);
     }
 
@@ -758,16 +758,16 @@ trait TestsIlluminateArr
 
     public function testEvery()
     {
-        $this->assertFalse(Arr::every([1, 2], fn ($value, $key) => is_string($value)));
-        $this->assertFalse(Arr::every(['foo', 2], fn ($value, $key) => is_string($value)));
-        $this->assertTrue(Arr::every(['foo', 'bar'], fn ($value, $key) => is_string($value)));
+        $this->assertFalse(Arr::every([1, 2], fn ($value, $key): bool => is_string($value)));
+        $this->assertFalse(Arr::every(['foo', 2], fn ($value, $key): bool => is_string($value)));
+        $this->assertTrue(Arr::every(['foo', 'bar'], fn ($value, $key): bool => is_string($value)));
     }
 
     public function testSome()
     {
-        $this->assertFalse(Arr::some([1, 2], fn ($value, $key) => is_string($value)));
-        $this->assertTrue(Arr::some(['foo', 2], fn ($value, $key) => is_string($value)));
-        $this->assertTrue(Arr::some(['foo', 'bar'], fn ($value, $key) => is_string($value)));
+        $this->assertFalse(Arr::some([1, 2], fn ($value, $key): bool => is_string($value)));
+        $this->assertTrue(Arr::some(['foo', 2], fn ($value, $key): bool => is_string($value)));
+        $this->assertTrue(Arr::some(['foo', 'bar'], fn ($value, $key): bool => is_string($value)));
     }
 
     public function testIsAssoc()
@@ -1249,7 +1249,7 @@ trait TestsIlluminateArr
 
         $this->assertSame(
             ['name' => 'foo'],
-            Arr::sole($array, fn (array $value) => $value['name'] === 'foo')
+            Arr::sole($array, fn (array $value): bool => $value['name'] === 'foo')
         );
     }
 
@@ -1257,14 +1257,14 @@ trait TestsIlluminateArr
     {
         $this->expectException(ItemNotFoundException::class);
 
-        Arr::sole(['foo'], fn (string $value) => $value === 'baz');
+        Arr::sole(['foo'], fn (string $value): bool => $value === 'baz');
     }
 
     public function testSoleThrowsExceptionIfMoreThanOneItemExists()
     {
         $this->expectExceptionObject(new MultipleItemsFoundException(2));
 
-        Arr::sole(['baz', 'foo', 'baz'], fn (string $value) => $value === 'baz');
+        Arr::sole(['baz', 'foo', 'baz'], fn (string $value): bool => $value === 'baz');
     }
 
     public function testEmptyShuffle()
@@ -1794,7 +1794,7 @@ trait TestsIlluminateArr
     {
         $array = ['John', 'Jane', 'Greg'];
 
-        $result = Arr::partition($array, fn (string $value) => str_contains($value, 'J'));
+        $result = Arr::partition($array, fn (string $value): bool => str_contains($value, 'J'));
 
         $this->assertEquals([[0 => 'John', 1 => 'Jane'], [2 => 'Greg']], $result);
     }

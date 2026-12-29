@@ -6,7 +6,7 @@ $maxItems = $context->field->get('max_items');
 if ($maxItems === 1) {
     $content = $context->emit->tag(
         'nav',
-        fn () => '<li><a href="{{ url }}">{{ title }}</a></li>',
+        fn (): string => '<li><a href="{{ url }}">{{ title }}</a></li>',
         [
             ':handle' => "{$context->variable}:handle",
         ]
@@ -27,7 +27,7 @@ echo $context->emit->pair(
     function ($e) {
         $content = $e->tag(
             'nav',
-            fn () => '<li><a href="{{ url }}">{{ title }}</a></li>',
+            fn (): string => '<li><a href="{{ url }}">{{ title }}</a></li>',
             [
                 ':handle' => 'handle',
             ]

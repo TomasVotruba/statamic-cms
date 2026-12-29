@@ -33,7 +33,7 @@ class RankedOptionsTest extends TestCase
 
     private function chartOptions(array $options): Collection
     {
-        return collect($options)->map(fn ($label, $key) => new ChartOption((string) $key, $label))->values();
+        return collect($options)->map(fn ($label, $key): ChartOption => new ChartOption((string) $key, $label))->values();
     }
 
     private function responses(iterable $values): FieldResponses

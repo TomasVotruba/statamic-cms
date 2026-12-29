@@ -147,7 +147,7 @@ class SettingsTest extends TestCase
             'statamic.system.view_config_allowlist' => ['@default', 'test.a', 'test.b'],
         ]);
 
-        $this->app->bind('statamic.addons.test-addon.settings_blueprint', fn () => [
+        $this->app->bind('statamic.addons.test-addon.settings_blueprint', fn (): array => [
             'tabs' => [
                 'main' => [
                     'sections' => [
@@ -186,7 +186,7 @@ class SettingsTest extends TestCase
     #[Test]
     public function it_applies_blueprint_defaults_to_resolved_settings()
     {
-        $this->app->bind('statamic.addons.test-addon.settings_blueprint', fn () => [
+        $this->app->bind('statamic.addons.test-addon.settings_blueprint', fn (): array => [
             'tabs' => [
                 'main' => [
                     'sections' => [
@@ -211,7 +211,7 @@ class SettingsTest extends TestCase
     #[Test]
     public function it_does_not_include_blueprint_defaults_in_raw_settings()
     {
-        $this->app->bind('statamic.addons.test-addon.settings_blueprint', fn () => [
+        $this->app->bind('statamic.addons.test-addon.settings_blueprint', fn (): array => [
             'tabs' => [
                 'main' => [
                     'sections' => [
@@ -235,7 +235,7 @@ class SettingsTest extends TestCase
     #[Test]
     public function saved_settings_take_precedence_over_blueprint_defaults()
     {
-        $this->app->bind('statamic.addons.test-addon.settings_blueprint', fn () => [
+        $this->app->bind('statamic.addons.test-addon.settings_blueprint', fn (): array => [
             'tabs' => [
                 'main' => [
                     'sections' => [

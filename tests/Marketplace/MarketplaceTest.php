@@ -16,7 +16,7 @@ class MarketplaceTest extends TestCase
     {
         parent::setUp();
 
-        (fn () => static::$packagesCache = [])->call(new Marketplace);
+        (fn (): array => static::$packagesCache = [])->call(new Marketplace);
     }
 
     #[Test]

@@ -101,7 +101,7 @@ class SiteTest extends TestCase
         config(['app.name' => 'before <s:the_tag /> after']);
 
         $parser = \Mockery::mock(\Statamic\View\Antlers\Language\Runtime\RuntimeParser::class);
-        $parser->shouldReceive('parse')->once()->withArgs(fn ($value) => $value === 'before <s:the_tag /> after')->andReturn('parsed');
+        $parser->shouldReceive('parse')->once()->withArgs(fn ($value): bool => $value === 'before <s:the_tag /> after')->andReturn('parsed');
         $this->app->instance(\Statamic\View\Antlers\Language\Runtime\RuntimeParser::class, $parser);
 
         $this->assertSame(['name' => 'parsed'], (new Site('en', []))->resolveAntlers(['name' => '{{ config:app.name }}']));

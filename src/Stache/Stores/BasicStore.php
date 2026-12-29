@@ -74,7 +74,7 @@ abstract class BasicStore extends Store
 
         $keyValues = $this->getIndexedValues($keyIndex, $keys);
 
-        return $keys->mapWithKeys(fn ($key) => [$keyValues[$key] => $values[$key]]);
+        return $keys->mapWithKeys(fn ($key): array => [$keyValues[$key] => $values[$key]]);
     }
 
     private function getIndexedValues($name, $only)

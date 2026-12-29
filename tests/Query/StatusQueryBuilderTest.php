@@ -84,14 +84,14 @@ class StatusQueryBuilderTest extends TestCase
             'paginate' => ['paginate', [10]],
             'find' => ['find', ['foo']],
             'firstOrFail' => ['firstOrFail', []],
-            'firstOr' => ['firstOr', [fn () => 'fallback']],
+            'firstOr' => ['firstOr', [fn (): string => 'fallback']],
             'sole' => ['sole', []],
             'min' => ['min', ['foo']],
             'max' => ['max', ['foo']],
             'sum' => ['sum', ['foo']],
             'avg' => ['avg', ['foo']],
             'average' => ['average', ['foo']],
-            'chunk' => ['chunk', [10, fn () => null]],
+            'chunk' => ['chunk', [10, fn (): null => null]],
             'lazy' => ['lazy', []],
         ];
     }
@@ -167,6 +167,6 @@ class StatusQueryBuilderTest extends TestCase
             'orWhereNotIn',
             'orWhereNull',
             'orWhereNotNull',
-        ])->mapWithKeys(fn ($v) => [$v => [$v]])->all();
+        ])->mapWithKeys(fn ($v): array => [$v => [$v]])->all();
     }
 }

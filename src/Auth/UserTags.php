@@ -638,7 +638,7 @@ class UserTags extends Tags
 
         $roles = $this->params->get(['role', 'roles']);
 
-        if (! $roles instanceof Collection || ! $roles->every(fn ($role) => $role instanceof Role)) {
+        if (! $roles instanceof Collection || ! $roles->every(fn ($role): bool => $role instanceof Role)) {
             $roles = Arr::wrap($this->params->explode(['role', 'roles']));
         }
 
@@ -666,7 +666,7 @@ class UserTags extends Tags
 
         $roles = $this->params->get(['role', 'roles']);
 
-        if (! $roles instanceof Collection || ! $roles->every(fn ($role) => $role instanceof Role)) {
+        if (! $roles instanceof Collection || ! $roles->every(fn ($role): bool => $role instanceof Role)) {
             $roles = Arr::wrap($this->params->explode(['roles', 'role']));
         }
 
@@ -986,7 +986,7 @@ class UserTags extends Tags
             return $this->parser ? null : [];
         }
 
-        $codes = collect($user->twoFactorRecoveryCodes())->map(fn ($code) => ['code' => $code]);
+        $codes = collect($user->twoFactorRecoveryCodes())->map(fn ($code): array => ['code' => $code]);
 
         return $this->parser ? $this->parseLoop($codes) : $codes->all();
     }
@@ -1208,14 +1208,14 @@ class UserTags extends Tags
             : [];
 
         return User::blueprint()->tabs()
-            ->map(fn ($tab) => [
+            ->map(fn ($tab): array => [
                 'display' => $tab->display(),
                 'sections' => $tab->sections()
-                    ->map(fn ($section) => [
+                    ->map(fn ($section): array => [
                         'display' => $section->display(),
                         'instructions' => $section->instructions(),
                         'fields' => $section->fields()->addValues($values)->preProcess()->all()
-                            ->reject(fn ($field) => in_array($field->handle(), ['password', 'password_confirmation', 'roles', 'groups'])
+                            ->reject(fn ($field): bool => in_array($field->handle(), ['password', 'password_confirmation', 'roles', 'groups'])
                                     || $field->fieldtype()->handle() === 'assets'
                             )
                             ->map(fn ($field) => $this->getRenderableField($field, 'user.profile'))

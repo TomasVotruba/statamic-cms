@@ -1050,7 +1050,7 @@ class EntryRevisionsTest extends TestCase
         $entry->delete();
 
         Queue::assertPushed(CommitJob::class, 1);
-        Queue::assertPushed(CommitJob::class, fn ($job) => $job->message === 'Entry deleted');
+        Queue::assertPushed(CommitJob::class, fn ($job): bool => $job->message === 'Entry deleted');
     }
 
     #[Test]

@@ -59,7 +59,7 @@ class GuzzleAdapterTest extends TestCase
             return [['ip' => ++$lookups === 1 ? '93.184.216.34' : '127.0.0.1']];
         };
 
-        $this->app->bind(RemoteUrlValidator::class, fn () => new RemoteUrlValidator($resolver));
+        $this->app->bind(RemoteUrlValidator::class, fn (): RemoteUrlValidator => new RemoteUrlValidator($resolver));
 
         $client = Mockery::mock(ClientInterface::class);
         $client->shouldReceive('request')->once()->andReturnUsing(function ($method, $url, $options) {

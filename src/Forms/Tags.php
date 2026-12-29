@@ -328,7 +328,7 @@ class Tags extends BaseTags
     protected function getSections($sessionHandle, $jsDriver)
     {
         return $this->form()->blueprint()->tabs()
-            ->filter(fn ($tab) => $tab->handle() === Arr::get($this->currentPage(), 'id'))
+            ->filter(fn ($tab): bool => $tab->handle() === Arr::get($this->currentPage(), 'id'))
             ->flatMap(fn ($tab) => $this->getSectionsForTab($tab, $sessionHandle, $jsDriver))
             ->values()
             ->all();

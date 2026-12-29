@@ -76,7 +76,7 @@ class ApiController extends Controller
     {
         $allowedResources = ResourceAuthorizer::allowedSubResources('api', $this->resourceConfigKey);
 
-        return $items->filter(fn ($item) => in_array($item->handle(), $allowedResources));
+        return $items->filter(fn ($item): bool => in_array($item->handle(), $allowedResources));
     }
 
     /**
@@ -182,9 +182,9 @@ class ApiController extends Controller
 
         $forbidden = $filters
             ->keys()
-            ->map(fn ($param) => explode(':', $param))
+            ->map(fn ($param): array => explode(':', $param))
             ->map(fn ($parts) => $parts[0] === 'taxonomy' ? $parts[0].':'.$parts[1] : $parts[0])
-            ->filter(fn ($field) => ! $allowedFilters->contains($field));
+            ->filter(fn ($field): bool => ! $allowedFilters->contains($field));
 
         if ($forbidden->isNotEmpty()) {
             throw ApiValidationException::withMessages([
@@ -249,7 +249,7 @@ class ApiController extends Controller
 
         $forbidden = $scopes
             ->keys()
-            ->filter(fn ($handle) => ! Scope::find($handle) || ! $allowedScopes->contains($handle));
+            ->filter(fn ($handle): bool => ! Scope::find($handle) || ! $allowedScopes->contains($handle));
 
         if ($forbidden->isNotEmpty()) {
             throw ApiValidationException::withMessages([

@@ -89,7 +89,7 @@ class DeleteTemporaryFileUploadsTest extends TestCase
         $finalized = tap($form->makeSubmission())->save();
 
         $paths = collect([$spam->id(), $partial->id(), $finalized->id(), 'orphan'])
-            ->map(fn ($id) => "statamic/form-uploads/{$id}/document/file.txt");
+            ->map(fn ($id): string => "statamic/form-uploads/{$id}/document/file.txt");
 
         $paths->each(function ($path) use ($disk) {
             $disk->put($path, 'content');

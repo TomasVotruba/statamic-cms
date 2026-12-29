@@ -140,7 +140,7 @@ class Entries extends Relationship
                         'instructions' => __('statamic::fieldtypes.entries.config.query_scopes'),
                         'type' => 'taggable',
                         'options' => Scope::all()
-                            ->reject(fn ($scope) => $scope instanceof Filter)
+                            ->reject(fn ($scope): bool => $scope instanceof Filter)
                             ->map->handle()
                             ->values()
                             ->all(),
@@ -194,7 +194,7 @@ class Entries extends Relationship
 
         return collect($collections)
             ->map(fn (string $collectionHandle) => Collection::findByHandle($collectionHandle))
-            ->filter(fn ($collection) => $collection && $user->can('view', $collection));
+            ->filter(fn ($collection): bool => $collection && $user->can('view', $collection));
     }
 
     public function getResourceCollection($request, $items)
@@ -277,7 +277,7 @@ class Entries extends Relationship
 
         $sorts = collect($handles)
             ->map(fn ($handle) => Collection::findByHandle($handle))
-            ->map(fn ($collection) => $collection ? [$collection->sortField(), $collection->sortDirection()] : null)
+            ->map(fn ($collection): ?array => $collection ? [$collection->sortField(), $collection->sortDirection()] : null)
             ->unique();
 
         // Structure order is per collection, so it can't order entries across collections.

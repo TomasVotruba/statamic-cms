@@ -126,7 +126,7 @@ class CreateAssetsFromFileUploadsTest extends TestCase
     {
         $root = sys_get_temp_dir().'/statamic-non-local-disk-test-'.uniqid();
 
-        Storage::extend('memory', fn ($app, $config) => new NonLocalPathFilesystemAdapter(
+        Storage::extend('memory', fn ($app, $config): NonLocalPathFilesystemAdapter => new NonLocalPathFilesystemAdapter(
             new Filesystem($adapter = new LocalFilesystemAdapter($root)), $adapter, $config
         ));
         config(['filesystems.disks.memory' => ['driver' => 'memory']]);

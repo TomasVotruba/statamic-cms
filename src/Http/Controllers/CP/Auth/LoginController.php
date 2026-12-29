@@ -54,7 +54,7 @@ class LoginController extends CpController
     {
         $redirect = parse_url(cp_route('index'))['path'] ?? '/';
 
-        return OAuth::providers()->map(fn (Provider $provider) => [
+        return OAuth::providers()->map(fn (Provider $provider): array => [
             'name' => $provider->name(),
             'label' => $provider->label(),
             'icon' => Statamic::svg('oauth/'.$provider->name()),

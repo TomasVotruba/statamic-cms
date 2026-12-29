@@ -196,7 +196,7 @@ YAML);
             ->flatMap(fn ($store) => $store instanceof \Statamic\Stache\Stores\AggregateStore ? $store->discoverStores() : [$store])
             ->each(function ($store) {
                 $store->resetMemoizedState();
-                (fn () => $this->fileChangesHandled = false)->call($store);
+                (fn (): false => $this->fileChangesHandled = false)->call($store);
             });
 
         app('stache.indexes')->each->resetMemoizedState();

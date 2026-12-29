@@ -355,7 +355,7 @@ class CacherTest extends TestCase
             collect(range(1, 100))->each(fn ($i) => $cacher->cacheUrl("{$child}-{$i}", "/{$child}/{$i}"));
 
             exit(0);
-        })->each(fn ($pid) => pcntl_waitpid($pid, $status));
+        })->each(fn ($pid): int => pcntl_waitpid($pid, $status));
 
         $urls = $cacher->getUrls();
 
@@ -372,7 +372,7 @@ class CacherTest extends TestCase
         $lock->shouldReceive('block')->once()->andReturnUsing(function ($seconds, $callback) use ($locked) {
             $locked->value = true;
 
-            return tap($callback(), fn () => $locked->value = false);
+            return tap($callback(), fn (): false => $locked->value = false);
         });
 
         $store = Mockery::mock(Store::class, LockProvider::class);

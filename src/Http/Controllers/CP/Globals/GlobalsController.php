@@ -106,7 +106,7 @@ class GlobalsController extends CpController
         if (Site::multiEnabled()) {
             $sites = collect($values['sites'])
                 ->filter(fn ($site) => $site['enabled'])
-                ->mapWithKeys(fn ($site) => [$site['handle'] => $site['origin']]);
+                ->mapWithKeys(fn ($site): array => [$site['handle'] => $site['origin']]);
 
             $set->sites($sites);
         }

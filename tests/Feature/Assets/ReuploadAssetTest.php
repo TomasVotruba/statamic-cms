@@ -72,8 +72,8 @@ class ReuploadAssetTest extends TestCase
         $asset = $container->makeAsset('test.jpg');
 
         // The order matters, otherwise if the glide cache is cleared after generating presets, it was a waste.
-        Glide::shouldReceive('clearAsset')->withArgs(fn ($arg1) => $arg1->id() === $asset->id())->once()->globally()->ordered();
-        $this->mock(PresetGenerator::class)->shouldReceive('generate')->withArgs(fn ($arg1) => $arg1->id() === $asset->id())->once()->globally()->ordered();
+        Glide::shouldReceive('clearAsset')->withArgs(fn ($arg1): bool => $arg1->id() === $asset->id())->once()->globally()->ordered();
+        $this->mock(PresetGenerator::class)->shouldReceive('generate')->withArgs(fn ($arg1): bool => $arg1->id() === $asset->id())->once()->globally()->ordered();
 
         AssetReuploaded::dispatch($asset, 'test.jpg');
     }

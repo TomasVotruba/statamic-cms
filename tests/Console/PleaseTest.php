@@ -50,7 +50,7 @@ class PleaseTest extends TestCase
     public function it_can_run_a_command_registered_on_the_kernel()
     {
         $kernel = $this->app[Kernel::class];
-        $kernel->command('app:example', fn () => 0);
+        $kernel->command('app:example', fn (): int => 0);
 
         $this->assertSame(0, $kernel->call('app:example'));
     }

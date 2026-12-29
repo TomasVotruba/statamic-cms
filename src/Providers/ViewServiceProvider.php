@@ -171,9 +171,9 @@ class ViewServiceProvider extends ServiceProvider
         $namespace = $app->getNamespace().'Tags\\';
 
         return collect($app->make('statamic.tags'))
-            ->filter(fn ($binding) => is_string($binding) && str_starts_with($binding, $namespace))
+            ->filter(fn ($binding): bool => is_string($binding) && str_starts_with($binding, $namespace))
             ->keys()
-            ->flatMap(fn ($handle) => [$handle, $handle.':*'])
+            ->flatMap(fn ($handle): array => [$handle, $handle.':*'])
             ->values()
             ->all();
     }
@@ -183,7 +183,7 @@ class ViewServiceProvider extends ServiceProvider
         $namespace = $app->getNamespace().'Modifiers\\';
 
         return collect($app->make('statamic.modifiers'))
-            ->filter(fn ($binding) => is_string($binding) && str_starts_with($binding, $namespace))
+            ->filter(fn ($binding): bool => is_string($binding) && str_starts_with($binding, $namespace))
             ->keys()
             ->values()
             ->all();
@@ -381,7 +381,7 @@ class ViewServiceProvider extends ServiceProvider
         }
 
         return collect((array) $configured)
-            ->flatMap(fn ($item) => $item === '@default' ? $defaults : [$item])
+            ->flatMap(fn ($item): array => $item === '@default' ? $defaults : [$item])
             ->unique()
             ->values()
             ->all();

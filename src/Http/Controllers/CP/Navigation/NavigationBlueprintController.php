@@ -35,8 +35,8 @@ class NavigationBlueprintController extends CpController
             url: request()->url(),
             icon: 'navigation',
             links: Nav::all()
-                ->reject(fn ($n) => $n->handle() === $nav->handle())
-                ->map(fn ($n) => [
+                ->reject(fn ($n): bool => $n->handle() === $nav->handle())
+                ->map(fn ($n): array => [
                     'text' => $n->title(),
                     'icon' => 'navigation',
                     'url' => cp_route('blueprints.navigation.edit', $n->handle()),

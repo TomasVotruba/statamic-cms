@@ -25,7 +25,7 @@ class DictionaryRepositoryTest extends TestCase
         $all = $this->repo->all();
 
         $this->assertCount(7, $all); // The built-in dictionaries + our fake one
-        $this->assertEveryItem($all, fn ($item) => $item instanceof Dictionary);
+        $this->assertEveryItem($all, fn ($item): bool => $item instanceof Dictionary);
     }
 
     #[Test]
@@ -61,9 +61,9 @@ class FakeDictionary extends Dictionary
     {
         return $this->data()
             ->when($search ?? false, function ($collection) use ($search) {
-                return $collection->filter(fn ($item) => str_contains($item['id'], $search));
+                return $collection->filter(fn ($item): bool => str_contains($item['id'], $search));
             })
-            ->mapWithKeys(fn ($item) => [$item['id'] => $item['name']])
+            ->mapWithKeys(fn ($item): array => [$item['id'] => $item['name']])
             ->when($this->config['sort_in_alphabetical_order'] ?? false, function ($collection) {
                 return $collection->sortBy('id');
             })

@@ -119,7 +119,7 @@ class Associations extends Index
      */
     public function forEntry($id): array
     {
-        return $this->items()->filter(fn ($association) => $association['entry'] === $id)->values()->all();
+        return $this->items()->filter(fn ($association): bool => $association['entry'] === $id)->values()->all();
     }
 
     public function forgetEntry($id)

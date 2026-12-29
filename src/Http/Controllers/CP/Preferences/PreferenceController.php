@@ -25,7 +25,7 @@ class PreferenceController extends CpController
             'userPreferencesUrl' => cp_route('preferences.user.edit'),
             'defaultPreferences' => Preference::default()->all(),
             'defaultPreferencesUrl' => cp_route('preferences.default.edit'),
-            'roles' => Role::all()->map(fn ($role) => [
+            'roles' => Role::all()->map(fn ($role): array => [
                 'handle' => $role->handle(),
                 'title' => __($role->title()),
                 'preferences' => $role->preferences(),

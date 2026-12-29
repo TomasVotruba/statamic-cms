@@ -93,7 +93,7 @@ class Dictionary extends Fieldtype
                 'label' => $item?->label() ?? $key,
                 'icon' => $item?->icon(),
                 'invalid' => ! $item,
-            ], fn ($v, $k) => $k !== 'icon' || $v !== null, ARRAY_FILTER_USE_BOTH);
+            ], fn ($v, $k): bool => $k !== 'icon' || $v !== null, ARRAY_FILTER_USE_BOTH);
         })->values()->all();
     }
 
@@ -190,7 +190,7 @@ class Dictionary extends Fieldtype
     public function keywords(): array
     {
         return \Statamic\Facades\Dictionary::all()
-            ->flatMap(fn ($dictionary) => [
+            ->flatMap(fn ($dictionary): array => [
                 str($dictionary->handle())->replace('_', ' ')->toString(),
                 ...$dictionary->keywords(),
             ])

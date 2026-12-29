@@ -57,7 +57,7 @@ class ServiceProvider extends LaravelProvider
     private function addMiddleware()
     {
         collect($this->app['router']->getRoutes()->getRoutes())
-            ->filter(fn ($route) => $route->getAction()['uses'] === GraphQLController::class.'@query')
+            ->filter(fn ($route): bool => $route->getAction()['uses'] === GraphQLController::class.'@query')
             ->each(fn ($route) => $route->middleware([
                 RequireStatamicPro::class,
                 HandleToken::class,

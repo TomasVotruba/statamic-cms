@@ -396,6 +396,6 @@ class Entries
     {
         return $this->traitQueryableConditionParams()
             ->reject(fn ($value, $key) => Str::startsWith($key, 'taxonomy:'))
-            ->reject(fn ($value, $key) => $value === '');
+            ->reject(fn ($value, $key): bool => $value === '');
     }
 }

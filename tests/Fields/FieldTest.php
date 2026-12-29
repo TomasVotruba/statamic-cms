@@ -62,7 +62,7 @@ class FieldTest extends TestCase
 
         FieldtypeRepository::shouldReceive('find')
             ->with('the_fieldtype')
-            ->andReturnUsing(fn () => clone $fieldtype);
+            ->andReturnUsing(fn (): object => clone $fieldtype);
         $field = new Field('test', $config = ['type' => 'the_fieldtype', 'foo' => 'bar']);
 
         // The fieldtype from the repository should not have the field attached.
@@ -544,7 +544,7 @@ class FieldTest extends TestCase
                 }
             });
 
-        Fields::computedDefault('computed-value', fn () => 'computed defined default');
+        Fields::computedDefault('computed-value', fn (): string => 'computed defined default');
 
         $field = (new Field('test', ['default' => 'computed:computed-value', 'type' => 'fieldtype']));
 

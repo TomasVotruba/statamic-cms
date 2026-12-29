@@ -630,7 +630,7 @@ class Field implements Arrayable
                 'width' => 50,
 
             ],
-        ])->map(fn ($field, $handle) => compact('handle', 'field'))->values()->all();
+        ])->map(fn ($field, $handle): array => compact('handle', 'field'))->values()->all();
 
         return new ConfigFields($fields);
     }

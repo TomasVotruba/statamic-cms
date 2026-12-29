@@ -34,8 +34,8 @@ class ReorderEntriesController extends CpController
 
         $offset = ($request->page - 1) * $request->perPage;
 
-        $submitted = collect($request->ids)->map(fn ($id) => (string) $id);
-        $current = $ids->slice($offset, $request->perPage)->map(fn ($id) => (string) $id);
+        $submitted = collect($request->ids)->map(fn ($id): string => (string) $id);
+        $current = $ids->slice($offset, $request->perPage)->map(fn ($id): string => (string) $id);
 
         // If the submitted ids aren't a rearrangement of the page being reordered, the
         // listing was out of date. Continuing would duplicate and drop entries.

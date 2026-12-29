@@ -202,7 +202,7 @@ trait RendersForms
         $first = $parts->pull(0);
 
         return $first.$parts
-            ->map(fn ($part) => '['.$part.']')
+            ->map(fn ($part): string => '['.$part.']')
             ->join('');
     }
 }

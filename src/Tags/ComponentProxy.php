@@ -65,10 +65,10 @@ class ComponentProxy extends Tags
 
                 // Kebab-cased attributes (e.g. :some-prop) should bind to camelCase
                 // constructor parameters ($someProp), mirroring Laravel's native behavior.
-                $attributes = $attributes->filter(fn ($value, $key) => ! in_array(Str::camel($key), $parameterNames));
+                $attributes = $attributes->filter(fn ($value, $key): bool => ! in_array(Str::camel($key), $parameterNames));
 
                 $constructorParameters = collect($scopeData)
-                    ->mapWithKeys(fn ($value, $key) => [Str::camel($key) => $value])
+                    ->mapWithKeys(fn ($value, $key): array => [Str::camel($key) => $value])
                     ->only($parameterNames)
                     ->all();
             }
@@ -76,7 +76,7 @@ class ComponentProxy extends Tags
             if ($isAnonymous) {
                 // Camel-case data keys so kebab-cased attributes resolve to the
                 // component's @props (e.g. :some-prop -> $someProp), as Laravel does.
-                $data = collect($data)->mapWithKeys(fn ($value, $key) => [Str::camel($key) => $value])->all();
+                $data = collect($data)->mapWithKeys(fn ($value, $key): array => [Str::camel($key) => $value])->all();
                 $constructorParameters = array_merge($constructorParameters, $data, ['view' => $anonymousViewName, 'data' => $data]);
             }
 

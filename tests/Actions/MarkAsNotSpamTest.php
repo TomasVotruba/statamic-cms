@@ -103,7 +103,7 @@ class MarkAsNotSpamTest extends TestCase
                 $events[] = class_basename($event);
             });
         }
-        Event::listen(SubmissionCreating::class, fn () => false);
+        Event::listen(SubmissionCreating::class, fn (): false => false);
 
         $message = null;
 
@@ -131,7 +131,7 @@ class MarkAsNotSpamTest extends TestCase
         $vetoed = tap($this->form->makeSubmission()->asPartial()->markAsSpam()->data(['name' => 'Olaf']))->save();
         $allowed = tap($this->form->makeSubmission()->asPartial()->markAsSpam()->data(['name' => 'Anna']))->save();
 
-        Event::listen(SubmissionCreating::class, fn ($event) => $event->submission->id() === $vetoed->id() ? false : null);
+        Event::listen(SubmissionCreating::class, fn ($event): ?false => $event->submission->id() === $vetoed->id() ? false : null);
 
         $message = null;
 

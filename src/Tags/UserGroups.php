@@ -21,6 +21,6 @@ class UserGroups extends Tags
             return $this->aliasedResult($groups->values());
         }
 
-        return $this->aliasedResult($groups->filter(fn ($group) => in_array($group->handle(), $handles))->values());
+        return $this->aliasedResult($groups->filter(fn ($group): bool => in_array($group->handle(), $handles))->values());
     }
 }

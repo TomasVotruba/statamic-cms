@@ -62,7 +62,7 @@ class FilterAuthorizer extends AbstractAuthorizer
 
         // Determine if any of our queried resources have filters explicitly disabled.
         $disabled = $resources
-            ->filter(fn ($resource) => Arr::get($config, "{$resource}.{$this->configKey}") === false)
+            ->filter(fn ($resource): bool => Arr::get($config, "{$resource}.{$this->configKey}") === false)
             ->isNotEmpty();
 
         // If any queried resource is explicitly disabled, then no filters should be allowed.
@@ -85,6 +85,6 @@ class FilterAuthorizer extends AbstractAuthorizer
     private function isSubResourceKey($queriedResource, $filter)
     {
         return collect($this->subResourceKeys[$queriedResource] ?? [])
-            ->contains(fn ($key) => $filter === $key || Str::startsWith($filter, $key.':'));
+            ->contains(fn ($key): bool => $filter === $key || Str::startsWith($filter, $key.':'));
     }
 }

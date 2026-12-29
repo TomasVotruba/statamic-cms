@@ -116,8 +116,8 @@ class PerformanceCollector extends DataCollector implements AssetProvider, Rende
         $templateContentsPath = $tracer->getPathTriggeringOutput();
 
         $newItems = [];
-        $layout = collect($outputItems)->where(fn (PerformanceObject $item) => $item->path == $templateContentsPath)->all();
-        $everythingElse = collect($outputItems)->where(fn (PerformanceObject $item) => $item->path != $templateContentsPath)->all();
+        $layout = collect($outputItems)->where(fn (PerformanceObject $item): bool => $item->path == $templateContentsPath)->all();
+        $everythingElse = collect($outputItems)->where(fn (PerformanceObject $item): bool => $item->path != $templateContentsPath)->all();
 
         /** @var PerformanceObject $item */
         foreach ($layout as $item) {

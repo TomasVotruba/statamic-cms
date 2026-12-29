@@ -24,11 +24,11 @@ class Locales extends BasicDictionary
             return collect(explode(PHP_EOL, $output))
                 ->filter(fn ($locale) => mb_check_encoding($locale, 'UTF-8'))
                 ->map(fn ($locale) => Str::before($locale, '.'))
-                ->reject(fn ($locale) => in_array($locale, ['C', 'POSIX']))
+                ->reject(fn ($locale): bool => in_array($locale, ['C', 'POSIX']))
                 ->filter()
                 ->sort()
                 ->values()
-                ->map(fn ($locale) => ['name' => $locale])
+                ->map(fn ($locale): array => ['name' => $locale])
                 ->all();
         });
     }

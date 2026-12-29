@@ -56,8 +56,8 @@ class TaxonomyBlueprintsController extends CpController
             icon: 'taxonomies',
             links: $taxonomy
                 ->termBlueprints()
-                ->reject(fn ($b) => $b->handle() === $blueprint->handle())
-                ->map(fn ($b) => [
+                ->reject(fn ($b): bool => $b->handle() === $blueprint->handle())
+                ->map(fn ($b): array => [
                     'text' => $b->title(),
                     'icon' => 'taxonomies',
                     'url' => cp_route('blueprints.taxonomies.edit', [$taxonomy, $b]),
@@ -132,8 +132,8 @@ class TaxonomyBlueprintsController extends CpController
             url: cp_route('blueprints.taxonomies.index', $taxonomy),
             icon: 'taxonomies',
             links: Taxonomy::all()
-                ->reject(fn ($t) => $t->handle() === $taxonomy->handle())
-                ->map(fn ($t) => [
+                ->reject(fn ($t): bool => $t->handle() === $taxonomy->handle())
+                ->map(fn ($t): array => [
                     'text' => $t->title(),
                     'icon' => 'taxonomies',
                     'url' => cp_route('blueprints.taxonomies.index', $t),

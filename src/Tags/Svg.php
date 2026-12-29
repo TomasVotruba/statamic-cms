@@ -121,7 +121,7 @@ class Svg extends Tags
         // The sanitizer package has certain svg tags explicitly disallowed.
         // If we allow them, we need to remove them from the disallowed list.
         // They are defined in lowercase, so we'll lowercase our tags too.
-        $tags = collect($this->params->explode('allow_tags', []))->map(fn ($tag) => strtolower($tag))->all();
+        $tags = collect($this->params->explode('allow_tags', []))->map(fn ($tag): string => strtolower($tag))->all();
         $allowed = array_merge($sanitizer->getAllowedTags(), $tags);
         $disallowed = array_diff($sanitizer->getDisallowedTags(), $tags);
         $sanitizer->setAllowedTags($allowed);

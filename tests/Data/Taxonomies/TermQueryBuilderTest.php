@@ -45,7 +45,7 @@ class TermQueryBuilderTest extends TestCase
             'fr Charlie', // term still exists in fr site, just not translated
         ], $terms
             ->sortBy->slug()
-            ->map(fn ($t) => $t->locale().' '.$t->title())
+            ->map(fn ($t): string => $t->locale().' '.$t->title())
             ->values()->all());
     }
 

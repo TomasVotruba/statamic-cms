@@ -162,8 +162,8 @@ class TraverserTest extends TestCase
         $store = Mockery::mock();
         $store->shouldReceive('directory')->andReturn($this->tempDir);
 
-        $txt = $this->traverser->filter(fn ($file) => $file->getExtension() === 'txt');
-        $yaml = $this->traverser->filter(fn ($file) => $file->getExtension() === 'yaml');
+        $txt = $this->traverser->filter(fn ($file): bool => $file->getExtension() === 'txt');
+        $yaml = $this->traverser->filter(fn ($file): bool => $file->getExtension() === 'yaml');
 
         $dir = Path::tidy($this->tempDir);
         $this->assertSame([$dir.'/one.txt'], $txt->traverse($store)->keys()->all());

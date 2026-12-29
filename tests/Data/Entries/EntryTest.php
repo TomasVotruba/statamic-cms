@@ -156,7 +156,7 @@ class EntryTest extends TestCase
     public function it_resolves_the_slug_when_serializing()
     {
         $entry = new Entry;
-        $entry->slug(fn () => 'the-slug');
+        $entry->slug(fn (): string => 'the-slug');
 
         // This would throw an exception if the slug remained an unresolved closure.
         $serialized = serialize($entry);
@@ -881,7 +881,7 @@ class EntryTest extends TestCase
 
             public function augment($values)
             {
-                return collect($values)->map(fn ($value) => 'augmented '.$value)->all();
+                return collect($values)->map(fn ($value): string => 'augmented '.$value)->all();
             }
         };
         $relationshipFieldtype::register();
@@ -3073,7 +3073,7 @@ class EntryTest extends TestCase
             ['5', '5'],
             ['2', '2'],
             ['7', '7'],
-        ], $events->map(fn ($event) => [$event->entry->id(), $event->initiator->id()])->all());
+        ], $events->map(fn ($event): array => [$event->entry->id(), $event->initiator->id()])->all());
     }
 
     #[Test]

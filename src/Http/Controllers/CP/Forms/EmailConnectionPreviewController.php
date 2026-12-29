@@ -51,7 +51,7 @@ class EmailConnectionPreviewController extends CpController
     private function hasUploadFields(Form $form): bool
     {
         return $form->blueprint()->fields()->all()
-            ->contains(fn (Field $field) => in_array($field->type(), ['assets', 'files', 'form_upload']));
+            ->contains(fn (Field $field): bool => in_array($field->type(), ['assets', 'files', 'form_upload']));
     }
 
     private function latestSubmission(Form $form): ?Submission

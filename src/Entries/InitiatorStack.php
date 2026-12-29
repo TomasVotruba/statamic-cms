@@ -26,7 +26,7 @@ class InitiatorStack
 
         $initiatorIsAncestor = $this->entry
             ->ancestors()
-            ->contains(fn ($entry) => $entry->id() === $initiator->id());
+            ->contains(fn ($entry): bool => $entry->id() === $initiator->id());
 
         if ($this->stack->isEmpty() || $initiatorIsAncestor) {
             $this->stack->push($this->entry);

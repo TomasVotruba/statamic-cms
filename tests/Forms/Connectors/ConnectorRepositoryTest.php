@@ -20,7 +20,7 @@ class ConnectorRepositoryTest extends TestCase
         RoutedConnector::register();
 
         $this->assertInstanceOf(RoutedConnector::class, FormConnector::find('routed'));
-        $this->assertTrue(FormConnector::all()->contains(fn ($connector) => $connector instanceof RoutedConnector));
+        $this->assertTrue(FormConnector::all()->contains(fn ($connector): bool => $connector instanceof RoutedConnector));
         $this->assertNull(FormConnector::find('unknown'));
     }
 
@@ -31,7 +31,7 @@ class ConnectorRepositoryTest extends TestCase
 
         FormConnector::routes();
 
-        $route = collect(Route::getRoutes())->first(fn ($route) => $route->getName() === 'forms.connect.routed.process');
+        $route = collect(Route::getRoutes())->first(fn ($route): bool => $route->getName() === 'forms.connect.routed.process');
 
         $this->assertNotNull($route);
         $this->assertEquals('forms/{form}/connect/routed', $route->uri());
@@ -58,6 +58,6 @@ class RoutedConnector extends Connector
 
     public function routes($router): void
     {
-        $router->post('/', fn () => 'processed')->name('process');
+        $router->post('/', fn (): string => 'processed')->name('process');
     }
 }

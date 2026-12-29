@@ -75,7 +75,7 @@ class UsersQuery extends Query
     public function allowedFilters($args)
     {
         return collect(FilterAuthorizer::allowedForResource('graphql', 'users'))
-            ->reject(fn ($field) => in_array($field, ['password', 'password_hash']))
+            ->reject(fn ($field): bool => in_array($field, ['password', 'password_hash']))
             ->all();
     }
 }

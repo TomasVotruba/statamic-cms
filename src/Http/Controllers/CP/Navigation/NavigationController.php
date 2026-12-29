@@ -279,7 +279,7 @@ class NavigationController extends CpController
                         'instructions' => __('statamic::fieldtypes.entries.config.query_scopes'),
                         'type' => 'taggable',
                         'options' => Scope::all()
-                            ->reject(fn ($scope) => $scope instanceof Filter)
+                            ->reject(fn ($scope): bool => $scope instanceof Filter)
                             ->map->handle()
                             ->values()
                             ->all(),

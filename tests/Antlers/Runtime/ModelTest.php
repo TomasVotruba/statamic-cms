@@ -61,7 +61,7 @@ class FakeModel extends \Illuminate\Database\Eloquent\Model
     public function alfaBravo(): Attribute
     {
         return Attribute::make(
-            get: fn () => 'charlie',
+            get: fn (): string => 'charlie',
         );
     }
 

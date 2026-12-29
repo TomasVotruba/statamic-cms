@@ -65,7 +65,7 @@ abstract class Tree implements ContainsQueryableValues, Contract, Localization
     protected function removeNullItems($tree)
     {
         return collect($tree)
-            ->reject(fn ($item) => is_null($item))
+            ->reject(fn ($item): bool => is_null($item))
             ->map(function ($item) {
                 if (isset($item['children'])) {
                     $item['children'] = $this->removeNullItems($item['children']);

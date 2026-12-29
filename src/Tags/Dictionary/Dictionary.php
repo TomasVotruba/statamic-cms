@@ -48,7 +48,7 @@ class Dictionary extends Tags
         }
 
         $options = (new DataCollection($dictionary->optionItems($search)))
-            ->map(fn ($item) => new DictionaryItem($item->toArray()))
+            ->map(fn ($item): DictionaryItem => new DictionaryItem($item->toArray()))
             ->values();
 
         $query = (new ItemQueryBuilder)->withItems($options);

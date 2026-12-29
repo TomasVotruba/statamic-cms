@@ -54,9 +54,9 @@ class AssetsGeneratePresetsTest extends TestCase
 
         $this->artisan('statamic:assets:generate-presets');
 
-        Bus::assertDispatchedSync(GeneratePresetImageManipulation::class, fn ($job) => $job->preset === 'preset_one');
-        Bus::assertDispatchedSync(GeneratePresetImageManipulation::class, fn ($job) => $job->preset === 'preset_two');
-        Bus::assertDispatchedSync(GeneratePresetImageManipulation::class, fn ($job) => $job->preset === 'cp_thumbnail_small_landscape');
+        Bus::assertDispatchedSync(GeneratePresetImageManipulation::class, fn ($job): bool => $job->preset === 'preset_one');
+        Bus::assertDispatchedSync(GeneratePresetImageManipulation::class, fn ($job): bool => $job->preset === 'preset_two');
+        Bus::assertDispatchedSync(GeneratePresetImageManipulation::class, fn ($job): bool => $job->preset === 'cp_thumbnail_small_landscape');
     }
 
     #[Test]
@@ -67,9 +67,9 @@ class AssetsGeneratePresetsTest extends TestCase
 
         $this->artisan('statamic:assets:generate-presets --preset=cp_thumbnail');
 
-        Bus::assertDispatchedSync(GeneratePresetImageManipulation::class, fn ($job) => $job->preset === 'cp_thumbnail_small_landscape');
-        Bus::assertNotDispatchedSync(GeneratePresetImageManipulation::class, fn ($job) => $job->preset === 'preset_one');
-        Bus::assertNotDispatchedSync(GeneratePresetImageManipulation::class, fn ($job) => $job->preset === 'preset_two');
+        Bus::assertDispatchedSync(GeneratePresetImageManipulation::class, fn ($job): bool => $job->preset === 'cp_thumbnail_small_landscape');
+        Bus::assertNotDispatchedSync(GeneratePresetImageManipulation::class, fn ($job): bool => $job->preset === 'preset_one');
+        Bus::assertNotDispatchedSync(GeneratePresetImageManipulation::class, fn ($job): bool => $job->preset === 'preset_two');
     }
 
     #[Test]
@@ -93,9 +93,9 @@ class AssetsGeneratePresetsTest extends TestCase
 
         $this->artisan('statamic:assets:generate-presets --preset=preset_one');
 
-        Bus::assertDispatchedSync(GeneratePresetImageManipulation::class, fn ($job) => $job->preset === 'preset_one');
-        Bus::assertNotDispatchedSync(GeneratePresetImageManipulation::class, fn ($job) => $job->preset === 'preset_two');
-        Bus::assertNotDispatchedSync(GeneratePresetImageManipulation::class, fn ($job) => $job->preset === 'cp_thumbnail_small_landscape');
+        Bus::assertDispatchedSync(GeneratePresetImageManipulation::class, fn ($job): bool => $job->preset === 'preset_one');
+        Bus::assertNotDispatchedSync(GeneratePresetImageManipulation::class, fn ($job): bool => $job->preset === 'preset_two');
+        Bus::assertNotDispatchedSync(GeneratePresetImageManipulation::class, fn ($job): bool => $job->preset === 'cp_thumbnail_small_landscape');
     }
 
     #[Test]
@@ -132,7 +132,7 @@ class AssetsGeneratePresetsTest extends TestCase
 
         $this->artisan('statamic:assets:generate-presets --queue');
 
-        Bus::assertDispatched(GeneratePresetImageManipulation::class, fn ($job) => $job->preset === 'preset_one');
+        Bus::assertDispatched(GeneratePresetImageManipulation::class, fn ($job): bool => $job->preset === 'preset_one');
         Bus::assertNotDispatchedSync(GeneratePresetImageManipulation::class);
     }
 
@@ -150,7 +150,7 @@ class AssetsGeneratePresetsTest extends TestCase
 
         $this->artisan('statamic:assets:generate-presets --excluded-containers=excluded');
 
-        Bus::assertDispatchedSync(GeneratePresetImageManipulation::class, fn ($job) => $job->asset->container()->handle() === 'test');
-        Bus::assertNotDispatchedSync(GeneratePresetImageManipulation::class, fn ($job) => $job->asset->container()->handle() === 'excluded');
+        Bus::assertDispatchedSync(GeneratePresetImageManipulation::class, fn ($job): bool => $job->asset->container()->handle() === 'test');
+        Bus::assertNotDispatchedSync(GeneratePresetImageManipulation::class, fn ($job): bool => $job->asset->container()->handle() === 'excluded');
     }
 }

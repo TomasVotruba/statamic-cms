@@ -53,7 +53,7 @@ abstract class Dictionary
         $firstOption = collect($this->options())->keys()->first();
 
         return collect($this->get($firstOption))
-            ->map(fn ($value) => ['type' => GraphQL::nonNull($this->getInferredGqlType($value))])
+            ->map(fn ($value): array => ['type' => GraphQL::nonNull($this->getInferredGqlType($value))])
             ->all();
     }
 
@@ -73,7 +73,7 @@ abstract class Dictionary
     public function optionItems(?string $search = null): array
     {
         return collect($this->options($search))
-            ->map(fn ($label, $value) => new Item($value, $label, $this->get($value)->extra()))
+            ->map(fn ($label, $value): Item => new Item($value, $label, $this->get($value)->extra()))
             ->all();
     }
 

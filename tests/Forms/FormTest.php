@@ -453,7 +453,7 @@ class FormTest extends TestCase
         $this->assertEquals([
             'email' => [['to' => 'foo@bar.com']],
             'webhook' => [['url' => 'https://example.com/hook']],
-        ], $form->connections()->map(fn ($configs) => array_map(fn ($config) => Arr::except($config, 'id'), $configs))->all());
+        ], $form->connections()->map(fn ($configs): array => array_map(fn ($config) => Arr::except($config, 'id'), $configs))->all());
     }
 
     public static function connectionsProvider()
@@ -491,7 +491,7 @@ class FormTest extends TestCase
             'other' => 'nope',
         ]);
 
-        $connections = $form->connections()->map(fn ($list) => array_map(fn ($connection) => Arr::except($connection, 'id'), $list))->all();
+        $connections = $form->connections()->map(fn ($list): array => array_map(fn ($connection) => Arr::except($connection, 'id'), $list))->all();
 
         $this->assertSame([
             'acme' => [['token' => 'secret']],

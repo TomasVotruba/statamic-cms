@@ -286,12 +286,12 @@ class Text extends Fieldtype
         ];
 
         $wordLists = collect([$this->field()->handle(), $this->field()->display()])
-            ->filter(fn ($part) => is_string($part) && $part !== '')
-            ->map(fn (string $part) => $this->sampleWords($part));
+            ->filter(fn ($part): bool => is_string($part) && $part !== '')
+            ->map(fn (string $part): array => $this->sampleWords($part));
 
         foreach ($kinds as $kind => $sequences) {
             foreach ($sequences as $sequence) {
-                if ($wordLists->contains(fn (array $words) => $this->containsSequence($words, $sequence))) {
+                if ($wordLists->contains(fn (array $words): bool => $this->containsSequence($words, $sequence))) {
                     return $kind;
                 }
             }

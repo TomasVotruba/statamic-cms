@@ -268,7 +268,7 @@ class TaxonomiesController extends CpController
                         'display' => __('Blueprints'),
                         'instructions' => __('statamic::messages.taxonomies_blueprints_instructions'),
                         'type' => 'blueprints',
-                        'options' => $taxonomy->termBlueprints()->map(fn ($bp) => [
+                        'options' => $taxonomy->termBlueprints()->map(fn ($bp): array => [
                             'handle' => $bp->handle(),
                             'title' => __($bp->title()),
                             'edit_url' => cp_route('blueprints.taxonomies.edit', [$taxonomy->handle(), $bp->handle()]),

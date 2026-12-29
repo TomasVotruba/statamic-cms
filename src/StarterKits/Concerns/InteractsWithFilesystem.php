@@ -51,7 +51,7 @@ trait InteractsWithFilesystem
         $files = app(Filesystem::class);
 
         collect($files->allFiles($from))
-            ->mapWithKeys(fn ($file) => [$from.'/'.$file->getRelativePathname() => $to.'/'.$file->getRelativePathname()])
+            ->mapWithKeys(fn ($file): array => [$from.'/'.$file->getRelativePathname() => $to.'/'.$file->getRelativePathname()])
             ->each(fn ($to, $from) => $files->copy(Path::tidy($from), $this->preparePath($to)));
     }
 

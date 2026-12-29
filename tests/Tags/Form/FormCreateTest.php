@@ -533,7 +533,7 @@ EOT
 
     public static function hiddenOptionsProvider()
     {
-        return collect(['antlers', 'blade'])->flatMap(fn ($language) => [
+        return collect(['antlers', 'blade'])->flatMap(fn ($language): array => [
             "checkboxes ({$language})" => [$language, 'checkboxes', ['value="0">No</label>', 'value="2">Yes</label>']],
             "multi choice ({$language})" => [$language, 'multi_choice', ['value="0"', '>No</label>', 'value="2">Yes</label>']],
             "dropdown ({$language})" => [$language, 'dropdown', ['<option value="0"', '>No</option>', '<option value="2">Yes</option>']],
@@ -634,7 +634,7 @@ EOT
 
             preg_match_all('/<input[^>]*name="choice(\[\])?"[^>]*>/', $html, $inputs);
 
-            return collect($inputs[0])->filter(fn ($input) => preg_match('/\srequired[\s>]/', $input))->count();
+            return collect($inputs[0])->filter(fn ($input): int|false => preg_match('/\srequired[\s>]/', $input))->count();
         };
 
         $options = [
@@ -706,7 +706,7 @@ EOT
         ];
 
         return collect(['antlers', 'blade'])
-            ->flatMap(fn ($language) => collect($types)->mapWithKeys(fn ($type, $view) => ["{$language} {$view}" => [$language, $type]]))
+            ->flatMap(fn ($language) => collect($types)->mapWithKeys(fn ($type, $view): array => ["{$language} {$view}" => [$language, $type]]))
             ->all();
     }
 

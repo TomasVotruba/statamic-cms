@@ -270,7 +270,7 @@ class BlueprintRepository
                 return [
                     'title' => $type = $blueprints->first()->renderableNamespace(),
                     'blueprints' => $blueprints
-                        ->map(fn ($blueprint) => [
+                        ->map(fn ($blueprint): array => [
                             'handle' => $blueprint->handle(),
                             'namespace' => $blueprint->namespace(),
                             'title' => $blueprint->title(),
@@ -299,7 +299,7 @@ class BlueprintRepository
 
             $files = File::withAbsolutePaths()
                 ->getFilesByType($directory, 'yaml')
-                ->mapWithKeys(fn ($path) => [Str::after($path, $directory.'/') => $path])
+                ->mapWithKeys(fn ($path): array => [Str::after($path, $directory.'/') => $path])
                 ->when(isset($this->additionalNamespaces[$namespace]), function ($files) {
                     return $files->reject(fn ($path) => Str::endsWith($path, Path::tidy('/settings.yaml')));
                 });
@@ -307,7 +307,7 @@ class BlueprintRepository
             if (File::exists($directory = $this->directory().'/vendor/'.$namespaceDir)) {
                 $overrides = File::withAbsolutePaths()
                     ->getFilesByType($directory, 'yaml')
-                    ->mapWithKeys(fn ($path) => [Str::after($path, $directory.'/') => $path]);
+                    ->mapWithKeys(fn ($path): array => [Str::after($path, $directory.'/') => $path]);
 
                 $files = $files->merge($overrides)->values();
             }

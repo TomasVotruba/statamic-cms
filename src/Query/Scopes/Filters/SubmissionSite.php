@@ -56,7 +56,7 @@ class SubmissionSite extends Filter
     protected function options()
     {
         return $this->availableSites()
-            ->mapWithKeys(fn ($site) => [$site->handle() => __($site->name())]);
+            ->mapWithKeys(fn ($site): array => [$site->handle() => __($site->name())]);
     }
 
     protected function availableSites()

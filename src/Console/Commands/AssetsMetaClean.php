@@ -25,7 +25,7 @@ class AssetsMetaClean extends Command
     {
         $containers = $this->getContainers()->keyBy->handle();
 
-        $orphanedMetaFilesByContainer = $containers->map(fn ($container) => $this->getOrphanedMetaFiles($container));
+        $orphanedMetaFilesByContainer = $containers->map(fn ($container): Collection => $this->getOrphanedMetaFiles($container));
         $orphanedMetaFilesCount = $orphanedMetaFilesByContainer->sum->count();
 
         if ($orphanedMetaFilesCount === 0) {
@@ -35,7 +35,7 @@ class AssetsMetaClean extends Command
         }
 
         $flatOrphanedMetaFiles = $orphanedMetaFilesByContainer
-            ->flatMap(fn (Collection $paths, string $container) => $paths->map(fn ($path) => [
+            ->flatMap(fn (Collection $paths, string $container) => $paths->map(fn ($path): array => [
                 'container' => $container,
                 'path' => $path,
             ]))
@@ -106,9 +106,9 @@ class AssetsMetaClean extends Command
     private function deleteEmptyMetaDirectories(AssetsContainer $container, Collection $metaFiles): void
     {
         $metaDirectories = $metaFiles
-            ->map(fn (string $metaFile) => dirname($metaFile))
+            ->map(fn (string $metaFile): string => dirname($metaFile))
             ->unique()
-            ->sortByDesc(fn (string $directory) => substr_count($directory, '/'));
+            ->sortByDesc(fn (string $directory): int => substr_count($directory, '/'));
 
         $metaDirectories->each(function (string $metaDirectory) use ($container) {
             $disk = $container->disk();

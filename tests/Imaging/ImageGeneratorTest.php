@@ -383,7 +383,7 @@ class ImageGeneratorTest extends TestCase
     #[DataProvider('ipv4MappedIpv6Provider')]
     public function it_blocks_ipv4_mapped_ipv6_addresses_via_dns($mappedIp)
     {
-        $validator = new RemoteUrlValidator(fn ($host) => [['ipv6' => $mappedIp]]);
+        $validator = new RemoteUrlValidator(fn ($host): array => [['ipv6' => $mappedIp]]);
 
         $this->expectException(InvalidRemoteUrlException::class);
         $this->expectExceptionMessage('Destination IP is not publicly routable.');
@@ -394,7 +394,7 @@ class ImageGeneratorTest extends TestCase
     #[Test]
     public function it_allows_public_ipv6_addresses()
     {
-        $validator = new RemoteUrlValidator(fn ($host) => [['ipv6' => '2606:4700:4700::1111']]);
+        $validator = new RemoteUrlValidator(fn ($host): array => [['ipv6' => '2606:4700:4700::1111']]);
 
         $validator->validate('https://example.com/foo.jpg');
 
@@ -502,7 +502,7 @@ class ImageGeneratorTest extends TestCase
     {
         $manipulators = $generator->getServer()->getApi()->getManipulators();
 
-        $watermark = collect($manipulators)->first(fn ($m) => $m instanceof Watermark);
+        $watermark = collect($manipulators)->first(fn ($m): bool => $m instanceof Watermark);
 
         return $watermark->getWatermarks();
     }
@@ -526,7 +526,7 @@ class ImageGeneratorTest extends TestCase
     private function generatedImagePaths()
     {
         return File::getFilesRecursively($this->glideCachePath())
-            ->map(fn ($path) => (string) Str::of($path)->after($this->glideCachePath().'/'))
+            ->map(fn ($path): string => (string) Str::of($path)->after($this->glideCachePath().'/'))
             ->all();
     }
 

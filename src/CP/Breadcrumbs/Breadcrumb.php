@@ -34,7 +34,7 @@ class Breadcrumb
 
     public function links(): Collection
     {
-        return collect($this->links)->map(fn (array $link) => (object) $link);
+        return collect($this->links)->map(fn (array $link): \stdClass => (object) $link);
     }
 
     public function hasLinks(): bool

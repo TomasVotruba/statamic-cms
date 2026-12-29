@@ -18,7 +18,7 @@ trait HashedIdAssertions
     protected function assertHasHashedIdFor($id, $array)
     {
         $hashedId = collect($array)
-            ->mapWithKeys(fn ($config, $id) => [NavTransformer::removeUniqueIdHash($id) => $id])
+            ->mapWithKeys(fn ($config, $id): array => [NavTransformer::removeUniqueIdHash($id) => $id])
             ->get($id);
 
         $this->assertNotNull($hashedId);

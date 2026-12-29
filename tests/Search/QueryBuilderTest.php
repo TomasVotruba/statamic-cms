@@ -736,7 +736,7 @@ class QueryBuilderTest extends TestCase
     #[Test]
     public function paginating_works_the_results_out_once()
     {
-        $items = collect(range(1, 25))->map(fn ($i) => ['reference' => 'item'.$i, 'status' => $i % 5 ? 'published' : 'draft', 'site' => $i % 2 ? 'en' : 'fr']);
+        $items = collect(range(1, 25))->map(fn ($i): array => ['reference' => 'item'.$i, 'status' => $i % 5 ? 'published' : 'draft', 'site' => $i % 2 ? 'en' : 'fr']);
 
         $query = (new FakeQueryBuilder($items))->withoutData()->where('status', 'published')->where('site', 'en');
 
@@ -750,7 +750,7 @@ class QueryBuilderTest extends TestCase
     #[Test]
     public function a_query_can_be_used_again_after_paginating()
     {
-        $items = collect(range(1, 6))->map(fn ($i) => ['reference' => 'item'.$i, 'site' => $i % 2 ? 'en' : 'fr']);
+        $items = collect(range(1, 6))->map(fn ($i): array => ['reference' => 'item'.$i, 'site' => $i % 2 ? 'en' : 'fr']);
 
         $query = (new FakeQueryBuilder($items))->withoutData()->where('site', 'en');
 

@@ -136,7 +136,7 @@ class EntryQueryBuilder extends Builder implements QueryBuilder
             return $collections->flatMap(function ($collection) use ($where, $method) {
                 $items = $this->store->store($collection)->index($where['column'])->items();
 
-                return $this->{$method}($items, $where)->keys()->map(fn ($key) => "{$collection}::{$key}");
+                return $this->{$method}($items, $where)->keys()->map(fn ($key): string => "{$collection}::{$key}");
             })->values();
         }
 
@@ -155,7 +155,7 @@ class EntryQueryBuilder extends Builder implements QueryBuilder
 
         $keys = $collections
             ->filter(fn ($collection) => $this->store->store($collection)->paths()->has($where['value']))
-            ->map(fn ($collection) => "{$collection}::{$where['value']}")
+            ->map(fn ($collection): string => "{$collection}::{$where['value']}")
             ->values();
 
         // Ids are compared case-insensitively, so a miss falls back to filtering.

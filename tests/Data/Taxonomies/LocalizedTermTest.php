@@ -243,7 +243,7 @@ class LocalizedTermTest extends TestCase
 
             public function augment($values)
             {
-                return collect($values)->map(fn ($value) => 'augmented '.$value)->all();
+                return collect($values)->map(fn ($value): string => 'augmented '.$value)->all();
             }
         };
         $relationshipFieldtype::register();
@@ -281,7 +281,7 @@ class LocalizedTermTest extends TestCase
         $term = Facades\Term::make()->taxonomy('tags')->slug('foo');
         $localized = tap($term->in('en')->set('title', 'foo'))->save();
 
-        Event::assertDispatched(LocalizedTermSaved::class, fn ($event) => $event->term === $localized);
+        Event::assertDispatched(LocalizedTermSaved::class, fn ($event): bool => $event->term === $localized);
     }
 
     #[Test]
@@ -296,7 +296,7 @@ class LocalizedTermTest extends TestCase
 
         $localized->delete();
 
-        Event::assertDispatched(LocalizedTermDeleted::class, fn ($event) => $event->term === $localized);
+        Event::assertDispatched(LocalizedTermDeleted::class, fn ($event): bool => $event->term === $localized);
     }
 
     #[Test]

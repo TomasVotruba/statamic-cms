@@ -23,8 +23,8 @@ class Tags extends BaseTags
         $user = User::current();
 
         $providers = OAuth::providers()
-            ->reject(fn (Provider $provider) => $provider->isStateless())
-            ->map(fn (Provider $provider) => [
+            ->reject(fn (Provider $provider): bool => $provider->isStateless())
+            ->map(fn (Provider $provider): array => [
                 'name' => $provider->name(),
                 'label' => $provider->label(),
                 'connected' => $user ? $provider->isConnectedTo($user) : false,

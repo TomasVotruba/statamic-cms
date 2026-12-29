@@ -99,8 +99,8 @@ class FieldsetController extends CpController
             url: request()->url(),
             icon: 'fieldsets',
             links: Facades\Fieldset::all()
-                ->reject(fn ($f) => $f->handle() === $fieldset->handle())
-                ->map(fn ($f) => [
+                ->reject(fn ($f): bool => $f->handle() === $fieldset->handle())
+                ->map(fn ($f): array => [
                     'text' => $f->title(),
                     'icon' => 'fieldsets',
                     'url' => $f->editUrl(),

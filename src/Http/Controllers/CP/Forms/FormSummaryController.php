@@ -119,7 +119,7 @@ class FormSummaryController extends CpController
     {
         $total = 0;
         $counters = $charts
-            ->mapWithKeys(fn (SummaryChart $summary) => [$summary->field()->handle() => new FieldResponseCounter($summary->field())])
+            ->mapWithKeys(fn (SummaryChart $summary): array => [$summary->field()->handle() => new FieldResponseCounter($summary->field())])
             ->all();
 
         foreach ($query->lazy(500) as $submission) {
@@ -130,7 +130,7 @@ class FormSummaryController extends CpController
             }
         }
 
-        return [$total, array_map(fn (FieldResponseCounter $counter) => $counter->responses(), $counters)];
+        return [$total, array_map(fn (FieldResponseCounter $counter): FieldResponses => $counter->responses(), $counters)];
     }
 
     private function summarizeField(SummaryChart $summary, FieldResponses $responses, ?int $number): array

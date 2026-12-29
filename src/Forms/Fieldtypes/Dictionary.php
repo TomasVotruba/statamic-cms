@@ -81,7 +81,7 @@ class Dictionary extends FormFieldtype
         return $responses->counts()
             ->sortDesc()
             ->keys()
-            ->map(fn ($value) => new ChartOption((string) $value, $dictionary->get((string) $value)?->label()));
+            ->map(fn ($value): ChartOption => new ChartOption((string) $value, $dictionary->get((string) $value)?->label()));
     }
 
     public function example(): ?array

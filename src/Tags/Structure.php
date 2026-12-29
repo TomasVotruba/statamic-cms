@@ -140,7 +140,7 @@ class Structure extends Tags
             ->except(['for', 'as', 'scope', 'max_depth', 'offset', 'limit', 'select', 'include_parents'])
             ->all();
 
-        if (collect($params)->contains(fn ($param) => ! is_null($param) && ! is_scalar($param))) {
+        if (collect($params)->contains(fn ($param): bool => ! is_null($param) && ! is_scalar($param))) {
             return null;
         }
 
@@ -269,10 +269,10 @@ class Structure extends Tags
     {
         $select = $this->params->explode('select');
         $selected = json_encode($select);
-        $known = Blink::once('structure-tag-nodes', fn () => new \WeakMap);
+        $known = Blink::once('structure-tag-nodes', fn (): \WeakMap => new \WeakMap);
 
         // Reindexed, because the augmentor numbers what it's given from zero.
-        $missing = collect($tree)->reject(fn ($item) => isset($known[$item['page']][$selected]))->values()->all();
+        $missing = collect($tree)->reject(fn ($item): bool => isset($known[$item['page']][$selected]))->values()->all();
 
         foreach (BulkAugmentor::tree($missing, $select)->toArray() as $index => $data) {
             $page = $missing[$index]['page'];

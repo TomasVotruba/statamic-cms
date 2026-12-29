@@ -56,8 +56,8 @@ class CollectionBlueprintsController extends CpController
             icon: 'collections',
             links: $collection
                 ->entryBlueprints()
-                ->reject(fn ($b) => $b->handle() === $blueprint->handle())
-                ->map(fn ($b) => [
+                ->reject(fn ($b): bool => $b->handle() === $blueprint->handle())
+                ->map(fn ($b): array => [
                     'text' => $b->title(),
                     'icon' => 'collections',
                     'url' => cp_route('blueprints.collections.edit', [$collection, $b]),
@@ -130,8 +130,8 @@ class CollectionBlueprintsController extends CpController
             url: cp_route('blueprints.collections.index', $collection),
             icon: 'collections',
             links: Collection::all()
-                ->reject(fn ($c) => $c->handle() === $collection->handle())
-                ->map(fn ($c) => [
+                ->reject(fn ($c): bool => $c->handle() === $collection->handle())
+                ->map(fn ($c): array => [
                     'text' => $c->title(),
                     'icon' => 'collections',
                     'url' => cp_route('blueprints.collections.index', $c),

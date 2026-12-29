@@ -5,7 +5,7 @@
 /** @var \Statamic\Entries\Collection $collection */
 $content = (string) $emit->tag(
     'collection',
-    fn () => '<li><a href="{{ url /}}">{{ title /}}</a></li>',
+    fn (): string => '<li><a href="{{ url /}}">{{ title /}}</a></li>',
     [
         'from' => $collection->handle(),
     ]

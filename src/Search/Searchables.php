@@ -76,7 +76,7 @@ class Searchables
 
                 return [$key];
             })
-            ->map(fn ($key) => ['provider' => Str::before($key, ':'), 'key' => Str::after($key, ':')])
+            ->map(fn ($key): array => ['provider' => Str::before($key, ':'), 'key' => Str::after($key, ':')])
             ->groupBy('provider')
             ->map(fn ($items, $provider) => $manager->make($provider, $this->index, $items->map->key->all()));
     }

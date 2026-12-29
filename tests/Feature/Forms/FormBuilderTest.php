@@ -1339,7 +1339,7 @@ class FormBuilderTest extends TestCase
 
     private function makeMultiPageForm($pages = 2)
     {
-        $pages = collect(range(1, $pages))->map(fn ($i) => [
+        $pages = collect(range(1, $pages))->map(fn ($i): array => [
             'id' => "page_{$i}",
             'display' => "Page {$i}",
             'sections' => [['fields' => [['handle' => "field_{$i}", 'field' => ['type' => 'short_answer', 'display' => "Field {$i}"]]]]],

@@ -78,7 +78,7 @@ class ChartTest extends TestCase
     public function it_truncates_to_the_limit_and_lumps_the_rest_into_other()
     {
         $props = (new HorizontalBar)->props($this->weightedValues(range('a', 'h')), $this->chartOptions(
-            collect(range('a', 'h'))->mapWithKeys(fn ($key) => [$key => strtoupper($key)])->all()
+            collect(range('a', 'h'))->mapWithKeys(fn ($key): array => [$key => strtoupper($key)])->all()
         ));
 
         $this->assertEquals([
@@ -115,7 +115,7 @@ class ChartTest extends TestCase
     #[Test]
     public function other_inherits_a_shared_icon_from_truncated_options()
     {
-        $options = collect(range(1, 8))->map(fn ($stars) => new ChartOption((string) $stars, icon: 'star-filled'));
+        $options = collect(range(1, 8))->map(fn ($stars): ChartOption => new ChartOption((string) $stars, icon: 'star-filled'));
 
         $props = (new HorizontalBar)->props($this->weightedValues(range(1, 8)), $options);
 
@@ -127,7 +127,7 @@ class ChartTest extends TestCase
     public function it_drills_down_into_the_items_lumped_into_other()
     {
         $props = (new HorizontalBar)->props($this->weightedValues(range('a', 'h')), $this->chartOptions(
-            collect(range('a', 'h'))->mapWithKeys(fn ($key) => [$key => strtoupper($key)])->all()
+            collect(range('a', 'h'))->mapWithKeys(fn ($key): array => [$key => strtoupper($key)])->all()
         ));
 
         $this->assertEquals([
@@ -144,7 +144,7 @@ class ChartTest extends TestCase
     public function it_caps_the_drilldown_items_and_summarizes_the_rest()
     {
         $props = (new HorizontalBar)->props($this->weightedValues(range('a', 'l')), $this->chartOptions(
-            collect(range('a', 'l'))->mapWithKeys(fn ($key) => [$key => strtoupper($key)])->all()
+            collect(range('a', 'l'))->mapWithKeys(fn ($key): array => [$key => strtoupper($key)])->all()
         ));
 
         $this->assertCount(5, $props['drilldown']['items']);
@@ -155,7 +155,7 @@ class ChartTest extends TestCase
     public function vertical_bars_truncate_unbounded_answers_too()
     {
         $props = (new VerticalBar)->props($this->weightedValues(range('a', 'n')), $this->chartOptions(
-            collect(range('a', 'n'))->mapWithKeys(fn ($key) => [$key => strtoupper($key)])->all()
+            collect(range('a', 'n'))->mapWithKeys(fn ($key): array => [$key => strtoupper($key)])->all()
         ));
 
         $this->assertCount(12, $props['items']);
@@ -294,7 +294,7 @@ class ChartTest extends TestCase
     #[Test]
     public function it_bins_values_with_more_than_ten_decimal_places()
     {
-        $props = (new VerticalBar)->props($this->responses(array_map(fn ($i) => $i * 1e-11, range(1, 11))));
+        $props = (new VerticalBar)->props($this->responses(array_map(fn ($i): float => $i * 1e-11, range(1, 11))));
 
         $this->assertEquals([
             '0.00000000001–0.00000000002',
@@ -312,7 +312,7 @@ class ChartTest extends TestCase
     {
         $props = (new VerticalBar)->props(
             $this->responses(range(0, 10)),
-            $this->chartOptions(collect(range(0, 10))->mapWithKeys(fn ($value) => [$value => (string) $value])->all())
+            $this->chartOptions(collect(range(0, 10))->mapWithKeys(fn ($value): array => [$value => (string) $value])->all())
         );
 
         $this->assertCount(11, $props['items']);
@@ -364,12 +364,12 @@ class ChartTest extends TestCase
 
     private function weightedValues(array $keys): FieldResponses
     {
-        return $this->responses(collect($keys)->flatMap(fn ($key, $index) => array_fill(0, count($keys) + 2 - $index, $key)));
+        return $this->responses(collect($keys)->flatMap(fn ($key, $index): array => array_fill(0, count($keys) + 2 - $index, $key)));
     }
 
     private function chartOptions(array $options): Collection
     {
-        return collect($options)->map(fn ($label, $key) => new ChartOption((string) $key, $label))->values();
+        return collect($options)->map(fn ($label, $key): ChartOption => new ChartOption((string) $key, $label))->values();
     }
 
     private function responses(iterable $values): FieldResponses

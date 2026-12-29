@@ -46,6 +46,6 @@ class SampleValue
             }
 
             return Arr::get($option, 'key') ?? Arr::get($option, 'value');
-        }, $options), fn ($value) => $value !== null && $value !== ''));
+        }, $options), fn ($value): bool => $value !== null && $value !== ''));
     }
 }

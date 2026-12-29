@@ -204,7 +204,7 @@ class Assets extends Tags
         $regex = '#^('.$not_in.')#';
 
         // Checking against path for backwards compatibility. Technically folder would be more correct.
-        return $assets->reject(fn ($asset) => preg_match($regex, $asset->path()));
+        return $assets->reject(fn ($asset): int|false => preg_match($regex, $asset->path()));
     }
 
     /**

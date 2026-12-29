@@ -112,7 +112,7 @@ class MigrateDatesToUtc extends Command
     private function updateDateFields($item, Fields $fields, ?string $dottedPrefix = null): self
     {
         $fields->all()
-            ->filter(fn (Field $field) => $field->type() === 'date')
+            ->filter(fn (Field $field): bool => $field->type() === 'date')
             ->each(function (Field $field) use ($item, $dottedPrefix) {
                 if (
                     $item instanceof EntryContract
@@ -162,7 +162,7 @@ class MigrateDatesToUtc extends Command
     private function updateDateFieldsInGroups($item, Fields $fields, ?string $dottedPrefix = null): self
     {
         $fields->all()
-            ->filter(fn (Field $field) => $field->type() === 'group')
+            ->filter(fn (Field $field): bool => $field->type() === 'group')
             ->each(function (Field $field) use ($item, $dottedPrefix) {
                 $dottedKey = "{$dottedPrefix}{$field->handle()}";
 
@@ -175,7 +175,7 @@ class MigrateDatesToUtc extends Command
     private function updateDateFieldsInGrids($item, Fields $fields, ?string $dottedPrefix = null): self
     {
         $fields->all()
-            ->filter(fn (Field $field) => $field->type() === 'grid')
+            ->filter(fn (Field $field): bool => $field->type() === 'grid')
             ->each(function (Field $field) use ($item, $dottedPrefix) {
                 $data = $item->data();
                 $dottedKey = "{$dottedPrefix}{$field->handle()}";
@@ -198,7 +198,7 @@ class MigrateDatesToUtc extends Command
     private function updateDateFieldsInReplicators($item, Fields $fields, ?string $dottedPrefix = null): self
     {
         $fields->all()
-            ->filter(fn (Field $field) => $field->type() === 'replicator')
+            ->filter(fn (Field $field): bool => $field->type() === 'replicator')
             ->each(function (Field $field) use ($item, $dottedPrefix) {
                 $data = $item->data();
                 $dottedKey = "{$dottedPrefix}{$field->handle()}";
@@ -222,7 +222,7 @@ class MigrateDatesToUtc extends Command
     private function updateDateFieldsInBard($item, Fields $fields, ?string $dottedPrefix = null): self
     {
         $fields->all()
-            ->filter(fn (Field $field) => $field->type() === 'bard')
+            ->filter(fn (Field $field): bool => $field->type() === 'bard')
             ->each(function (Field $field) use ($item, $dottedPrefix) {
                 $data = $item->data();
                 $dottedKey = "{$dottedPrefix}{$field->handle()}";

@@ -415,14 +415,14 @@ class AutocompleteEditorTest extends TestCase
         $sequences = [''];
 
         for ($length = 1; $length <= 4; $length++) {
-            $sequences = collect($sequences)->flatMap(fn ($sequence) => collect($alphabet)->map(fn ($item) => $sequence.$item))->all();
+            $sequences = collect($sequences)->flatMap(fn ($sequence) => collect($alphabet)->map(fn ($item): string => $sequence.$item))->all();
 
             foreach ($sequences as $markdown) {
                 $html = (string) $fieldtype->augment($markdown);
 
                 $before = preg_replace_callback(
                     Mentions::TOKEN,
-                    fn ($matches) => $values[$matches[1]] ?? '',
+                    fn ($matches): string => $values[$matches[1]] ?? '',
                     str_replace('&#92;', '\\', $html)
                 );
 
@@ -522,7 +522,7 @@ class AutocompleteEditorTest extends TestCase
             'Hi [[ name ]], {{ note }} / [[ note ]]',
             ['name' => 'Tom', 'note' => $data['note'], 'secret' => 'S3CRET'],
             inline: true,
-            using: fn ($template) => (string) Antlers::parse($template, $data)
+            using: fn ($template): string => (string) Antlers::parse($template, $data)
         );
 
         $this->assertSame(

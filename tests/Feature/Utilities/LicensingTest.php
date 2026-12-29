@@ -100,7 +100,7 @@ class LicensingTest extends TestCase
                 ->where('addons.0.edition', 'free')
                 ->where('addons.0.valid', false)
                 ->where('addons.0.invalidReason', "The premium edition set in config/statamic/editions.php doesn't exist")
-                ->where('addToCartUrl', fn ($url) => str_contains($url, 'products=999%3Afree'))
+                ->where('addToCartUrl', fn ($url): bool => str_contains($url, 'products=999%3Afree'))
                 ->where('_statamic.licensing.valid', false)
             );
 

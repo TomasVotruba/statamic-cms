@@ -12,16 +12,16 @@ trait HasHideableOptions
     {
         $options = $this->config('options') ?? [];
 
-        if (! collect($options)->contains(fn ($option) => is_array($option))) {
+        if (! collect($options)->contains(fn ($option): bool => is_array($option))) {
             return $options;
         }
 
         return collect($options)
-            ->map(fn ($option, $key) => array_filter([
+            ->map(fn ($option, $key): array => array_filter([
                 'key' => is_array($option) ? ($option['key'] ?? $key) : $key,
                 'value' => is_array($option) ? ($option['value'] ?? null) : $option,
                 'hidden' => is_array($option) && ($option['hidden'] ?? false) === true,
-            ], fn ($value, $key) => $key !== 'hidden' || $value, ARRAY_FILTER_USE_BOTH))
+            ], fn ($value, $key): bool => $key !== 'hidden' || $value, ARRAY_FILTER_USE_BOTH))
             ->values()
             ->all();
     }
@@ -29,8 +29,8 @@ trait HasHideableOptions
     private function hiddenOptionKeys(): array
     {
         return collect($this->config('options') ?? [])
-            ->filter(fn ($option) => is_array($option) && ($option['hidden'] ?? false) === true)
-            ->map(fn ($option, $key) => (string) ($option['key'] ?? $key))
+            ->filter(fn ($option): bool => is_array($option) && ($option['hidden'] ?? false) === true)
+            ->map(fn ($option, $key): string => (string) ($option['key'] ?? $key))
             ->values()
             ->all();
     }
@@ -40,7 +40,7 @@ trait HasHideableOptions
         $hidden = $this->hiddenOptionKeys();
 
         $data['options'] = collect($data['options'] ?? [])
-            ->reject(fn ($label, $key) => in_array((string) $key, $hidden, true))
+            ->reject(fn ($label, $key): bool => in_array((string) $key, $hidden, true))
             ->all();
 
         return $data;
@@ -52,8 +52,8 @@ trait HasHideableOptions
         $counts = $responses->counts();
 
         return collect($this->toField()->fieldtype()->preload()['options'])
-            ->reject(fn ($option) => in_array((string) $option['value'], $hidden, true) && ! $counts->get($option['value']))
-            ->map(fn ($option) => new ChartOption($option['value'], $option['label'], icon: $icon))
+            ->reject(fn ($option): bool => in_array((string) $option['value'], $hidden, true) && ! $counts->get($option['value']))
+            ->map(fn ($option): ChartOption => new ChartOption($option['value'], $option['label'], icon: $icon))
             ->values();
     }
 }

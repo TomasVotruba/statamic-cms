@@ -151,7 +151,7 @@ class FileCacher extends AbstractCacher
 
         $this
             ->getUrls($domain)
-            ->filter(fn ($value) => $value === $url || str_starts_with($value, $url.'?'))
+            ->filter(fn ($value): bool => $value === $url || str_starts_with($value, $url.'?'))
             ->each(function ($value, $key) use ($site, $domain) {
                 $this->writer->delete($this->getFilePath($domain.$value, $site));
                 $this->forgetUrl($key, $domain);
@@ -160,7 +160,7 @@ class FileCacher extends AbstractCacher
         $filePath = $this->getFilePath($domain.$url, $site);
 
         $this->getFiles($site)
-            ->filter(fn ($file, $path) => $path === $filePath || str_starts_with($file, $url.'_'))
+            ->filter(fn ($file, $path): bool => $path === $filePath || str_starts_with($file, $url.'_'))
             ->each(function ($file, $path) {
                 $this->writer->delete($path);
             });
@@ -199,7 +199,7 @@ class FileCacher extends AbstractCacher
         $paths = $this->config('path');
 
         if (! is_array($paths)) {
-            $paths = Site::all()->mapWithKeys(fn ($site) => [$site->handle() => $paths])->all();
+            $paths = Site::all()->mapWithKeys(fn ($site): array => [$site->handle() => $paths])->all();
         }
 
         return $paths;
@@ -372,12 +372,12 @@ EOT;
 
     public function getCsrfScript(): string
     {
-        return $this->script('statamic.csrf.js', fn () => $this->getCsrfTokenJs());
+        return $this->script('statamic.csrf.js', fn (): string => $this->getCsrfTokenJs());
     }
 
     public function getNocacheScript(): string
     {
-        return $this->script('statamic.nocache.js', fn () => $this->getNocacheJs());
+        return $this->script('statamic.nocache.js', fn (): string => $this->getNocacheJs());
     }
 
     private function script(string $route, Closure $js): string

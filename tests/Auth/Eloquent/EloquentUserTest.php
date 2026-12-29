@@ -491,7 +491,7 @@ class EloquentUserTest extends TestCase
             Base64UrlSafe::encodeUnpadded('key-a') => ['Passkey A', $modelA->getKey()],
             Base64UrlSafe::encodeUnpadded('key-b') => ['Passkey B', $modelB->getKey()],
         ], $passkeys
-            ->map(fn (Passkey $passkey) => [$passkey->name(), $passkey->model()->getKey()])
+            ->map(fn (Passkey $passkey): array => [$passkey->name(), $passkey->model()->getKey()])
             ->all()
         );
     }

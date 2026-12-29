@@ -56,7 +56,7 @@ class UserGroupsController extends CpController
         $page = max(1, (int) $request->page);
 
         $paginator = new LengthAwarePaginator(
-            $groups->forPage($page, $perPage)->map(fn ($group) => [
+            $groups->forPage($page, $perPage)->map(fn ($group): array => [
                 'id' => $group->handle(),
                 'title' => $group->title(),
                 'handle' => $group->handle(),

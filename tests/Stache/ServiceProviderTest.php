@@ -41,8 +41,8 @@ class ServiceProviderTest extends TestCase
         $store->index('id');
         $store->paths();
         $store->index('id');
-        $this->assertEquals(1, $hits->filter(fn ($key) => $key === $pathsCacheKey)->count());
-        $this->assertEquals(1, $hits->filter(fn ($key) => $key === $idIndexCacheKey)->count());
+        $this->assertEquals(1, $hits->filter(fn ($key): bool => $key === $pathsCacheKey)->count());
+        $this->assertEquals(1, $hits->filter(fn ($key): bool => $key === $idIndexCacheKey)->count());
 
         // Simulate the worker's daemon loop moving on to its next job. This is what
         // actually fires the `JobProcessing` listener registered by the Stache
@@ -52,8 +52,8 @@ class ServiceProviderTest extends TestCase
         // Both should be re-fetched from the cache store now that the job boundary has passed.
         $store->paths();
         $store->index('id');
-        $this->assertEquals(2, $hits->filter(fn ($key) => $key === $pathsCacheKey)->count());
-        $this->assertEquals(2, $hits->filter(fn ($key) => $key === $idIndexCacheKey)->count());
+        $this->assertEquals(2, $hits->filter(fn ($key): bool => $key === $pathsCacheKey)->count());
+        $this->assertEquals(2, $hits->filter(fn ($key): bool => $key === $idIndexCacheKey)->count());
     }
 
     #[Test]

@@ -50,7 +50,7 @@ class EntryRepository implements RepositoryContract
     {
         collect($handles)
             ->reject(fn ($collection) => Collection::find($collection))
-            ->each(fn ($collection) => throw new CollectionNotFoundException($collection));
+            ->each(fn ($collection): never => throw new CollectionNotFoundException($collection));
 
         return $this->query()->whereIn('collection', $handles)->get();
     }

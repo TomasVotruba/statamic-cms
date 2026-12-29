@@ -8,7 +8,7 @@ use Statamic\Fieldtypes\Replicator;
 $fieldtype = $context->fieldtype();
 
 $branches = collect($fieldtype->flattenedSetsConfig())
-    ->map(fn ($config, $set) => [
+    ->map(fn ($config, $set): array => [
         'condition' => "type == '$set'",
         'template' => $context->emit->isolate(fn ($e) => $context->generator->scaffoldFields($fieldtype->fields($set)->all())),
     ])

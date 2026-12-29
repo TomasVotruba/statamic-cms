@@ -6,7 +6,7 @@ $maxItems = $context->field->get('max_items');
 if ($maxItems === 1) {
     echo $context->emit->tag(
         'user:in',
-        fn () => "User belongs to the {{ {$context->variable}:title /}} group.",
+        fn (): string => "User belongs to the {{ {$context->variable}:title /}} group.",
         [
             ':group' => "{$context->variable}:handle",
         ]

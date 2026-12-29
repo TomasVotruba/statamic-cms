@@ -42,7 +42,7 @@ class FieldActionModalController extends CpController
     private function getFields($fieldItems)
     {
         return new Fields(
-            collect($fieldItems)->map(fn ($field, $handle) => compact('handle', 'field'))
+            collect($fieldItems)->map(fn ($field, $handle): array => compact('handle', 'field'))
         );
     }
 }

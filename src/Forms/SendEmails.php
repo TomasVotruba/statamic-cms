@@ -34,8 +34,8 @@ class SendEmails implements ShouldQueue
         $emailConfigs = $this->config ?? $this->submission->form()->connections()->get('email', []);
 
         $jobs = collect($emailConfigs)
-            ->filter(fn (array $config) => ConnectionLogic::passes($config, $submission))
-            ->map(fn (array $config) => new $class($submission, $this->site, EmailConnector::stringifyAddresses($config)))
+            ->filter(fn (array $config): bool => ConnectionLogic::passes($config, $submission))
+            ->map(fn (array $config): object => new $class($submission, $this->site, EmailConnector::stringifyAddresses($config)))
             ->values()
             ->all();
 
@@ -54,6 +54,6 @@ class SendEmails implements ShouldQueue
     protected function shouldDeleteTemporaryAttachments(): bool
     {
         return $this->submission->form()->blueprint()->fields()->all()
-            ->contains(fn (Field $field) => $field->type() === 'files' || ($field->type() === 'form_upload' && ! $field->fieldtype()->config('store')));
+            ->contains(fn (Field $field): bool => $field->type() === 'files' || ($field->type() === 'form_upload' && ! $field->fieldtype()->config('store')));
     }
 }

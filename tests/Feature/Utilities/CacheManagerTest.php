@@ -338,7 +338,7 @@ class CacheManagerTest extends TestCase
         $this->postJson(cp_route('utilities.cache.cache-static-page'), ['url' => $url])
             ->assertOk()
             ->assertJsonPath('url', $url)
-            ->assertJsonPath('message', fn ($message) => str_starts_with($message, 'Page cached in '));
+            ->assertJsonPath('message', fn ($message): bool => str_starts_with($message, 'Page cached in '));
 
         $this->getJson(cp_route('utilities.cache.static-pages', ['status' => 'uncached']))
             ->assertOk()
@@ -498,7 +498,7 @@ class CacheManagerTest extends TestCase
 
         $this->from($url)->post(cp_route('utilities.cache.clear-stache'))
             ->assertRedirect($url)
-            ->assertSessionHas('success', fn ($message) => str_starts_with($message, 'Stache cleared in '));
+            ->assertSessionHas('success', fn ($message): bool => str_starts_with($message, 'Stache cleared in '));
 
         Event::assertDispatched(StacheCleared::class);
         Event::assertNotDispatched(StacheWarmed::class);
@@ -513,7 +513,7 @@ class CacheManagerTest extends TestCase
 
         $this->from($url)->post(cp_route('utilities.cache.warm-stache'))
             ->assertRedirect($url)
-            ->assertSessionHas('success', fn ($message) => str_starts_with($message, 'Stache warmed in '));
+            ->assertSessionHas('success', fn ($message): bool => str_starts_with($message, 'Stache warmed in '));
 
         Event::assertDispatched(StacheWarmed::class);
         Event::assertNotDispatched(StacheCleared::class);
@@ -693,7 +693,7 @@ class CacheManagerTest extends TestCase
     #[Test]
     public function it_limits_preview_rows_but_reports_the_full_match_count()
     {
-        $this->cachePages(collect(range(1, 20))->map(fn ($page) => 'https://example.com/blog/'.$page)->all());
+        $this->cachePages(collect(range(1, 20))->map(fn ($page): string => 'https://example.com/blog/'.$page)->all());
 
         $this->postJson(cp_route('utilities.cache.preview-static-pages'), ['urls' => ['/blog/*']])
             ->assertOk()
@@ -714,7 +714,7 @@ class CacheManagerTest extends TestCase
         $this->postJson(cp_route('utilities.cache.invalidate-static-pages'), ['urls' => ['https://example.com/blog/one']])
             ->assertOk()
             ->assertJsonPath('count', 2)
-            ->assertJsonPath('message', fn ($message) => str_starts_with($message, 'Cleared 2 cached pages in '));
+            ->assertJsonPath('message', fn ($message): bool => str_starts_with($message, 'Cleared 2 cached pages in '));
 
         $this->assertSame(['/blog/one-more'], $cacher->getUrls('https://example.com')->values()->all());
         $this->assertSame(['/blog/one'], $cacher->getUrls('https://example.de')->values()->all());
@@ -848,7 +848,7 @@ class CacheManagerTest extends TestCase
 
         $this->from($url)->post(cp_route('utilities.cache.invalidate-static-pages'), ['urls' => ['/blog/*']])
             ->assertRedirect($url)
-            ->assertSessionHas('success', fn ($message) => str_starts_with($message, 'Cleared 1 cached page in '));
+            ->assertSessionHas('success', fn ($message): bool => str_starts_with($message, 'Cleared 1 cached page in '));
     }
 
     #[Test]
@@ -986,7 +986,7 @@ class CacheManagerTest extends TestCase
             ->assertRedirect(cp_route('utilities.cache'))
             ->assertSessionHas('success', 'Static cache warming queued.');
 
-        Queue::assertPushed(StaticWarmJob::class, fn ($job) => $job->request->getUri()->getPath() === '/about'
+        Queue::assertPushed(StaticWarmJob::class, fn ($job): bool => $job->request->getUri()->getPath() === '/about'
             && $job->connection === 'redis'
             && $job->queue === 'cache-warming'
         );
@@ -1007,7 +1007,7 @@ class CacheManagerTest extends TestCase
 
         $this->from(cp_route('utilities.cache'))->post(cp_route('utilities.cache.warm-static'))
             ->assertRedirect(cp_route('utilities.cache'))
-            ->assertSessionHas('success', fn ($message) => str_starts_with($message, 'Static cache warmed in '));
+            ->assertSessionHas('success', fn ($message): bool => str_starts_with($message, 'Static cache warmed in '));
     }
 
     #[Test]

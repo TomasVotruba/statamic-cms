@@ -1280,7 +1280,7 @@ class APITest extends TestCase
             'password_hash',
             'password_hash:is',
             'password_hash:regex',
-        ])->mapWithKeys(fn ($filter) => [$filter => [$filter]])->all();
+        ])->mapWithKeys(fn ($filter): array => [$filter => [$filter]])->all();
     }
 
     #[Test]

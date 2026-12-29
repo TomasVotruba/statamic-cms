@@ -306,7 +306,7 @@ class Fieldset implements ContainsQueryableValues
                 ->flatten(1)
                 ->pluck('fields')
                 ->flatten(1)
-                ->filter(fn ($field) => $field && $this->fieldImportsFieldset($field))
+                ->filter(fn ($field): bool => $field && $this->fieldImportsFieldset($field))
                 ->isNotEmpty();
         })->values();
 
@@ -317,7 +317,7 @@ class Fieldset implements ContainsQueryableValues
                     : Arr::get($fieldset->contents(), 'fields', []);
 
                 return collect($fields)
-                    ->filter(fn ($field) => $this->fieldImportsFieldset($field))
+                    ->filter(fn ($field): bool => $this->fieldImportsFieldset($field))
                     ->isNotEmpty();
             })
             ->values();
@@ -337,17 +337,17 @@ class Fieldset implements ContainsQueryableValues
 
         if (isset($field['field']['fields'])) {
             return collect($field['field']['fields'])
-                ->filter(fn ($field) => $this->fieldImportsFieldset($field))
+                ->filter(fn ($field): bool => $this->fieldImportsFieldset($field))
                 ->isNotEmpty();
         }
 
         if (isset($field['field']['sets'])) {
             return collect($field['field']['sets'])
-                ->filter(fn ($setGroup) => isset($setGroup['sets']))
+                ->filter(fn ($setGroup): bool => isset($setGroup['sets']))
                 ->filter(function ($setGroup) {
                     return collect($setGroup['sets'])->filter(function ($set) {
                         return collect($set['fields'])
-                            ->filter(fn ($field) => $this->fieldImportsFieldset($field))
+                            ->filter(fn ($field): bool => $this->fieldImportsFieldset($field))
                             ->isNotEmpty();
                     })->isNotEmpty();
                 })
@@ -501,7 +501,7 @@ class Fieldset implements ContainsQueryableValues
     {
         $groups = empty($this->contents['sections'])
             ? ['fields' => $this->contents['fields'] ?? []]
-            : collect($this->contents['sections'])->mapWithKeys(fn ($section, $index) => ["sections.{$index}.fields" => $section['fields'] ?? []])->all();
+            : collect($this->contents['sections'])->mapWithKeys(fn ($section, $index): array => ["sections.{$index}.fields" => $section['fields'] ?? []])->all();
 
         foreach ($groups as $path => $fields) {
             foreach ($fields as $index => $field) {

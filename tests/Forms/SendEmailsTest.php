@@ -44,7 +44,7 @@ class SendEmailsTest extends TestCase
         $this->sendEmails($form->makeSubmission());
 
         Mail::assertSent(Email::class, 2);
-        Mail::assertSent(Email::class, fn (Email $email) => Arr::except($email->getConfig(), 'id') === [
+        Mail::assertSent(Email::class, fn (Email $email): bool => Arr::except($email->getConfig(), 'id') === [
             'from' => 'first@sender.com',
             'to' => 'first@recipient.com',
             'foo' => 'bar',
@@ -52,7 +52,7 @@ class SendEmailsTest extends TestCase
             // the email class will handle that. we don't want to double parse.
             'unparsed' => '{{ test }}',
         ]);
-        Mail::assertSent(Email::class, fn (Email $email) => Arr::except($email->getConfig(), 'id') === [
+        Mail::assertSent(Email::class, fn (Email $email): bool => Arr::except($email->getConfig(), 'id') === [
             'from' => 'second@sender.com',
             'to' => 'second@recipient.com',
             'baz' => 'qux',
@@ -97,7 +97,7 @@ class SendEmailsTest extends TestCase
         $this->sendEmails($form->makeSubmission());
 
         Mail::assertSent(Email::class, 1);
-        Mail::assertSent(Email::class, fn (Email $email) => Arr::except($email->getConfig(), 'id') === [
+        Mail::assertSent(Email::class, fn (Email $email): bool => Arr::except($email->getConfig(), 'id') === [
             'from' => 'first@sender.com',
             'to' => 'first@recipient.com',
             'foo' => 'bar',
@@ -192,7 +192,7 @@ class SendEmailsTest extends TestCase
 
         $this->sendEmails($form->makeSubmission()->data(['email' => 'someone@example.com']));
 
-        Mail::assertSent(Email::class, fn (Email $email) => $email->getConfig() === [
+        Mail::assertSent(Email::class, fn (Email $email): bool => $email->getConfig() === [
             'id' => 'one',
             'to' => 'field:email, first@example.com',
             'cc' => 'cc@example.com',
@@ -248,7 +248,7 @@ class SendEmailsTest extends TestCase
         $this->sendEmails($form->makeSubmission());
 
         Mail::assertSent(Email::class, 2);
-        Mail::assertNotSent(Email::class, fn (Email $email) => $email->getConfig()['from'] === 'first@sender.com');
+        Mail::assertNotSent(Email::class, fn (Email $email): bool => $email->getConfig()['from'] === 'first@sender.com');
     }
 
     #[Test]
@@ -305,7 +305,7 @@ class SendEmailsTest extends TestCase
         ])->dispatch();
 
         Mail::assertSent(Email::class, 1);
-        Mail::assertSent(Email::class, fn (Email $email) => $email->getConfig()['to'] === 'override@recipient.com');
+        Mail::assertSent(Email::class, fn (Email $email): bool => $email->getConfig()['to'] === 'override@recipient.com');
     }
 
     #[Test]
@@ -328,7 +328,7 @@ class SendEmailsTest extends TestCase
         $this->sendEmails($submission);
 
         Mail::assertSent(Email::class, 1);
-        Mail::assertSent(Email::class, fn (Email $email) => $email->getConfig()['to'] === 'changed@recipient.com');
+        Mail::assertSent(Email::class, fn (Email $email): bool => $email->getConfig()['to'] === 'changed@recipient.com');
     }
 
     #[Test]
@@ -353,7 +353,7 @@ class SendEmailsTest extends TestCase
         ])->dispatch();
 
         Mail::assertSent(Email::class, 1);
-        Mail::assertSent(Email::class, fn (Email $email) => $email->getConfig()['to'] === 'override@recipient.com');
+        Mail::assertSent(Email::class, fn (Email $email): bool => $email->getConfig()['to'] === 'override@recipient.com');
     }
 
     #[Test]

@@ -33,7 +33,7 @@ class FilesFieldtypeController extends CpController
             return null;
         }
 
-        $normalize = fn ($extensions) => array_map(fn ($extension) => trim(strtolower($extension)), array_filter(Arr::wrap($extensions), 'is_string'));
+        $normalize = fn ($extensions): array => array_map(fn ($extension): string => trim(strtolower($extension)), array_filter(Arr::wrap($extensions), 'is_string'));
 
         return array_values(array_intersect($normalize($requested), $normalize(AllowedFile::defaultExtensions())));
     }

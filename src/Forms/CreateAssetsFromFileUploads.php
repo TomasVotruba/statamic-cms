@@ -69,7 +69,7 @@ class CreateAssetsFromFileUploads
 
         $assets = Collection::wrap($value)
             ->filter()
-            ->map(fn (string $path) => $this->uploadAsset($field, $path))
+            ->map(fn (string $path): ?AssetContract => $this->uploadAsset($field, $path))
             ->filter()
             ->values();
 

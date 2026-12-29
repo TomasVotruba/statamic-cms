@@ -35,7 +35,7 @@ class Collection extends Widget
         $blueprints = $collection
             ->entryBlueprints()
             ->reject->hidden()
-            ->map(fn ($blueprint) => [
+            ->map(fn ($blueprint): array => [
                 'handle' => $blueprint->handle(),
                 'title' => __($blueprint->title()),
             ])->values();
@@ -67,7 +67,7 @@ class Collection extends Widget
             'initialPerPage' => $this->config('limit', 5),
             'canCreate' => User::current()->can('create', [EntryContract::class, $collection]) && $collection->hasVisibleEntryBlueprint(),
             'createLabel' => $collection->createLabel(),
-            'blueprints' => $blueprints->map(fn ($blueprint) => [
+            'blueprints' => $blueprints->map(fn ($blueprint): array => [
                 ...$blueprint,
                 'createEntryUrl' => cp_route('collections.entries.create', [$collection->handle(), Site::selected(), 'blueprint' => $blueprint['handle']]),
             ])->all(),

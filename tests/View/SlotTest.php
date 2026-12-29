@@ -14,7 +14,7 @@ class SlotTest extends TestCase
 
     public function test_it_renders_with_data_params_and_props()
     {
-        $slot = new Slot(fn ($data) => implode(',', array_filter([
+        $slot = new Slot(fn ($data): string => implode(',', array_filter([
             $data['outer'] ?? null,
             $data['params']['title'] ?? null,
             $data['n'] ?? null,
@@ -28,7 +28,7 @@ class SlotTest extends TestCase
 
     public function test_a_closure_slot_serializes_as_rendered_content()
     {
-        $slot = new Slot(fn ($data) => 'rendered:'.($data['outer'] ?? ''), ['outer' => 'O']);
+        $slot = new Slot(fn ($data): string => 'rendered:'.($data['outer'] ?? ''), ['outer' => 'O']);
 
         $revived = unserialize(serialize($slot));
 
@@ -38,7 +38,7 @@ class SlotTest extends TestCase
 
     public function test_a_revived_closure_slot_rejects_props()
     {
-        $slot = (new Slot(fn ($data) => 'x', []))->named('row');
+        $slot = (new Slot(fn ($data): string => 'x', []))->named('row');
 
         $revived = unserialize(serialize($slot));
 
@@ -80,7 +80,7 @@ class SlotTest extends TestCase
 
     public function test_component_scope_variables_are_resolved_when_cached()
     {
-        $slot = Slot::forBlade('{{ $label }}', ['label' => new InvokableComponentVariable(fn () => 'V')]);
+        $slot = Slot::forBlade('{{ $label }}', ['label' => new InvokableComponentVariable(fn (): string => 'V')]);
 
         $revived = unserialize(serialize($slot));
 
@@ -100,7 +100,7 @@ class SlotTest extends TestCase
 
     public function test_a_slot_with_unserializable_scope_throws_when_cached()
     {
-        $slot = Slot::forBlade('{{ $outer ?? "?" }}', ['outer' => 'O', 'bad' => fn () => null])
+        $slot = Slot::forBlade('{{ $outer ?? "?" }}', ['outer' => 'O', 'bad' => fn (): null => null])
             ->named('row');
 
         $this->expectException(RuntimeException::class);

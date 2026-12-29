@@ -1646,7 +1646,7 @@ class NavPreferencesTest extends TestCase
         $this->assertEquals([
             'Dashboard' => 'http://localhost/cp/dashboard',
             'Pages' => 'http://localhost/cp/collections/pages',
-        ], $nav->get('Top Level')->mapWithKeys(fn ($i) => [$i->display() => $i->url()])->all());
+        ], $nav->get('Top Level')->mapWithKeys(fn ($i): array => [$i->display() => $i->url()])->all());
 
         // Assert tools items (untouched because `@inherit`)
         $this->assertEquals([
@@ -1655,14 +1655,14 @@ class NavPreferencesTest extends TestCase
             'Addons' => 'http://localhost/cp/addons',
             'Utilities' => 'http://localhost/cp/utilities',
             'GraphQL' => 'http://localhost/cp/graphql',
-        ], $nav->get('Tools')->mapWithKeys(fn ($i) => [$i->display() => $i->url()])->all());
+        ], $nav->get('Tools')->mapWithKeys(fn ($i): array => [$i->display() => $i->url()])->all());
 
         // Assert users item order (but each item is untouched because `@inherit`)
         $this->assertEquals([
             'Permissions' => 'http://localhost/cp/roles',
             'Groups' => 'http://localhost/cp/user-groups',
             'Users' => 'http://localhost/cp/users',
-        ], $nav->get('Users')->mapWithKeys(fn ($i) => [$i->display() => $i->url()])->all());
+        ], $nav->get('Users')->mapWithKeys(fn ($i): array => [$i->display() => $i->url()])->all());
 
         // Assert item modifications in renamed 'Site' section
         $this->assertEquals([
@@ -1673,12 +1673,12 @@ class NavPreferencesTest extends TestCase
             'Blueprints' => 'http://localhost/cp/fields/blueprints',
             'Flickr' => 'https://flickr.com',
             'Fieldsets' => 'http://localhost/cp/fields/fieldsets?modified',
-        ], $nav->get('Site')->mapWithKeys(fn ($i) => [$i->display() => $i->url()])->all());
+        ], $nav->get('Site')->mapWithKeys(fn ($i): array => [$i->display() => $i->url()])->all());
 
         // The `Fields` section was not explicitly defined in config, but `Blueprints` should be gone due to `@move`
         $this->assertEquals([
             'Fieldsets' => 'http://localhost/cp/fields/fieldsets',
-        ], $nav->get('Fields')->mapWithKeys(fn ($i) => [$i->display() => $i->url()])->all());
+        ], $nav->get('Fields')->mapWithKeys(fn ($i): array => [$i->display() => $i->url()])->all());
     }
 
     #[Test]

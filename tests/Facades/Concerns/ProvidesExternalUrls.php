@@ -148,8 +148,8 @@ trait ProvidesExternalUrls
         };
 
         return [
-            ...collect(static::internalUrls())->mapWithKeys(fn ($url) => [$keyFn($url) => [$url, false]])->all(),
-            ...collect(static::externalUrls())->mapWithKeys(fn ($url) => [$keyFn($url) => [$url, true]])->all(),
+            ...collect(static::internalUrls())->mapWithKeys(fn ($url): array => [$keyFn($url) => [$url, false]])->all(),
+            ...collect(static::externalUrls())->mapWithKeys(fn ($url): array => [$keyFn($url) => [$url, true]])->all(),
         ];
     }
 }

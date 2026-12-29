@@ -111,8 +111,8 @@ class FileTest extends TestCase
     {
         return [
             'yaml' => ['yaml', fn ($arr, $value, $label) => YAML::dump($arr)],
-            'json' => ['json', fn ($arr, $value, $label) => json_encode($arr)],
-            'csv' => ['csv', fn ($arr, $value, $label) => "{$value},{$label},emoji".PHP_EOL.implode(PHP_EOL, array_map(fn ($item) => implode(',', $item), $arr))],
+            'json' => ['json', fn ($arr, $value, $label): string|false => json_encode($arr)],
+            'csv' => ['csv', fn ($arr, $value, $label): string => "{$value},{$label},emoji".PHP_EOL.implode(PHP_EOL, array_map(fn ($item): string => implode(',', $item), $arr))],
         ];
     }
 

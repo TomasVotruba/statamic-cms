@@ -28,7 +28,7 @@ class UpdateAddonSettingsTest extends TestCase
         Facades\Addon::shouldReceive('all')->andReturn(collect([$this->addon]));
         Facades\Addon::shouldReceive('get')->with('vendor/test-addon')->andReturn($this->addon);
 
-        $this->app->bind('statamic.addons.test-addon.settings_blueprint', fn () => [
+        $this->app->bind('statamic.addons.test-addon.settings_blueprint', fn (): array => [
             'tabs' => [
                 'main' => [
                     'sections' => [

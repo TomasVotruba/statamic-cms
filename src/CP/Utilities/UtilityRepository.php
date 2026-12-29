@@ -67,7 +67,7 @@ class UtilityRepository
 
     public function findBySlug($slug)
     {
-        return $this->all()->first(fn ($utility) => $utility->slug() === $slug);
+        return $this->all()->first(fn ($utility): bool => $utility->slug() === $slug);
     }
 
     public function routes()

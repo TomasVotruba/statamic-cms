@@ -124,7 +124,7 @@ class WebAuthn
     private function getPasskey(User $user, PublicKeyCredential $credential): Passkey
     {
         $passkey = $user->passkeys()->first(
-            fn (Passkey $passkey) => $passkey->credential()->publicKeyCredentialId === $credential->rawId
+            fn (Passkey $passkey): bool => $passkey->credential()->publicKeyCredentialId === $credential->rawId
         );
 
         if (! $passkey) {

@@ -24,7 +24,7 @@ class FormFieldsetPreviewsController extends CpController
         }
 
         $previews = collect($fieldset->fields()->all())
-            ->mapWithKeys(fn (Field $field) => [$field->handle() => $this->fieldPreview($field->config())])
+            ->mapWithKeys(fn (Field $field): array => [$field->handle() => $this->fieldPreview($field->config())])
             ->all();
 
         return ['previews' => $previews];

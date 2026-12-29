@@ -102,7 +102,7 @@ class TwoFactorEnableFormTest extends TestCase
 
         $this->assertNotNull($user->fresh()->two_factor_secret);
 
-        Event::assertDispatched(TwoFactorAuthenticationEnabled::class, fn ($event) => $event->user->id === $user->id);
+        Event::assertDispatched(TwoFactorAuthenticationEnabled::class, fn ($event): bool => $event->user->id === $user->id);
     }
 
     #[Test]

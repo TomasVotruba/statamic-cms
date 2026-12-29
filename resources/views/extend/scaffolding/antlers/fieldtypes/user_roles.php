@@ -6,7 +6,7 @@ $maxItems = $context->field->get('max_items');
 if ($maxItems === 1) {
     echo $context->emit->tag(
         'user:is',
-        fn () => "User has the {{ {$context->variable}:title /}} role.",
+        fn (): string => "User has the {{ {$context->variable}:title /}} role.",
         [
             ':role' => "{$context->variable}:handle",
         ]

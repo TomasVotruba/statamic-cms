@@ -74,7 +74,7 @@ trait RestoresTestbenchSkeleton
         $purge = Config::loadFromYaml(__DIR__.'/..')->getPurgeAttributes();
 
         $expand = fn ($paths) => (new Collection($paths))
-            ->map(fn ($path) => default_skeleton_path().'/'.$path)
+            ->map(fn ($path): string => default_skeleton_path().'/'.$path)
             ->flatMap(fn ($path) => str_contains($path, '*') ? $files->glob($path) : [$path]);
 
         foreach ($expand($purge['files']) as $file) {
@@ -95,7 +95,7 @@ trait RestoresTestbenchSkeleton
         $added = array_diff_key($this->scanTestbenchSkeleton(), self::$skeletonSnapshot);
 
         // Deepest first, so directories are empty by the time we get to them.
-        uksort($added, fn ($a, $b) => substr_count($b, '/') <=> substr_count($a, '/'));
+        uksort($added, fn ($a, $b): int => substr_count($b, '/') <=> substr_count($a, '/'));
 
         foreach ($added as $path => $ignored) {
             $absolute = self::$skeletonPath.'/'.$path;

@@ -306,7 +306,7 @@ class StaticWarmTest extends TestCase
             ->expectsOutputToContain('Adding 2 requests')
             ->assertExitCode(0);
 
-        Queue::assertPushed(StaticWarmJob::class, fn ($job) => $job->connection === $expectedJobConnection && $job->queue === $expectedJobQueue);
+        Queue::assertPushed(StaticWarmJob::class, fn ($job): bool => $job->connection === $expectedJobConnection && $job->queue === $expectedJobQueue);
     }
 
     public static function queueConnectionsProvider()
@@ -527,7 +527,7 @@ class StaticWarmTest extends TestCase
         $handlerStack = HandlerStack::create(new MockHandler($responses));
         $handlerStack->push(Middleware::history($history));
 
-        $this->app->bind(Client::class, fn ($app, $parameters) => new Client([
+        $this->app->bind(Client::class, fn ($app, $parameters): Client => new Client([
             ...$parameters['config'],
             'handler' => $handlerStack,
         ]));

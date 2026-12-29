@@ -1086,7 +1086,7 @@ class DefaultInvalidatorTest extends TestCase
 
         if ($method === 'refresh') {
             Queue::assertPushed(StaticWarmJob::class, 1);
-            Queue::assertPushed(StaticWarmJob::class, fn ($job) => $job->request->getUri()->getPath() === $path);
+            Queue::assertPushed(StaticWarmJob::class, fn ($job): bool => $job->request->getUri()->getPath() === $path);
         } else {
             $this->assertFalse($cacher->hasCachedPage($request));
             Queue::assertNothingPushed();

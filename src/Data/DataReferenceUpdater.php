@@ -148,11 +148,11 @@ abstract class DataReferenceUpdater
     protected function fieldsWithReferenceUpdates($fields)
     {
         $handles = Blink::once('fieldtypes-with-reference-updates', fn () => app('statamic.fieldtypes')
-            ->filter(fn ($class) => in_array(UpdatesReferences::class, class_uses_recursive($class)))
+            ->filter(fn ($class): bool => in_array(UpdatesReferences::class, class_uses_recursive($class)))
             ->keys()->all()
         );
 
-        return $fields->filter(fn ($field) => in_array($field->type(), $handles));
+        return $fields->filter(fn ($field): bool => in_array($field->type(), $handles));
     }
 
     /**

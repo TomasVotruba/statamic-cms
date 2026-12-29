@@ -113,7 +113,7 @@ class FormRepository implements Contract
                     Str::snake($config['display']) => [
                         'display' => $config['display'],
                         'fields' => collect($config['fields'])
-                            ->filter(fn ($field, $index) => ! in_array($field['handle'] ?? $index, $reserved))
+                            ->filter(fn ($field, $index): bool => ! in_array($field['handle'] ?? $index, $reserved))
                             ->all(),
                     ],
                 ];
@@ -124,10 +124,10 @@ class FormRepository implements Contract
     public function extraConfigPositionsFor($handle)
     {
         return $this->configsFor($handle)
-            ->flatMap(fn ($config) => [
+            ->flatMap(fn ($config): array => [
                 Str::snake($config['display']) => Arr::only($config, ['beforeSection', 'afterSection']),
             ])
-            ->filter(fn ($position) => $position['beforeSection'] || $position['afterSection'])
+            ->filter(fn ($position): bool => $position['beforeSection'] || $position['afterSection'])
             ->all();
     }
 
@@ -167,7 +167,7 @@ class FormRepository implements Contract
 
     public function getSubmissionRedirect(SubmissionContract $submission)
     {
-        $callback = $this->redirects[$submission->form()->handle()] ?? fn () => null;
+        $callback = $this->redirects[$submission->form()->handle()] ?? fn (): null => null;
 
         return $callback($submission);
     }

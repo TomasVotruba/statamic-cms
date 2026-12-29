@@ -48,7 +48,7 @@ class StaticWarmJob implements ShouldBeUnique, ShouldQueue
                 })
                 // When query strings are ignored, a page is cached under the same URL
                 // as the one that has just been warmed, so there's nothing left to warm.
-                ->reject(fn (string $uri) => $cacher->getUrl(HttpRequest::create($uri)) === $cachedAs)
+                ->reject(fn (string $uri): bool => $cacher->getUrl(HttpRequest::create($uri)) === $cachedAs)
                 ->each(fn (string $uri) => static::dispatch(
                     new Request('GET', $uri, $this->request->getHeaders()),
                     $this->clientConfig

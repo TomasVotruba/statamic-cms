@@ -33,7 +33,7 @@ class LicensingController extends CpController
                 'version' => $statamic->version(),
                 'invalidReason' => $statamic->invalidReason(),
             ],
-            'addons' => $addons->map(fn ($addon) => [
+            'addons' => $addons->map(fn ($addon): array => [
                 'name' => $addon->name(),
                 'valid' => $addon->valid(),
                 'version' => $addon->version(),
@@ -41,7 +41,7 @@ class LicensingController extends CpController
                 'invalidReason' => $addon->invalidReason(),
                 'marketplaceUrl' => $addon->addon()->marketplaceUrl(),
             ])->values(),
-            'unlistedAddons' => $licenses->addons()->reject->existsOnMarketplace()->map(fn ($addon) => [
+            'unlistedAddons' => $licenses->addons()->reject->existsOnMarketplace()->map(fn ($addon): array => [
                 'name' => $addon->name(),
                 'version' => $addon->version(),
             ])->values(),

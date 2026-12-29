@@ -113,7 +113,7 @@ class WebhookConnectorTest extends TestCase
 
         (new SendWebhook($submission, Site::default(), ['url' => $url]))->handle();
 
-        Http::assertSent(fn (Request $request) => $request->url() === $url
+        Http::assertSent(fn (Request $request): bool => $request->url() === $url
             && $request->method() === 'POST'
             && $request->isJson()
             && $request['form'] === 'test'
@@ -160,7 +160,7 @@ class WebhookConnectorTest extends TestCase
         }
 
         Http::assertSentCount(1);
-        Http::assertNotSent(fn (Request $request) => str_contains($request->url(), '169.254.169.254'));
+        Http::assertNotSent(fn (Request $request): bool => str_contains($request->url(), '169.254.169.254'));
     }
 
     #[Test]

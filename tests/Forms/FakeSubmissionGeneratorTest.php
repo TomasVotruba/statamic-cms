@@ -291,7 +291,7 @@ class FakeSubmissionGeneratorTest extends TestCase
             ]],
         ]);
 
-        $values = collect(range(1, 30))->map(fn () => (new FakeSubmissionGenerator)->generate($form));
+        $values = collect(range(1, 30))->map(fn (): array => (new FakeSubmissionGenerator)->generate($form));
 
         $this->assertSame(['newsletter'], $values->pluck('source')->unique()->values()->all());
         $this->assertNotSame(['Hello'], $values->pluck('subject')->unique()->values()->all());

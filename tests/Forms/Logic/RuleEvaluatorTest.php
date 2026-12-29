@@ -16,7 +16,7 @@ class RuleEvaluatorTest extends TestCase
             'field' => $field,
             'operator' => $operator,
             'value' => $value,
-        ], fn ($value) => $value !== null);
+        ], fn ($value): bool => $value !== null);
     }
 
     #[Test]

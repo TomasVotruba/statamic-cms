@@ -150,7 +150,7 @@ class UpdateCollectionTreeTest extends TestCase
 
         $built = collect();
 
-        $this->app->bind(UrlBuilderContract::class, fn () => new class($built) extends UrlBuilder
+        $this->app->bind(UrlBuilderContract::class, fn (): object => new class($built) extends UrlBuilder
         {
             public function __construct(private $built)
             {

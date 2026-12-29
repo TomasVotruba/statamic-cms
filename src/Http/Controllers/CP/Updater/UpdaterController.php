@@ -35,7 +35,7 @@ class UpdaterController extends CpController
                 'availableUpdatesCount' => $changelog->availableUpdatesCount(),
                 'security' => $changelog->hasSecurityUpdate(),
             ],
-            'addons' => $addons->filter->existsOnMarketplace()->map(fn ($addon) => [
+            'addons' => $addons->filter->existsOnMarketplace()->map(fn ($addon): array => [
                 'name' => $addon->name(),
                 'slug' => $addon->slug(),
                 'version' => $addon->version(),

@@ -1148,14 +1148,14 @@ class FieldsetTest extends TestCase
     public static function nestedImportProvider()
     {
         return [
-            'grid' => [fn ($field) => ['handle' => 'rows', 'field' => ['type' => 'grid', 'fields' => [$field]]]],
-            'replicator' => [fn ($field) => ['handle' => 'blocks', 'field' => ['type' => 'replicator', 'sets' => [
+            'grid' => [fn ($field): array => ['handle' => 'rows', 'field' => ['type' => 'grid', 'fields' => [$field]]]],
+            'replicator' => [fn ($field): array => ['handle' => 'blocks', 'field' => ['type' => 'replicator', 'sets' => [
                 'main' => ['sets' => ['block' => ['fields' => [$field]]]],
             ]]]],
-            'replicator with ungrouped sets' => [fn ($field) => ['handle' => 'blocks', 'field' => ['type' => 'replicator', 'sets' => [
+            'replicator with ungrouped sets' => [fn ($field): array => ['handle' => 'blocks', 'field' => ['type' => 'replicator', 'sets' => [
                 'block' => ['fields' => [$field]],
             ]]]],
-            'replicator inside grid' => [fn ($field) => ['handle' => 'rows', 'field' => ['type' => 'grid', 'fields' => [
+            'replicator inside grid' => [fn ($field): array => ['handle' => 'rows', 'field' => ['type' => 'grid', 'fields' => [
                 ['handle' => 'blocks', 'field' => ['type' => 'replicator', 'sets' => [
                     'main' => ['sets' => ['block' => ['fields' => [$field]]]],
                 ]]],

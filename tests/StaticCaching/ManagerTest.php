@@ -146,7 +146,7 @@ class ManagerTest extends TestCase
             ['path' => $path, 'base_url' => 'http://example.com', 'lock_hold_length' => 0, 'locale' => 'en'],
         );
 
-        StaticCache::extend('test', fn () => $cacher);
+        StaticCache::extend('test', fn (): FileCacher => $cacher);
 
         $writer->concurrentRequest = function () use ($cacher, $url, $sessionClass, &$regionKey) {
             $session = new $sessionClass($url);

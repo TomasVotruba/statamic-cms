@@ -282,7 +282,7 @@ trait UserContractTests
 
             public function augment($values)
             {
-                return collect($values)->map(fn ($value) => 'augmented '.$value)->all();
+                return collect($values)->map(fn ($value): string => 'augmented '.$value)->all();
             }
         };
         $relationshipFieldtype::register();

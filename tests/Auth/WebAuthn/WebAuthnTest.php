@@ -238,7 +238,7 @@ class WebAuthnTest extends TestCase
         $this->mockAssertionValidator
             ->shouldReceive('check')
             ->once()
-            ->withArgs(fn ($credential, $response, $options) => $options->challenge === $challenge)
+            ->withArgs(fn ($credential, $response, $options): bool => $options->challenge === $challenge)
             ->andReturn($updatedCredentialSource);
 
         $result = $this->webauthn->validateAssertion($mockUser, $credentials);

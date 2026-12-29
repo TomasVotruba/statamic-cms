@@ -55,7 +55,7 @@ class TermRepository implements RepositoryContract
 
         collect($handles)
             ->reject(fn ($taxonomy) => Taxonomy::find($taxonomy))
-            ->each(fn ($taxonomy) => throw new TaxonomyNotFoundException($taxonomy));
+            ->each(fn ($taxonomy): never => throw new TaxonomyNotFoundException($taxonomy));
 
         return $this->query()->whereIn('taxonomy', $handles)->get();
     }

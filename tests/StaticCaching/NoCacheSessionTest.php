@@ -56,7 +56,7 @@ class NoCacheSessionTest extends TestCase
         $region = $session->pushRegion('', [
             'foo' => 'bar',
             '__env' => 'env value',
-            '__blaze' => fn () => 'a closure',
+            '__blaze' => fn (): string => 'a closure',
         ], '');
 
         $this->assertEquals([
@@ -72,7 +72,7 @@ class NoCacheSessionTest extends TestCase
         $previous = ini_set('zend.exception_ignore_args', '0');
 
         try {
-            $exception = (fn (\Closure $callback) => new \Exception('Not found'))(fn () => null);
+            $exception = (fn (\Closure $callback): \Exception => new \Exception('Not found'))(fn (): null => null);
         } finally {
             ini_set('zend.exception_ignore_args', $previous);
         }
@@ -173,7 +173,7 @@ class NoCacheSessionTest extends TestCase
 
         // When pushing regions, they will get written too...
         Cache::shouldReceive('forever')
-            ->withArgs(fn ($arg) => str_starts_with($arg, 'nocache::region.'))
+            ->withArgs(fn ($arg): bool => str_starts_with($arg, 'nocache::region.'))
             ->twice();
 
         tap(new Session('/'), function ($session) {

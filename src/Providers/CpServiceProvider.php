@@ -106,7 +106,7 @@ class CpServiceProvider extends ServiceProvider
     {
         // Converts <ui-component /> to <ui-component></ui-component>
         Blade::prepareStringsForCompilationUsing(fn ($template) => str_contains($template, '<ui-')
-            ? preg_replace_callback('/<(ui-[a-zA-Z0-9_-]+)([^>]*)\/>/', fn ($match) => "<{$match[1]}{$match[2]}></{$match[1]}>", $template)
+            ? preg_replace_callback('/<(ui-[a-zA-Z0-9_-]+)([^>]*)\/>/', fn ($match): string => "<{$match[1]}{$match[2]}></{$match[1]}>", $template)
             : $template);
     }
 }

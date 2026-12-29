@@ -30,8 +30,8 @@ class ResponseStatusTracker
 
         Response::macro('setStaticCacheResponseStatus', fn ($status) => $tracker->set($this, $status));
 
-        Response::macro('staticCacheResponseStatus', fn () => $tracker->get($this));
+        Response::macro('staticCacheResponseStatus', fn (): ResponseStatus => $tracker->get($this));
 
-        Response::macro('wasStaticallyCached', fn () => $this->staticCacheResponseStatus() === ResponseStatus::HIT);
+        Response::macro('wasStaticallyCached', fn (): bool => $this->staticCacheResponseStatus() === ResponseStatus::HIT);
     }
 }

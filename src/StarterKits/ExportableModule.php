@@ -137,7 +137,7 @@ class ExportableModule extends Module
     {
         $installedDependencies = collect(json_decode($this->files->get(ComposerJson::path()), true))
             ->only(['require', 'require-dev'])
-            ->map(fn ($dependencies) => array_keys($dependencies))
+            ->map(fn ($dependencies): array => array_keys($dependencies))
             ->flatten();
 
         $this

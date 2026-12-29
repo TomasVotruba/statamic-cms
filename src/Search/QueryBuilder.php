@@ -59,7 +59,7 @@ abstract class QueryBuilder extends BaseQueryBuilder
     {
         if (! $this->withData) {
             return $this->collect($results)
-                ->map(fn ($result) => new PlainResult($result))
+                ->map(fn ($result): PlainResult => new PlainResult($result))
                 ->each(fn (Result $result, $i) => $result->setIndex($this->index)->setScore($results[$i]['search_score'] ?? null));
         }
 

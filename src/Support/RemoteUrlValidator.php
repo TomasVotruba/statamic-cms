@@ -12,7 +12,7 @@ class RemoteUrlValidator
 
     public function __construct(?callable $resolver = null)
     {
-        $this->resolver = $resolver ?? fn ($host) => dns_get_record($host, DNS_A + DNS_AAAA) ?: [];
+        $this->resolver = $resolver ?? fn ($host): array => dns_get_record($host, DNS_A + DNS_AAAA) ?: [];
     }
 
     /**

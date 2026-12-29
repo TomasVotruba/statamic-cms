@@ -190,7 +190,7 @@ class LoginTest extends TestCase
 
         $this->assertGuest();
 
-        Event::assertDispatched(TwoFactorAuthenticationChallenged::class, fn ($event) => $event->user->id === $user->id);
+        Event::assertDispatched(TwoFactorAuthenticationChallenged::class, fn ($event): bool => $event->user->id === $user->id);
     }
 
     #[Test]

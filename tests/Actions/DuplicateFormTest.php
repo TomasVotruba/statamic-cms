@@ -106,7 +106,7 @@ class DuplicateFormTest extends TestCase
 
     private function formData()
     {
-        return Form::all()->mapWithKeys(fn ($form) => [$form->handle() => [
+        return Form::all()->mapWithKeys(fn ($form): array => [$form->handle() => [
             'title' => $form->title(),
             'honeypot' => $form->honeypot(),
             'fields' => $form->formFields()->contents(),

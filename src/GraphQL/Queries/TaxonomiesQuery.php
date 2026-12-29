@@ -23,6 +23,6 @@ class TaxonomiesQuery extends Query
     {
         $allowed = ResourceAuthorizer::allowedSubResources('graphql', 'taxonomies');
 
-        return Taxonomy::all()->filter(fn ($taxonomy) => in_array($taxonomy->handle(), $allowed));
+        return Taxonomy::all()->filter(fn ($taxonomy): bool => in_array($taxonomy->handle(), $allowed));
     }
 }

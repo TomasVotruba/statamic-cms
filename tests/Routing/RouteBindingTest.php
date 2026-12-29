@@ -924,6 +924,6 @@ class RouteBindingTest extends TestCase
             'site',
             'revision',
             'form',
-        ])->mapWithKeys(fn ($key) => [$key => [$key]])->all();
+        ])->mapWithKeys(fn ($key): array => [$key => [$key]])->all();
     }
 }

@@ -10,7 +10,7 @@ class PreviewSubmission
     public function values(FormContract $form): array
     {
         return $form->blueprint()->fields()->all()
-            ->mapWithKeys(fn (Field $field) => [$field->handle() => $field->fieldtype()->previewValue()])
+            ->mapWithKeys(fn (Field $field): array => [$field->handle() => $field->fieldtype()->previewValue()])
             ->all();
     }
 }

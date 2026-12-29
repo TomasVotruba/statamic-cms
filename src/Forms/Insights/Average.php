@@ -20,6 +20,6 @@ class Average extends Insight
             'average' => number_format($responses->numeric()?->average() ?? 0, max((int) $this->config('precision'), 1)),
             'prefix' => $this->config('prefix'),
             'suffix' => $this->config('suffix'),
-        ], fn ($value) => $value !== null);
+        ], fn ($value): bool => $value !== null);
     }
 }

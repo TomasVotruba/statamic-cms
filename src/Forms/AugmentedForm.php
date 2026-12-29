@@ -23,17 +23,17 @@ class AugmentedForm extends AbstractAugmented
     public function sections(): array
     {
         return $this->data->sections()
-            ->map(fn (Section $section) => $this->sectionToArray($section))
+            ->map(fn (Section $section): array => $this->sectionToArray($section))
             ->all();
     }
 
     public function pages(): array
     {
-        return $this->data->pages()->map(fn (Tab $page) => [
+        return $this->data->pages()->map(fn (Tab $page): array => [
             'id' => $page->handle(),
             'display' => $page->display(),
             'instructions' => $page->instructions(),
-            'sections' => $page->expandedSections()->map(fn (Section $section) => $this->sectionToArray($section))->all(),
+            'sections' => $page->expandedSections()->map(fn (Section $section): array => $this->sectionToArray($section))->all(),
         ])->all();
     }
 

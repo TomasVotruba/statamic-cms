@@ -41,7 +41,7 @@ class CacheController extends CpController
                 ? app(CachedPages::class)->coverage()
                 : null),
             'images' => Inertia::defer(fn () => $this->getImageCacheStats()),
-            'cacheSites' => Site::all()->map(fn ($site) => ['value' => $site->handle(), 'label' => $site->name()])->values(),
+            'cacheSites' => Site::all()->map(fn ($site): array => ['value' => $site->handle(), 'label' => $site->name()])->values(),
             'staticPagesUrl' => cp_route('utilities.cache.static-pages'),
             'cacheStaticPageUrl' => cp_route('utilities.cache.cache-static-page'),
             'previewStaticPagesUrl' => cp_route('utilities.cache.preview-static-pages'),
@@ -269,7 +269,7 @@ class CacheController extends CpController
             Column::make('domain')->label(__('Domain'))->visible(false)->defaultVisibility(false),
             Column::make('actions')->label(__('Actions'))->sortable(false),
         ]))
-            ->reject(fn ($column) => $uncached && $column->field() === 'generated_at')
+            ->reject(fn ($column): bool => $uncached && $column->field() === 'generated_at')
             ->values()
             ->map(fn ($column, $index) => $column->defaultOrder($index))
             ->setPreferred($request->filled('columns')
@@ -309,7 +309,7 @@ class CacheController extends CpController
             $request->merge([
                 'urls' => collect($urls)
                     ->map(fn ($url) => is_string($url) ? trim($url) : $url)
-                    ->reject(fn ($url) => $url === '' || $url === null)
+                    ->reject(fn ($url): bool => $url === '' || $url === null)
                     ->values()->all(),
             ]);
         }
@@ -509,7 +509,7 @@ class CacheController extends CpController
         $started = microtime(true);
         $handles = $this->imageCacheSelections($request, 'container', 'containers', AssetContainer::all()->map->handle()->all());
         $containers = collect($handles)->map(fn ($handle) => AssetContainer::find($handle));
-        $results = $containers->map(fn ($container) => $cachedImages->clear($container));
+        $results = $containers->map(fn ($container): array => $cachedImages->clear($container));
         $result = ['count' => $results->sum('count'), 'size' => $results->sum('size')];
         $source = $containers->count() === 1
             ? $containers->first()->title()
@@ -530,7 +530,7 @@ class CacheController extends CpController
         $container = $this->imageCacheContainer($request);
         $ids = $this->imageCacheSelections($request, 'asset', 'assets', $cachedImages->assets($container)->pluck('id')->all());
         $assets = collect($ids)->map(fn ($id) => $container->makeAsset(Str::after($id, $container->id().'::')));
-        $results = $assets->map(fn ($asset) => $cachedImages->clearAsset($asset));
+        $results = $assets->map(fn ($asset): array => $cachedImages->clearAsset($asset));
         $result = ['count' => $results->sum('count'), 'size' => $results->sum('size')];
         $source = $assets->count() === 1
             ? $assets->first()->path()

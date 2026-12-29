@@ -104,7 +104,7 @@ class Email extends Mailable
     {
         $values = [...array_fill_keys(Mentions::handles($subject), ''), ...$this->mentionValues];
 
-        $subject = Mentions::replace($subject, $values, using: fn ($text) => $this->parseConfigValue($text));
+        $subject = Mentions::replace($subject, $values, using: fn ($text): string => $this->parseConfigValue($text));
 
         return trim(preg_replace('/\s+/', ' ', $subject)) ?: __('Form Submission');
     }
@@ -160,7 +160,7 @@ class Email extends Mailable
         }
 
         $this->getRenderableFieldData(Arr::except($this->submissionData, ['id', 'date', 'form']))
-            ->filter(fn ($field) => in_array($field['fieldtype'], ['assets', 'files', 'form_upload']))
+            ->filter(fn ($field): bool => in_array($field['fieldtype'], ['assets', 'files', 'form_upload']))
             ->each(function ($field) {
                 $field['value'] = $field['value']->value();
 
@@ -250,22 +250,22 @@ class Email extends Mailable
     private function getRenderablePageData($form, array $augmented): array
     {
         $displayOnly = $form->formFields()->fields()
-            ->filter(fn (FormField $field) => $field->fieldtype() instanceof Banner
+            ->filter(fn (FormField $field): bool => $field->fieldtype() instanceof Banner
                 || $field->fieldtype() instanceof Heading
                 || $field->fieldtype() instanceof Paragraph)
             ->keys();
 
         $fields = $this->getRenderableFieldData(Arr::except($augmented, ['id', 'date', 'form']))
-            ->reject(fn ($field) => $field['fieldtype'] === 'spacer' || $displayOnly->contains($field['handle']))
+            ->reject(fn ($field): bool => $field['fieldtype'] === 'spacer' || $displayOnly->contains($field['handle']))
             ->when(Arr::has($this->config, 'attachments'), function ($fields) {
-                return $fields->reject(fn ($field) => in_array($field['fieldtype'], ['assets', 'files', 'form_upload']));
+                return $fields->reject(fn ($field): bool => in_array($field['fieldtype'], ['assets', 'files', 'form_upload']));
             });
 
         return $form->blueprint()->tabs()
-            ->map(fn ($tab) => [
+            ->map(fn ($tab): array => [
                 'display' => $tab->display(),
                 'instructions' => $tab->instructions(),
-                'sections' => $tab->sections()->map(fn ($section) => [
+                'sections' => $tab->sections()->map(fn ($section): array => [
                     'display' => $section->display(),
                     'instructions' => $section->instructions(),
                     'fields' => $section->fields()->all()->keys()
@@ -319,13 +319,13 @@ class Email extends Mailable
         }
 
         return collect(Arr::wrap($addresses))
-            ->flatMap(fn ($address) => is_scalar($address) ? explode(',', (string) $address) : [])
-            ->map(fn ($address) => trim($address))
+            ->flatMap(fn ($address): array => is_scalar($address) ? explode(',', (string) $address) : [])
+            ->map(fn ($address): string => trim($address))
             ->flatMap(fn ($address) => Str::startsWith($address, 'field:')
                 ? Arr::wrap($this->submission->get(Str::after($address, 'field:')))
                 : [$address])
-            ->flatMap(fn ($address) => is_scalar($address) ? explode(',', (string) $address) : [])
-            ->map(fn ($address) => trim($this->sanitize((string) $address)))
+            ->flatMap(fn ($address): array => is_scalar($address) ? explode(',', (string) $address) : [])
+            ->map(fn ($address): string => trim($this->sanitize((string) $address)))
             ->filter()
             ->map(function (string $email): array {
                 $name = null;
@@ -340,7 +340,7 @@ class Email extends Mailable
                     'name' => $name,
                 ];
             })
-            ->filter(fn (array $address) => $this->isValidAddress($address['email']))
+            ->filter(fn (array $address): bool => $this->isValidAddress($address['email']))
             ->values()
             ->all();
     }

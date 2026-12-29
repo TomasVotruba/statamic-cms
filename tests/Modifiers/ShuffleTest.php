@@ -32,15 +32,15 @@ class ShuffleTest extends TestCase
         return [
             'array' => [
                 range('a', 'z'),
-                fn ($value) => is_array($value),
+                fn ($value): bool => is_array($value),
             ],
             'collection' => [
                 collect(range('a', 'z')),
-                fn ($value) => $value instanceof Collection,
+                fn ($value): bool => $value instanceof Collection,
             ],
             'query builder' => [
                 Mockery::mock(Builder::class)->shouldReceive('get')->andReturn(collect(range('a', 'z')))->getMock(),
-                fn ($value) => $value instanceof Collection,
+                fn ($value): bool => $value instanceof Collection,
             ],
         ];
     }

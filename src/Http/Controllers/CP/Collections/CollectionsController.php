@@ -68,7 +68,7 @@ class CollectionsController extends CpController
                 'draft_entries_count' => $collection->queryEntries()->where('site', Site::selected())->whereStatus('draft')->count(),
                 'scheduled_entries_count' => $collection->queryEntries()->where('site', Site::selected())->whereStatus('scheduled')->count(),
                 'blueprints' => $collection->entryBlueprints()->reject->hidden()
-                    ->map(fn ($blueprint) => [
+                    ->map(fn ($blueprint): array => [
                         ...$blueprint->toArray(),
                         'createEntryUrl' => cp_route('collections.entries.create', [$collection->handle(), Site::selected(), 'blueprint' => $blueprint->handle()]),
                     ])
@@ -147,7 +147,7 @@ class CollectionsController extends CpController
             ]),
             'sites' => $authorizedSites = $this->getAuthorizedSitesForCollection($collection),
             'createUrls' => $collection->sites()
-                ->mapWithKeys(fn ($site) => [$site => cp_route('collections.entries.create', [$collection->handle(), $site])])
+                ->mapWithKeys(fn ($site): array => [$site => cp_route('collections.entries.create', [$collection->handle(), $site])])
                 ->all(),
             'canCreate' => User::current()->can('create', [EntryContract::class, $collection]) && $collection->hasVisibleEntryBlueprint(),
             'canChangeLocalizationDeleteBehavior' => count($authorizedSites) > 1 && (count($authorizedSites) == $collection->sites()->count()),
@@ -162,7 +162,7 @@ class CollectionsController extends CpController
             'canCreate' => $viewData['canCreate'],
             'createUrls' => $viewData['createUrls'],
             'createLabel' => $collection->createLabel(),
-            'blueprints' => $blueprints->map(fn ($blueprint) => [
+            'blueprints' => $blueprints->map(fn ($blueprint): array => [
                 ...$blueprint,
                 'createEntryUrl' => cp_route('collections.entries.create', [$collection->handle(), $site, 'blueprint' => $blueprint['handle']]),
             ])->all(),
@@ -531,7 +531,7 @@ class CollectionsController extends CpController
                         'display' => __('Blueprints'),
                         'instructions' => __('statamic::messages.collections_blueprint_instructions'),
                         'type' => 'blueprints',
-                        'options' => $collection->entryBlueprints()->map(fn ($bp) => [
+                        'options' => $collection->entryBlueprints()->map(fn ($bp): array => [
                             'handle' => $bp->handle(),
                             'title' => __($bp->title()),
                             'edit_url' => cp_route('blueprints.collections.edit', [$collection->handle(), $bp->handle()]),
@@ -710,7 +710,7 @@ class CollectionsController extends CpController
     {
         return $collection
             ->sites()
-            ->mapWithKeys(fn ($handle) => [$handle => Site::get($handle)])
+            ->mapWithKeys(fn ($handle): array => [$handle => Site::get($handle)])
             ->each(fn ($site, $handle) => throw_unless($site, new SiteNotFoundException($handle)))
             ->filter(fn ($site) => User::current()->can('view', $site))
             ->map(function ($site) {

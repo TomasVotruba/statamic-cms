@@ -61,7 +61,7 @@ class ConnectionCleanupTest extends TestCase
             ->assertRedirect();
 
         $this->assertEquals(['a', 'b', 'c'], CountdownJob::$runs);
-        Exceptions::assertReported(fn (Exception $e) => $e->getMessage() === 'Job [a] failed.');
+        Exceptions::assertReported(fn (Exception $e): bool => $e->getMessage() === 'Job [a] failed.');
     }
 
     #[Test]

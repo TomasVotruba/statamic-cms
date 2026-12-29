@@ -24,6 +24,6 @@ class EnableTwoFactorAuthentication
 
     private function generateCodes(): string
     {
-        return encrypt(json_encode(Collection::times(8, fn () => RecoveryCode::generate())->all()));
+        return encrypt(json_encode(Collection::times(8, fn (): string => RecoveryCode::generate())->all()));
     }
 }

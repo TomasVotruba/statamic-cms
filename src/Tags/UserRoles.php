@@ -21,6 +21,6 @@ class UserRoles extends Tags
             return $this->aliasedResult($roles->values());
         }
 
-        return $this->aliasedResult($roles->filter(fn ($role) => in_array($role->handle(), $handles))->values());
+        return $this->aliasedResult($roles->filter(fn ($role): bool => in_array($role->handle(), $handles))->values());
     }
 }

@@ -100,7 +100,7 @@ class CoreUtilities
     {
         return [
             'updateUrl' => cp_route('utilities.search.update'),
-            'indexes' => Search::indexes()->map(fn ($index) => [
+            'indexes' => Search::indexes()->map(fn ($index): array => [
                 'name' => $index->name(),
                 'locale' => $index->locale(),
                 'title' => $index->title(),

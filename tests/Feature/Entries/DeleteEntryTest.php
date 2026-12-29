@@ -158,7 +158,7 @@ class DeleteEntryTest extends TestCase
     {
         $user = tap(User::make('test')->makeSuper())->save();
         EntryFactory::id('1')->slug('one')->collection('test')->create();
-        Event::listen(EntryDeleting::class, fn () => false);
+        Event::listen(EntryDeleting::class, fn (): false => false);
 
         $this
             ->actingAs($user)
@@ -176,7 +176,7 @@ class DeleteEntryTest extends TestCase
         $user = tap(User::make('test')->makeSuper())->save();
         EntryFactory::id('1')->slug('one')->collection('test')->create();
         EntryFactory::id('2')->slug('two')->collection('test')->create();
-        Event::listen(EntryDeleting::class, fn ($event) => $event->entry->id() !== '2');
+        Event::listen(EntryDeleting::class, fn ($event): bool => $event->entry->id() !== '2');
 
         $this
             ->actingAs($user)

@@ -29,11 +29,11 @@ class DeleteTemporaryFiles implements ShouldQueue
         $disk = Storage::disk(config('statamic.system.file_uploads_disk', 'local'));
         $basePath = config('statamic.forms.file_uploads_path', 'statamic/form-uploads');
 
-        $fields->filter(fn (Field $field) => $field->type() === 'files')->each(function (Field $field) use ($disk, $submission): void {
+        $fields->filter(fn (Field $field): bool => $field->type() === 'files')->each(function (Field $field) use ($disk, $submission): void {
             $fileUploadsPath = config('statamic.system.file_uploads_path', 'statamic/file-uploads');
 
             Collection::wrap($submission->get($field->handle(), []))
-                ->reject(fn ($path) => str_contains($path, '..'))
+                ->reject(fn ($path): bool => str_contains($path, '..'))
                 ->each(fn ($path) => $disk->delete("{$fileUploadsPath}/".$path));
         });
 
@@ -42,7 +42,7 @@ class DeleteTemporaryFiles implements ShouldQueue
         }
 
         $removed = $fields
-            ->filter(fn (Field $field) => $field->type() === 'files' || ($field->type() === 'form_upload' && ! $field->fieldtype()->config('store')))
+            ->filter(fn (Field $field): bool => $field->type() === 'files' || ($field->type() === 'form_upload' && ! $field->fieldtype()->config('store')))
             ->each(fn (Field $field) => $submission->remove($field->handle()))
             ->isNotEmpty();
 

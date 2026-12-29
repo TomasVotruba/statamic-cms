@@ -80,7 +80,7 @@ class TrimStringsTest extends TestCase
     {
         $request = Request::create('/', 'POST', [], [], [], ['CONTENT_TYPE' => 'application/json'], json_encode($data));
 
-        $middleware->handle($request, fn () => null);
+        $middleware->handle($request, fn (): null => null);
 
         return $request;
     }

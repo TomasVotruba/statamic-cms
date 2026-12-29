@@ -56,7 +56,7 @@ class Session
      */
     public function regions(): Collection
     {
-        return $this->regions->mapWithKeys(fn ($key) => [$key => $this->region($key)]);
+        return $this->regions->mapWithKeys(fn ($key): array => [$key => $this->region($key)]);
     }
 
     public function regionKeys(): Collection

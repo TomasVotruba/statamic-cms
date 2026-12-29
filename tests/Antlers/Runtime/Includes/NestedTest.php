@@ -95,8 +95,8 @@ class NestedTest extends ParserTestCase
     public function test_looped_includes_keep_params_and_slots_isolated()
     {
         $this->viewShouldReturnRaw('row', '{{ n }}:{{ slot }}:{{ params:n }};');
-        $items = collect()->range(1, 10)->map(fn ($value) => compact('value'))->all();
-        $expected = collect()->range(1, 10)->map(fn ($value) => "{$value}:{$value}:{$value};")->implode('');
+        $items = collect()->range(1, 10)->map(fn ($value): array => compact('value'))->all();
+        $expected = collect()->range(1, 10)->map(fn ($value): string => "{$value}:{$value}:{$value};")->implode('');
 
         $template = '{{ items }}{{ include:row :n="value" }}{{ value }}{{ /include:row }}{{ /items }}';
 

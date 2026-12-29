@@ -58,7 +58,7 @@ class FileTokenRepository extends TokenRepository
     public function collectGarbage(): void
     {
         File::getFilesByType(storage_path('statamic/tokens'), 'yaml')
-            ->map(fn ($path) => $this->makeFromPath($path))
+            ->map(fn ($path): FileToken => $this->makeFromPath($path))
             ->filter->hasExpired()
             ->each->delete();
     }

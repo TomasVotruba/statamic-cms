@@ -29,7 +29,7 @@ class PingOutpostTest extends TestCase
         $radio->shouldReceive('shouldPingAfterResponse')->once()->with($request)->andReturnFalse();
 
         $middleware = new PingOutpost($radio);
-        $response = $middleware->handle($request, fn () => new Response);
+        $response = $middleware->handle($request, fn (): Response => new Response);
 
         $middleware->terminate($request, $response);
     }
@@ -44,7 +44,7 @@ class PingOutpostTest extends TestCase
         $radio->shouldReceive('ping')->once();
 
         $middleware = new PingOutpost($radio);
-        $response = $middleware->handle($request, fn () => new Response);
+        $response = $middleware->handle($request, fn (): Response => new Response);
 
         $middleware->terminate($request, $response);
     }
@@ -59,7 +59,7 @@ class PingOutpostTest extends TestCase
         $radio->shouldReceive('ping')->never();
 
         $middleware = new PingOutpost($radio);
-        $response = $middleware->handle($request, fn () => new Response);
+        $response = $middleware->handle($request, fn (): Response => new Response);
 
         $middleware->terminate($request, $response);
     }

@@ -73,7 +73,7 @@ class InstallTest extends TestCase
     {
         // Move everything in the kit repo's `export` folder, except for `composer.json` and `starter-kit.yaml`
         collect($this->files->allFiles($this->kitRepoPath()))
-            ->reject(fn ($file) => in_array($file->getRelativePathname(), ['composer.json', 'starter-kit.yaml']))
+            ->reject(fn ($file): bool => in_array($file->getRelativePathname(), ['composer.json', 'starter-kit.yaml']))
             ->each(fn ($file) => $this->files->move(
                 $this->kitRepoPath($file->getRelativePathname()),
                 $this->preparePath($this->kitRepoPath('export/'.$file->getRelativePathname())),
@@ -689,7 +689,7 @@ EOT;
             '*' => Http::response('', 200),
         ]);
 
-        $outpostRequests = Http::recorded(fn ($request) => str_contains($request->url(), 'outpost.statamic.com'));
+        $outpostRequests = Http::recorded(fn ($request): bool => str_contains($request->url(), 'outpost.statamic.com'));
 
         $this->assertCount(3, $outpostRequests);
 
@@ -731,7 +731,7 @@ EOT;
     {
         $mock = Mockery::mock();
         $mock->shouldReceive('handle')
-            ->withArgs(fn ($arg) => $arg instanceof InstallCommand)
+            ->withArgs(fn ($arg): bool => $arg instanceof InstallCommand)
             ->once();
 
         Hook::shouldReceive('find')
@@ -785,7 +785,7 @@ EOT;
     {
         $mock = Mockery::mock();
         $mock->shouldReceive('handle')
-            ->withArgs(fn ($arg) => $arg instanceof InstallCommand)
+            ->withArgs(fn ($arg): bool => $arg instanceof InstallCommand)
             ->once();
 
         Hook::shouldReceive('find')

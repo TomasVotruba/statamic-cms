@@ -72,13 +72,13 @@ class Arr extends Fieldtype
     public function preload(): array
     {
         return [
-            'keys' => $this->keys()->mapWithKeys(fn ($item) => [$item['key'] => $item['value']]),
+            'keys' => $this->keys()->mapWithKeys(fn ($item): array => [$item['key'] => $item['value']]),
         ];
     }
 
     private function keys()
     {
-        return collect($this->config('keys'))->map(fn ($value, $key) => [
+        return collect($this->config('keys'))->map(fn ($value, $key): array => [
             'key' => is_array($value) ? $value['key'] : $key,
             'value' => is_array($value) ? $value['value'] : $value,
         ])->values();
@@ -131,7 +131,7 @@ class Arr extends Fieldtype
 
         if ($this->config('expand')) {
             return collect($data)
-                ->when($this->isKeyed(), fn ($items) => $items->reject(fn ($value) => is_null($value)))
+                ->when($this->isKeyed(), fn ($items) => $items->reject(fn ($value): bool => is_null($value)))
                 ->map(function ($value, $key) {
                     if (is_array($value) && array_key_exists('value', $value) && ($value['hidden'] ?? false) === true) {
                         return [
@@ -150,7 +150,7 @@ class Arr extends Fieldtype
         }
 
         if ($this->isKeyed()) {
-            return collect($data)->reject(fn ($value) => is_null($value))->all();
+            return collect($data)->reject(fn ($value): bool => is_null($value))->all();
         }
 
         return $data;
@@ -185,7 +185,7 @@ class Arr extends Fieldtype
     {
         if (is_array(SupportArr::first($value))) {
             return collect($value)
-                ->mapWithKeys(fn ($item) => [$item['key'] => $item['value']])
+                ->mapWithKeys(fn ($item): array => [$item['key'] => $item['value']])
                 ->all();
         }
 

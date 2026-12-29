@@ -180,7 +180,7 @@ class DeleteSpamFormSubmissionsTest extends TestCase
     public function it_is_scheduled_daily()
     {
         $event = collect(app(Schedule::class)->events())
-            ->first(fn ($event) => str_contains($event->description ?? '', DeleteSpamFormSubmissions::class));
+            ->first(fn ($event): bool => str_contains($event->description ?? '', DeleteSpamFormSubmissions::class));
 
         $this->assertNotNull($event);
         $this->assertEquals('0 0 * * *', $event->expression);

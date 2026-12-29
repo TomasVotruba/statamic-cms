@@ -42,7 +42,7 @@ class InsertMultipleJob implements ShouldQueue
         $index = Search::index($this->name, $this->locale);
 
         $documents = $this->documents
-            ->groupBy(fn ($document) => explode('::', $document)[0])
+            ->groupBy(fn ($document): string => explode('::', $document)[0])
             ->flatMap(function ($documents, $prefix) use ($providers) {
                 return $providers
                     ->getByPrefix($prefix)

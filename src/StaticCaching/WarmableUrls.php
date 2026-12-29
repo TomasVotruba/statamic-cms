@@ -38,7 +38,7 @@ class WarmableUrls
 
     private function cachedUrls(): array
     {
-        return Cache::remember(self::CACHE_KEY, 60, fn () => array_fill_keys($this->discover()->all(), true));
+        return Cache::remember(self::CACHE_KEY, 60, fn (): array => array_fill_keys($this->discover()->all(), true));
     }
 
     protected function discover(): Collection
@@ -112,7 +112,7 @@ class WarmableUrls
     public function scopedTerms(): Collection
     {
         return Facades\Collection::all()
-            ->flatMap(fn (EntriesCollection $collection) => $this->collectionTerms($collection));
+            ->flatMap(fn (EntriesCollection $collection): Collection => $this->collectionTerms($collection));
     }
 
     public function collectionTerms($collection): Collection
@@ -127,7 +127,7 @@ class WarmableUrls
         $action = FrontendController::class.'@route';
 
         return collect(app('router')->getRoutes()->getRoutes())
-            ->filter(fn (Route $route) => $route->getActionName() === $action && ! Str::contains($route->uri(), '{'))
+            ->filter(fn (Route $route): bool => $route->getActionName() === $action && ! Str::contains($route->uri(), '{'))
             ->map(fn (Route $route) => URL::tidy(Str::start($route->uri(), config('app.url').'/')));
     }
 }

@@ -35,8 +35,8 @@ class GlobalsBlueprintController extends CpController
             url: request()->url(),
             icon: 'globals',
             links: GlobalSet::all()
-                ->reject(fn ($s) => $s->handle() === $set->handle())
-                ->map(fn ($s) => [
+                ->reject(fn ($s): bool => $s->handle() === $set->handle())
+                ->map(fn ($s): array => [
                     'text' => $s->title(),
                     'icon' => 'globals',
                     'url' => cp_route('blueprints.globals.edit', $s->handle()),

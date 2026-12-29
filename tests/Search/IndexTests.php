@@ -44,8 +44,8 @@ trait IndexTests
         return [
             'basic' => ['test', [], null, null, 'test'],
             'with locale' => ['test', [], 'en', null, 'test_en'],
-            'resolver' => ['test', [], null, fn ($name, $locale) => 'prefix_'.$name.'_'.$locale, 'prefix_test_'],
-            'resolver with locale' => ['test', [], 'en', fn ($name, $locale) => 'prefix_'.$name.'_'.$locale, 'prefix_test_en'],
+            'resolver' => ['test', [], null, fn ($name, $locale): string => 'prefix_'.$name.'_'.$locale, 'prefix_test_'],
+            'resolver with locale' => ['test', [], 'en', fn ($name, $locale): string => 'prefix_'.$name.'_'.$locale, 'prefix_test_en'],
         ];
     }
 
@@ -56,7 +56,7 @@ trait IndexTests
 
         // A custom resolver that prefixes the name. The resolved name can no longer be
         // reversed back into the configured handle by string manipulation.
-        $this->getIndexClass()::resolveNameUsing(fn ($name, $locale) => 'prefix_'.$name.'_'.$locale);
+        $this->getIndexClass()::resolveNameUsing(fn ($name, $locale): string => 'prefix_'.$name.'_'.$locale);
 
         $index = $this->getIndex('test', [], 'en');
         $this->assertEquals('prefix_test_en', $index->name());
@@ -67,7 +67,7 @@ trait IndexTests
         // receive the configured handle ('test'), not the resolved name ('prefix_test_en').
         Bus::assertDispatched(
             InsertMultipleJob::class,
-            fn (InsertMultipleJob $job) => $job->name === 'test' && $job->locale === 'en'
+            fn (InsertMultipleJob $job): bool => $job->name === 'test' && $job->locale === 'en'
         );
     }
 
@@ -82,7 +82,7 @@ trait IndexTests
 
         Bus::assertDispatched(
             InsertMultipleJob::class,
-            fn (InsertMultipleJob $job) => $job->name === 'test' && $job->locale === 'en' && $job->connection === 'sync'
+            fn (InsertMultipleJob $job): bool => $job->name === 'test' && $job->locale === 'en' && $job->connection === 'sync'
         );
     }
 
@@ -97,7 +97,7 @@ trait IndexTests
 
         Bus::assertDispatched(
             InsertMultipleJob::class,
-            fn (InsertMultipleJob $job) => $job->name === 'test' && $job->locale === 'en' && $job->queue === 'indexing'
+            fn (InsertMultipleJob $job): bool => $job->name === 'test' && $job->locale === 'en' && $job->queue === 'indexing'
         );
     }
 }

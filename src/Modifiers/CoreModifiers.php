@@ -268,7 +268,7 @@ class CoreModifiers extends Modifier
             $items[] = $item = array_shift($value);
             // Marks are children of the text they apply to, but having access to that node
             // would be useful when working with marks, so we add the node to the mark data
-            array_unshift($value, ...array_map(fn ($m) => $m + ['node' => $item], $item['marks'] ?? []));
+            array_unshift($value, ...array_map(fn ($m): array => $m + ['node' => $item], $item['marks'] ?? []));
             array_unshift($value, ...($item['content'] ?? []));
         }
 
@@ -340,7 +340,7 @@ class CoreModifiers extends Modifier
             $value = [$value];
         }
 
-        $items = array_values(Arr::where($value, fn ($item) => $item['type'] !== 'set'));
+        $items = array_values(Arr::where($value, fn ($item): bool => $item['type'] !== 'set'));
 
         return (new Augmentor(new Bard()))->augment($items);
     }
@@ -1137,7 +1137,7 @@ class CoreModifiers extends Modifier
 
         // Expand shorthand values like "fff" or "fff8" to their full form
         if (in_array(strlen($hex), [3, 4])) {
-            $hex = implode('', array_map(fn ($char) => $char.$char, str_split($hex)));
+            $hex = implode('', array_map(fn ($char): string => $char.$char, str_split($hex)));
         }
 
         // Parse the hex value into RGB components

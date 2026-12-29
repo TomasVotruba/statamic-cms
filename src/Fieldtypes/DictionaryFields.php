@@ -22,7 +22,7 @@ class DictionaryFields extends Fieldtype
                 'instructions' => __('statamic::fieldtypes.dictionary.config.dictionary'),
                 'type' => 'select',
                 'options' => Dictionary::all()
-                    ->mapWithKeys(fn ($dictionary) => [$dictionary->handle() => $dictionary->title()])
+                    ->mapWithKeys(fn ($dictionary): array => [$dictionary->handle() => $dictionary->title()])
                     ->all(),
                 'max_items' => 1,
                 'validate' => 'required',

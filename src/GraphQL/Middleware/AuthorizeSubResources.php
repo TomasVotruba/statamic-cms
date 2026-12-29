@@ -14,7 +14,7 @@ class AuthorizeSubResources extends Middleware
         $allowedSubResources = collect($root->allowedSubResources());
 
         $forbidden = collect($args[$root->subResourceArg()] ?? [])
-            ->filter(fn ($resource) => ! $allowedSubResources->contains($resource));
+            ->filter(fn ($resource): bool => ! $allowedSubResources->contains($resource));
 
         if ($forbidden->isNotEmpty()) {
             throw ValidationException::withMessages([

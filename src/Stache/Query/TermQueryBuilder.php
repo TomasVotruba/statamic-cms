@@ -155,7 +155,7 @@ class TermQueryBuilder extends Builder
         }
 
         // Ids are compared without regard to case, so the handles are too.
-        return collect($taxonomies)->filter(fn ($taxonomy) => isset($named[strtolower($taxonomy)]))->values()->all();
+        return collect($taxonomies)->filter(fn ($taxonomy): bool => isset($named[strtolower($taxonomy)]))->values()->all();
     }
 
     protected function getKeysFromTaxonomiesWithWhere($taxonomies, $where)
@@ -168,7 +168,7 @@ class TermQueryBuilder extends Builder
             return collect($taxonomies)->unique()->values()->flatMap(function ($taxonomy) use ($where, $method) {
                 $items = $this->store->store($taxonomy)->index($where['column'])->items();
 
-                return $this->{$method}($items, $where)->keys()->map(fn ($key) => "{$taxonomy}::{$key}");
+                return $this->{$method}($items, $where)->keys()->map(fn ($key): string => "{$taxonomy}::{$key}");
             })->values();
         }
 
@@ -232,7 +232,7 @@ class TermQueryBuilder extends Builder
     {
         $this->whereIn('id', collect($taxonomies)->flatMap(function ($taxonomy) {
             return collect($this->store->store($taxonomy)->index('associations')->slugsInCollections($this->collections))
-                ->map(fn ($slug) => $taxonomy.'::'.$slug);
+                ->map(fn ($slug): string => $taxonomy.'::'.$slug);
         })->all());
     }
 

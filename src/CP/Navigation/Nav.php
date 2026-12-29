@@ -119,7 +119,7 @@ class Nav
             return $this;
         }
 
-        $parent->children($children->reject(fn ($child) => $child->display() === $childName));
+        $parent->children($children->reject(fn ($child): bool => $child->display() === $childName));
 
         return $this;
     }

@@ -35,7 +35,7 @@ class AdditionalBlueprintController extends CpController
             icon: 'blueprints',
             url: $blueprint->editAdditionalBlueprintUrl(),
             links: Blueprint::in($blueprint->namespace())
-                ->reject(fn ($b) => $b->handle() === $blueprint->handle())
+                ->reject(fn ($b): bool => $b->handle() === $blueprint->handle())
                 ->map(function ($b) {
                     return [
                         'text' => $b->title(),

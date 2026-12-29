@@ -2055,10 +2055,10 @@ class AssetTest extends TestCase
             'path/to/asset.jpg',
         ], Cache::get('asset-list-contents-test_container')->keys()->all());
 
-        Event::assertDispatched(AssetCreating::class, fn ($event) => $event->asset === $asset);
-        Event::assertDispatched(AssetSaved::class, fn ($event) => $event->asset === $asset);
-        Event::assertDispatched(AssetUploaded::class, fn ($event) => $event->asset === $asset);
-        Event::assertDispatched(AssetCreated::class, fn ($event) => $event->asset === $asset);
+        Event::assertDispatched(AssetCreating::class, fn ($event): bool => $event->asset === $asset);
+        Event::assertDispatched(AssetSaved::class, fn ($event): bool => $event->asset === $asset);
+        Event::assertDispatched(AssetUploaded::class, fn ($event): bool => $event->asset === $asset);
+        Event::assertDispatched(AssetCreated::class, fn ($event): bool => $event->asset === $asset);
     }
 
     #[Test]
@@ -2806,7 +2806,7 @@ class AssetTest extends TestCase
 
             public function augment($values)
             {
-                return collect($values)->map(fn ($value) => 'augmented '.$value)->all();
+                return collect($values)->map(fn ($value): string => 'augmented '.$value)->all();
             }
         };
         $relationshipFieldtype::register();

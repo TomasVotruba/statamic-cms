@@ -30,7 +30,7 @@ class Mentions
     {
         preg_match_all(self::RESOLVABLE, $content, $matches, PREG_UNMATCHED_AS_NULL);
 
-        return array_values(array_unique(array_filter($matches[2], fn ($handle) => $handle !== null)));
+        return array_values(array_unique(array_filter($matches[2], fn ($handle): bool => $handle !== null)));
     }
 
     // Pass `$using` to run a template pass (e.g. Antlers) over the content. Neither

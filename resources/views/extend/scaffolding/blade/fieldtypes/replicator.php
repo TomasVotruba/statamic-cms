@@ -3,7 +3,7 @@
 /** @var \Statamic\View\Scaffolding\BladeScaffoldingContext $context */
 echo $context->emit->withCountedVariable('set', function ($setVar) use ($context) {
     $branches = collect($context->fieldtype()->flattenedSetsConfig())
-        ->map(fn ($config, $set) => [
+        ->map(fn ($config, $set): array => [
             'condition' => "\${$setVar}->type == '$set'",
             'template' => $context
                 ->emit

@@ -129,7 +129,7 @@ class Pattern
         return Str::of($like)
             ->replace('\_', $underscore = Str::random())
             ->replace('\%', $percent = Str::random())
-            ->pipe(fn ($str) => preg_quote($str, '/'))
+            ->pipe(fn ($str): string => preg_quote($str, '/'))
             ->replace('%', '.*')
             ->replace('_', '.')
             ->replace($underscore, '_')

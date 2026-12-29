@@ -88,7 +88,7 @@ class OpinionScale extends FormFieldtype
         [$min, $max] = $this->normalizedRange();
 
         return collect(range($min, $max))
-            ->map(fn ($value) => new ChartOption((string) $value));
+            ->map(fn ($value): ChartOption => new ChartOption((string) $value));
     }
 
     public function defaultInsights(): array

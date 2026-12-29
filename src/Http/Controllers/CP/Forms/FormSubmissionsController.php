@@ -57,14 +57,14 @@ class FormSubmissionsController extends CpController
             'generateFakeSubmissionUrl' => cp_route('forms.submissions.generate-fake', $form->handle()),
             'summaryUrl' => Statamic::formsProInstalled() ? cp_route('forms.submissions.summary', $form->handle()) : null,
             'chartsUpdateUrl' => Statamic::formsProInstalled() ? cp_route('forms.submissions.charts.update', $form->handle()) : null,
-            'exporters' => $form->exporters()->map(fn ($exporter) => [
+            'exporters' => $form->exporters()->map(fn ($exporter): array => [
                 'handle' => $exporter->handle(),
                 'title' => $exporter->title(),
                 'downloadUrl' => $exporter->downloadUrl(),
                 'supportsColumnSelection' => $exporter->supportsColumnSelection(),
             ])->values(),
             'exportColumns' => $form->fields()
-                ->map(fn ($field) => ['handle' => $field->handle(), 'title' => __($field->display())])
+                ->map(fn ($field): array => ['handle' => $field->handle(), 'title' => __($field->display())])
                 ->push(['handle' => 'date', 'title' => __('Date')])
                 ->values(),
             'redirectUrl' => cp_route('forms.index'),

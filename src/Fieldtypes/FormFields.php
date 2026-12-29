@@ -104,7 +104,7 @@ class FormFields extends Fieldtype
             ->flatMap(fn (string $class) => app($class)->categories())
             ->push('other')
             ->unique()
-            ->mapWithKeys(fn (string $category) => [$category => __(Str::title(Str::humanize($category)))])
+            ->mapWithKeys(fn (string $category): array => [$category => __(Str::title(Str::humanize($category)))])
             ->all();
     }
 
@@ -113,7 +113,7 @@ class FormFields extends Fieldtype
         $prefix = $this->config('prefix');
 
         return $this->fields()
-            ->map(fn (FormField $field) => [
+            ->map(fn (FormField $field): array => [
                 'value' => $prefix.$field->handle(),
                 'label' => $field->display(),
                 'icon' => $field->fieldtype()->icon(),

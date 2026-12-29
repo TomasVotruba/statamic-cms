@@ -17,7 +17,7 @@ class TermResource extends JsonResource
         $fields = collect($this->resource->selectedQueryColumns() ?? $this->resource->augmented()->keys());
 
         // Don't want these variables in API requests.
-        $fields = $fields->reject(fn ($field) => in_array($field, ['entries', 'collection']));
+        $fields = $fields->reject(fn ($field): bool => in_array($field, ['entries', 'collection']));
 
         $with = $this->blueprint()
             ->fields()->all()

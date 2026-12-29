@@ -18,7 +18,7 @@ abstract class BasicDictionary extends Dictionary
     public function options(?string $search = null): array
     {
         return collect($this->optionItems($search))
-            ->mapWithKeys(fn (Item $item) => [$item->value() => $item->label()])
+            ->mapWithKeys(fn (Item $item): array => [$item->value() => $item->label()])
             ->all();
     }
 
@@ -26,7 +26,7 @@ abstract class BasicDictionary extends Dictionary
     {
         return $this
             ->getFilteredItems()
-            ->when($search, fn ($collection) => $collection->filter(fn ($item) => $this->matchesSearchQuery($search, $item)))
+            ->when($search, fn ($collection) => $collection->filter(fn ($item): bool => $this->matchesSearchQuery($search, $item)))
             ->all();
     }
 

@@ -67,7 +67,7 @@ class CollectionEntriesController extends ApiController
     {
         [$_, $taxonomy, $modifier] = array_pad(explode(':', $filter), 3, null);
 
-        $values = collect(explode(',', $terms))->map(fn ($term) => "$taxonomy::$term");
+        $values = collect(explode(',', $terms))->map(fn ($term): string => "$taxonomy::$term");
 
         $this->queryTaxonomyTerms($query, $modifier, $values);
     }

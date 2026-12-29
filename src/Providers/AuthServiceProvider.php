@@ -110,20 +110,20 @@ class AuthServiceProvider extends ServiceProvider
 
         $this->app->singleton(
             Serializer::class,
-            fn ($app) => new Serializer(
+            fn ($app): Serializer => new Serializer(
                 (new WebauthnSerializerFactory($app[AttestationStatementSupportManager::class]))->create()
             )
         );
 
         $this->app->bind(
             PublicKeyCredentialRpEntity::class,
-            fn ($app) => new PublicKeyCredentialRpEntity(
+            fn ($app): PublicKeyCredentialRpEntity => new PublicKeyCredentialRpEntity(
                 name: $app['config']->get('app.name'),
                 id: $app->make('request')->host(),
             )
         );
 
-        $this->app->singleton(CeremonyStepManagerFactory::class, fn () => new CeremonyStepManagerFactory);
+        $this->app->singleton(CeremonyStepManagerFactory::class, fn (): CeremonyStepManagerFactory => new CeremonyStepManagerFactory);
 
         $this->app->bind(
             AuthenticatorAssertionResponseValidator::class,

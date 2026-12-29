@@ -33,12 +33,12 @@ class GlideRoutePrefixTest extends TestCase
 
         $uris = collect(Route::getRoutes()->getRoutes())
             ->map->uri()
-            ->filter(fn ($uri) => str_contains($uri, 'img/asset'))
+            ->filter(fn ($uri): bool => str_contains($uri, 'img/asset'))
             ->values();
 
         $this->assertContains('nl/img/asset/{container}/{path?}', $uris->all());
         $this->assertEmpty(
-            $uris->filter(fn ($uri) => str_contains($uri, '//'))->all(),
+            $uris->filter(fn ($uri): bool => str_contains($uri, '//'))->all(),
             'Glide route prefix should not contain a double slash.'
         );
     }
@@ -60,7 +60,7 @@ class GlideRoutePrefixTest extends TestCase
 
         $uris = collect(Route::getRoutes()->getRoutes())
             ->map->uri()
-            ->filter(fn ($uri) => str_contains($uri, 'hybrid-img'))
+            ->filter(fn ($uri): bool => str_contains($uri, 'hybrid-img'))
             ->values();
 
         $this->assertSame(['hybrid-img/{path}'], $uris->all());

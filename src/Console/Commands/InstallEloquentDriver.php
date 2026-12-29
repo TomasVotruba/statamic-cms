@@ -69,7 +69,7 @@ class InstallEloquentDriver extends Command
             return $this->components->error('Failed to connect to the configured database. Please check your database configuration and try again.');
         }
 
-        if ($this->allRepositories()->reject(fn ($value, $key) => $this->repositoryHasBeenMigrated($key))->isEmpty()) {
+        if ($this->allRepositories()->reject(fn ($value, $key): bool => $this->repositoryHasBeenMigrated($key))->isEmpty()) {
             return $this->components->warn("No repositories left to migrate. You're already using the Eloquent Driver for all repositories.");
         }
 
@@ -95,7 +95,7 @@ class InstallEloquentDriver extends Command
 
         if ($repositories = $this->option('repositories')) {
             $repositories = collect(explode(',', $repositories))
-                ->map(fn ($repo) => trim(strtolower($repo)))
+                ->map(fn ($repo): string => trim(strtolower($repo)))
                 ->unique();
 
             $invalidRepositories = $repositories->reject(fn ($repo) => $this->allRepositories()->has($repo));
@@ -115,9 +115,9 @@ class InstallEloquentDriver extends Command
         return multiselect(
             label: 'Which repositories would you like to migrate?',
             options: $this->allRepositories()
-                ->reject(fn ($value, $key) => $this->repositoryHasBeenMigrated($key))
+                ->reject(fn ($value, $key): bool => $this->repositoryHasBeenMigrated($key))
                 ->all(),
-            validate: fn (array $values) => count($values) === 0
+            validate: fn (array $values): ?string => count($values) === 0
                 ? 'You must select at least one repository to migrate.'
                 : null,
             hint: 'You can always import other repositories later.'
@@ -231,7 +231,7 @@ class InstallEloquentDriver extends Command
 
         if ($this->shouldImport('addon settings')) {
             spin(
-                callback: fn () => $this->runArtisanCommand('statamic:eloquent:import-addon-settings'),
+                callback: fn (): ProcessResult => $this->runArtisanCommand('statamic:eloquent:import-addon-settings'),
                 message: 'Importing existing addon settings...'
             );
 
@@ -255,7 +255,7 @@ class InstallEloquentDriver extends Command
 
         if ($this->shouldImport('asset containers')) {
             spin(
-                callback: fn () => $this->runArtisanCommand('statamic:eloquent:import-assets --force --only-asset-containers'),
+                callback: fn (): ProcessResult => $this->runArtisanCommand('statamic:eloquent:import-assets --force --only-asset-containers'),
                 message: 'Importing existing asset containers...'
             );
 
@@ -279,7 +279,7 @@ class InstallEloquentDriver extends Command
 
         if ($this->shouldImport('assets')) {
             spin(
-                callback: fn () => $this->runArtisanCommand('statamic:eloquent:import-assets --force --only-assets'),
+                callback: fn (): ProcessResult => $this->runArtisanCommand('statamic:eloquent:import-assets --force --only-assets'),
                 message: 'Importing existing assets...'
             );
 
@@ -303,7 +303,7 @@ class InstallEloquentDriver extends Command
 
         if ($this->shouldImport('blueprints')) {
             spin(
-                callback: fn () => $this->runArtisanCommand('statamic:eloquent:import-blueprints --force --only-blueprints'),
+                callback: fn (): ProcessResult => $this->runArtisanCommand('statamic:eloquent:import-blueprints --force --only-blueprints'),
                 message: 'Importing existing blueprints...'
             );
 
@@ -327,7 +327,7 @@ class InstallEloquentDriver extends Command
 
         if ($this->shouldImport('collections')) {
             spin(
-                callback: fn () => $this->runArtisanCommand('statamic:eloquent:import-collections --force --only-collections'),
+                callback: fn (): ProcessResult => $this->runArtisanCommand('statamic:eloquent:import-collections --force --only-collections'),
                 message: 'Importing existing collections...'
             );
 
@@ -351,7 +351,7 @@ class InstallEloquentDriver extends Command
 
         if ($this->shouldImport('collection trees')) {
             spin(
-                callback: fn () => $this->runArtisanCommand('statamic:eloquent:import-collections --force --only-collection-trees'),
+                callback: fn (): ProcessResult => $this->runArtisanCommand('statamic:eloquent:import-collections --force --only-collection-trees'),
                 message: 'Importing existing collections...'
             );
 
@@ -433,7 +433,7 @@ class InstallEloquentDriver extends Command
 
         if ($this->shouldImport('fieldsets')) {
             spin(
-                callback: fn () => $this->runArtisanCommand('statamic:eloquent:import-blueprints --force --only-fieldsets'),
+                callback: fn (): ProcessResult => $this->runArtisanCommand('statamic:eloquent:import-blueprints --force --only-fieldsets'),
                 message: 'Importing existing fieldsets...'
             );
 
@@ -457,7 +457,7 @@ class InstallEloquentDriver extends Command
 
         if ($this->shouldImport('forms')) {
             spin(
-                callback: fn () => $this->runArtisanCommand('statamic:eloquent:import-forms --only-forms'),
+                callback: fn (): ProcessResult => $this->runArtisanCommand('statamic:eloquent:import-forms --only-forms'),
                 message: 'Importing existing forms...'
             );
 
@@ -481,7 +481,7 @@ class InstallEloquentDriver extends Command
 
         if ($this->shouldImport('form submissions')) {
             spin(
-                callback: fn () => $this->runArtisanCommand('statamic:eloquent:import-forms --only-form-submissions'),
+                callback: fn (): ProcessResult => $this->runArtisanCommand('statamic:eloquent:import-forms --only-form-submissions'),
                 message: 'Importing existing form submissions...'
             );
 
@@ -505,7 +505,7 @@ class InstallEloquentDriver extends Command
 
         if ($this->shouldImport('globals')) {
             spin(
-                callback: fn () => $this->runArtisanCommand('statamic:eloquent:import-globals --only-global-sets'),
+                callback: fn (): ProcessResult => $this->runArtisanCommand('statamic:eloquent:import-globals --only-global-sets'),
                 message: 'Importing existing globals...'
             );
 
@@ -529,7 +529,7 @@ class InstallEloquentDriver extends Command
 
         if ($this->shouldImport('global variables')) {
             spin(
-                callback: fn () => $this->runArtisanCommand('statamic:eloquent:import-globals --only-global-variables'),
+                callback: fn (): ProcessResult => $this->runArtisanCommand('statamic:eloquent:import-globals --only-global-variables'),
                 message: 'Importing existing global variables...'
             );
 
@@ -553,7 +553,7 @@ class InstallEloquentDriver extends Command
 
         if ($this->shouldImport('navs')) {
             spin(
-                callback: fn () => $this->runArtisanCommand('statamic:eloquent:import-navs --force --only-navs'),
+                callback: fn (): ProcessResult => $this->runArtisanCommand('statamic:eloquent:import-navs --force --only-navs'),
                 message: 'Importing existing navs...'
             );
 
@@ -577,7 +577,7 @@ class InstallEloquentDriver extends Command
 
         if ($this->shouldImport('nav trees')) {
             spin(
-                callback: fn () => $this->runArtisanCommand('statamic:eloquent:import-navs --force --only-nav-trees'),
+                callback: fn (): ProcessResult => $this->runArtisanCommand('statamic:eloquent:import-navs --force --only-nav-trees'),
                 message: 'Importing existing nav trees...'
             );
 
@@ -600,7 +600,7 @@ class InstallEloquentDriver extends Command
 
         if ($this->shouldImport('revisions')) {
             spin(
-                callback: fn () => $this->runArtisanCommand('statamic:eloquent:import-revisions'),
+                callback: fn (): ProcessResult => $this->runArtisanCommand('statamic:eloquent:import-revisions'),
                 message: 'Importing existing revisions...'
             );
 
@@ -641,7 +641,7 @@ class InstallEloquentDriver extends Command
 
         if ($this->shouldImport('taxonomies')) {
             spin(
-                callback: fn () => $this->runArtisanCommand('statamic:eloquent:import-taxonomies --force --only-taxonomies'),
+                callback: fn (): ProcessResult => $this->runArtisanCommand('statamic:eloquent:import-taxonomies --force --only-taxonomies'),
                 message: 'Importing existing taxonomies...'
             );
 
@@ -665,7 +665,7 @@ class InstallEloquentDriver extends Command
 
         if ($this->shouldImport('terms')) {
             spin(
-                callback: fn () => $this->runArtisanCommand('statamic:eloquent:import-taxonomies --force --only-terms'),
+                callback: fn (): ProcessResult => $this->runArtisanCommand('statamic:eloquent:import-taxonomies --force --only-terms'),
                 message: 'Importing existing terms...'
             );
 
@@ -739,7 +739,7 @@ class InstallEloquentDriver extends Command
 
         return preg_replace_callback(
             '/(?<![\w\\\\])(\w+)::class/',
-            fn ($match) => isset($imports[$match[1]]) ? "\\{$imports[$match[1]]}::class" : $match[0],
+            fn ($match): string => isset($imports[$match[1]]) ? "\\{$imports[$match[1]]}::class" : $match[0],
             $code
         );
     }

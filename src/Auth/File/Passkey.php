@@ -63,7 +63,7 @@ class Passkey extends BasePasskey
     private function setLastLogins(User $user, Collection $passkeys): void
     {
         $timestamps = $passkeys
-            ->mapWithKeys(fn (Passkey $passkey) => [$passkey->id() => $passkey->lastLogin()?->timestamp])
+            ->mapWithKeys(fn (Passkey $passkey): array => [$passkey->id() => $passkey->lastLogin()?->timestamp])
             ->filter()
             ->all();
 

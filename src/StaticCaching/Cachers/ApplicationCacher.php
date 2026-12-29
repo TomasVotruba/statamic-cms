@@ -57,7 +57,7 @@ class ApplicationCacher extends AbstractCacher
             $handled = true;
 
             $headers = collect($event->response->headers->all())
-                ->reject(fn ($value, $key) => in_array($key, ['date', 'x-powered-by', 'cache-control', 'expires', 'set-cookie']))
+                ->reject(fn ($value, $key): bool => in_array($key, ['date', 'x-powered-by', 'cache-control', 'expires', 'set-cookie']))
                 ->all();
 
             $cacheValue = [
@@ -174,7 +174,7 @@ class ApplicationCacher extends AbstractCacher
 
         $keys = $this
             ->getUrls($domain)
-            ->filter(fn ($value) => $value === $url || str_starts_with($value, $url.'?'))
+            ->filter(fn ($value): bool => $value === $url || str_starts_with($value, $url.'?'))
             ->keys()
             ->all();
 
@@ -234,7 +234,7 @@ class ApplicationCacher extends AbstractCacher
             // Match against the index as it stands before this wildcard, like
             // invalidateWildcardUrl() does, then invalidate each match in turn.
             $matches = collect($indexes[$domain]['urls'])
-                ->reject(fn ($value, $key) => isset($removed[$domain][$key]))
+                ->reject(fn ($value, $key): bool => isset($removed[$domain][$key]))
                 ->filter(fn ($value) => Str::startsWith($value, $path));
 
             foreach ($matches as $match) {

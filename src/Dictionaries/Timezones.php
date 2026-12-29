@@ -18,7 +18,7 @@ class Timezones extends BasicDictionary
     protected function getItems(): array
     {
         return collect(DateTimeZone::listIdentifiers())
-            ->map(fn ($tz) => ['name' => $tz, 'offset' => $this->getOffset($tz)])
+            ->map(fn ($tz): array => ['name' => $tz, 'offset' => $this->getOffset($tz)])
             ->all();
     }
 

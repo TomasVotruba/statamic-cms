@@ -173,7 +173,7 @@ abstract class FormFieldtype implements Arrayable
             return [];
         }
 
-        return (fn () => $this->extraConfigFieldItems())->call(app($class));
+        return (fn (): array => $this->extraConfigFieldItems())->call(app($class));
     }
 
     public static function appendConfigFields(array $config): void
@@ -197,7 +197,7 @@ abstract class FormFieldtype implements Arrayable
                         [
                             'fields' => collect($this->configFieldItems())
                                 ->merge($this->extraConfigFieldItems())
-                                ->map(fn ($field, $handle) => compact('handle', 'field'))
+                                ->map(fn ($field, $handle): array => compact('handle', 'field'))
                                 ->values()->all(),
                         ],
                     ],

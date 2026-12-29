@@ -54,7 +54,7 @@ class ClearAssetGlideCacheTest extends TestCase
         $asset->shouldReceive('id')->twice()->andReturn('123');
 
         Glide::shouldReceive('clearAsset')->with($asset)->once()->globally()->ordered();
-        $this->mock(PresetGenerator::class)->shouldReceive('generate')->withArgs(fn ($arg1) => $arg1->id() === $asset->id())->once()->globally()->ordered();
+        $this->mock(PresetGenerator::class)->shouldReceive('generate')->withArgs(fn ($arg1): bool => $arg1->id() === $asset->id())->once()->globally()->ordered();
 
         app(ClearAssetGlideCache::class)->handleSaved(new AssetSaved($asset));
     }
@@ -68,7 +68,7 @@ class ClearAssetGlideCacheTest extends TestCase
         $asset->shouldReceive('id')->twice()->andReturn('123');
 
         Glide::shouldReceive('clearAsset')->with($asset)->once()->globally()->ordered();
-        $this->mock(PresetGenerator::class)->shouldReceive('generate')->withArgs(fn ($arg1) => $arg1->id() === $asset->id())->once()->globally()->ordered();
+        $this->mock(PresetGenerator::class)->shouldReceive('generate')->withArgs(fn ($arg1): bool => $arg1->id() === $asset->id())->once()->globally()->ordered();
 
         app(ClearAssetGlideCache::class)->handleSaved(new AssetSaved($asset));
     }
@@ -95,7 +95,7 @@ class ClearAssetGlideCacheTest extends TestCase
         $asset->shouldReceive('id')->twice()->andReturn('123');
 
         Glide::shouldReceive('clearAsset')->with($asset)->once()->globally()->ordered();
-        $this->mock(PresetGenerator::class)->shouldReceive('generate')->withArgs(fn ($arg1) => $arg1->id() === $asset->id())->once()->globally()->ordered();
+        $this->mock(PresetGenerator::class)->shouldReceive('generate')->withArgs(fn ($arg1): bool => $arg1->id() === $asset->id())->once()->globally()->ordered();
 
         app(ClearAssetGlideCache::class)->handleSaved(new AssetSaved($asset));
     }

@@ -47,7 +47,7 @@ class GlobalVariablesRepository implements RepositoryContract
         $keys = $this->store
             ->index('handle')
             ->items()
-            ->filter(fn ($value) => $value == $handle)
+            ->filter(fn ($value): bool => $value == $handle)
             ->keys();
 
         $items = $this->store->getItems($keys)->filter(fn ($item) => $item->site());

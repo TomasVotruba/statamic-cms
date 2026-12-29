@@ -42,7 +42,7 @@ class ShareThemeTest extends TestCase
             ->assertOk()
             ->assertExactJson(['url' => 'https://statamic.com/themes/abc']);
 
-        Http::assertSent(fn (Request $request) => $request->url() === self::ENDPOINT && $request->data() === [
+        Http::assertSent(fn (Request $request): bool => $request->url() === self::ENDPOINT && $request->data() === [
             'name' => 'My Theme',
             'colors' => ['primary' => '#ff0000'],
             'darkColors' => ['primary' => '#00ff00'],

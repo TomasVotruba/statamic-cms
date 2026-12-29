@@ -160,7 +160,7 @@ class EmailConnectorTest extends TestCase
     {
         FormConnector::routes();
 
-        $route = collect(Route::getRoutes())->first(fn ($route) => $route->getName() === 'forms.connect.email.preview');
+        $route = collect(Route::getRoutes())->first(fn ($route): bool => $route->getName() === 'forms.connect.email.preview');
 
         $this->assertNotNull($route);
         $this->assertEquals('forms/{form}/connect/email/preview', $route->uri());
@@ -202,7 +202,7 @@ class EmailConnectorTest extends TestCase
     #[Test]
     public function it_previews_a_sample_submission_without_the_fake_submission_generator()
     {
-        $this->app->bind(FakeSubmissionGenerator::class, fn () => throw new \Exception('The fake submission generator should not be used.'));
+        $this->app->bind(FakeSubmissionGenerator::class, fn (): never => throw new \Exception('The fake submission generator should not be used.'));
 
         $form = $this->makeForm();
 

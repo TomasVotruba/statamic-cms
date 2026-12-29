@@ -12,7 +12,7 @@ class UtilitiesController extends CpController
     public function index()
     {
         return Inertia::render('utilities/Index', [
-            'utilities' => Utility::authorized()->sortBy->title()->map(fn ($utility) => [
+            'utilities' => Utility::authorized()->sortBy->title()->map(fn ($utility): array => [
                 'title' => $utility->title(),
                 'description' => $utility->description(),
                 'icon' => $utility->icon(),

@@ -14,7 +14,7 @@ class FormGroupFields extends Fieldtype
     public function preProcess($fields)
     {
         return collect($fields)
-            ->map(fn ($field, $i) => array_merge(FormFieldTransformer::toVue($field), ['_id' => $i]))
+            ->map(fn ($field, $i): array => array_merge(FormFieldTransformer::toVue($field), ['_id' => $i]))
             ->values()
             ->all();
     }

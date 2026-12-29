@@ -40,7 +40,7 @@ class UsersController extends ApiController
     protected function allowedFilters()
     {
         return collect(FilterAuthorizer::allowedForResource('api', 'users'))
-            ->reject(fn ($field) => in_array($field, ['password', 'password_hash']))
+            ->reject(fn ($field): bool => in_array($field, ['password', 'password_hash']))
             ->all();
     }
 

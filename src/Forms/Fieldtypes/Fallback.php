@@ -117,7 +117,7 @@ class Fallback extends FormFieldtype
         }
 
         $class = FormFieldtypeRepository::classes()
-            ->filter(fn ($class) => $class::fieldtype() === $this->wrappedFieldtype->handle())
+            ->filter(fn ($class): bool => $class::fieldtype() === $this->wrappedFieldtype->handle())
             ->sortBy(fn ($class) => app($class)->order() ?? PHP_INT_MAX)
             ->first();
 

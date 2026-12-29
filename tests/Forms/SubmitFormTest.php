@@ -368,7 +368,7 @@ class SubmitFormTest extends TestCase
     #[Test]
     public function it_throws_silent_failure_exception_when_event_listener_returns_false()
     {
-        Event::listen(FormSubmitted::class, fn () => false);
+        Event::listen(FormSubmitted::class, fn (): false => false);
 
         $action = $this->action();
 
@@ -503,7 +503,7 @@ class SubmitFormTest extends TestCase
     #[Test]
     public function it_does_not_store_a_submission_when_an_event_listener_returns_false_without_marking_it_as_spam()
     {
-        Event::listen(FormSubmitted::class, fn () => false);
+        Event::listen(FormSubmitted::class, fn (): false => false);
 
         try {
             $this->action()->submit(['email' => 'test@example.com']);
@@ -743,10 +743,10 @@ class SubmitFormTest extends TestCase
 
         // Both connections evaluate their conditions against the converted asset path.
         Http::assertSentCount(1);
-        Http::assertSent(fn ($request) => $request['submission']['photo'] === 'photo.jpg');
+        Http::assertSent(fn ($request): bool => $request['submission']['photo'] === 'photo.jpg');
 
         Mail::assertSent(Email::class, 1);
-        Mail::assertSent(Email::class, fn (Email $email) => $email->getSubmission()->get('photo') === 'photo.jpg');
+        Mail::assertSent(Email::class, fn (Email $email): bool => $email->getSubmission()->get('photo') === 'photo.jpg');
     }
 
     #[Test]
@@ -790,7 +790,7 @@ class SubmitFormTest extends TestCase
 
         $form = $this->uploadForm();
 
-        Event::listen(FormSubmitted::class, fn () => false);
+        Event::listen(FormSubmitted::class, fn (): false => false);
 
         try {
             app(SubmitForm::class)->form($form)->page('main')->submit(
@@ -833,7 +833,7 @@ class SubmitFormTest extends TestCase
         $id = $action->submission()->id();
         $submission = $form->submission($id);
 
-        Event::listen(SubmissionCreating::class, fn () => false);
+        Event::listen(SubmissionCreating::class, fn (): false => false);
 
         try {
             (new MarkAsNotSpam)->run(collect([$submission]), []);
@@ -921,7 +921,7 @@ class SubmitFormTest extends TestCase
         app(SubmitForm::class)->form($form)->page('three')->resume($result->submission)->submit(['message' => 'Hi']);
 
         Event::assertDispatched(SubmissionCreated::class, 1);
-        Event::assertDispatched(SubmissionCreated::class, fn ($event) => $event->submission->get('email') === 'bob@example.com');
+        Event::assertDispatched(SubmissionCreated::class, fn ($event): bool => $event->submission->get('email') === 'bob@example.com');
 
         $form->querySubmissions()->get()->each->delete();
     }
@@ -939,7 +939,7 @@ class SubmitFormTest extends TestCase
 
     private function takeEvents(\ArrayObject $events): array
     {
-        return tap($events->getArrayCopy(), fn () => $events->exchangeArray([]));
+        return tap($events->getArrayCopy(), fn (): array => $events->exchangeArray([]));
     }
 
     #[Test]
@@ -1022,7 +1022,7 @@ class SubmitFormTest extends TestCase
         $this->assertNotNull($form->submission($result->submission->id()));
         $this->takeEvents($events);
 
-        Event::listen(SubmissionCreating::class, fn () => false);
+        Event::listen(SubmissionCreating::class, fn (): false => false);
 
         $result = app(SubmitForm::class)->form($form)->page('three')->resume($result->submission)->submit(['message' => 'Hi']);
 
@@ -1038,7 +1038,7 @@ class SubmitFormTest extends TestCase
         $this->form->connections(['email' => [['to' => 'test@example.com']]])->save();
         $events = $this->recordSubmissionEvents();
 
-        Event::listen(SubmissionCreating::class, fn () => false);
+        Event::listen(SubmissionCreating::class, fn (): false => false);
 
         $result = $this->action()->submit(['email' => 'bob@example.com']);
 
@@ -1618,7 +1618,7 @@ class SubmitFormTest extends TestCase
 
         $form = $this->uploadForm();
 
-        Event::listen(FormSubmitted::class, fn () => false);
+        Event::listen(FormSubmitted::class, fn (): false => false);
 
         $action = app(SubmitForm::class)->form($form)->page('main');
 
@@ -1645,7 +1645,7 @@ class SubmitFormTest extends TestCase
 
         $form = $this->multiPageUploadForm();
 
-        Event::listen(FormSubmitted::class, fn () => false);
+        Event::listen(FormSubmitted::class, fn (): false => false);
 
         $result = app(SubmitForm::class)->form($form)->page('one')->submit(
             data: [],
@@ -1775,7 +1775,7 @@ class SubmitFormTest extends TestCase
 
         $form = $this->uploadForm();
 
-        Event::listen(FormSubmitted::class, fn () => false);
+        Event::listen(FormSubmitted::class, fn (): false => false);
 
         try {
             app(SubmitForm::class)
@@ -1994,7 +1994,7 @@ class SubmitFormTest extends TestCase
     {
         $form = $this->multiPageForm();
 
-        Event::listen(FormSubmitted::class, fn () => false);
+        Event::listen(FormSubmitted::class, fn (): false => false);
 
         $result = app(SubmitForm::class)
             ->form($form)

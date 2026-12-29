@@ -24,7 +24,7 @@ class NavController extends Controller
             'userPreferencesUrl' => cp_route('preferences.nav.user.edit'),
             'defaultPreferences' => Preference::default()->hasPreference('nav') ? ['nav' => true] : [],
             'defaultPreferencesUrl' => cp_route('preferences.nav.default.edit'),
-            'roles' => Role::all()->map(fn ($role) => [
+            'roles' => Role::all()->map(fn ($role): array => [
                 'handle' => $role->handle(),
                 'title' => __($role->title()),
                 'preferences' => $role->hasPreference('nav') ? ['nav' => true] : [],

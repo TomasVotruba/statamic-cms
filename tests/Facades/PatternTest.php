@@ -27,7 +27,7 @@ class PatternTest extends TestCase
             'foo_' => 'foo\_',
             '_foo_' => '\_foo\_',
             'f_o' => 'f\_o',
-        ])->mapWithKeys(fn ($expected, $string) => [$string => [$string, $expected]])->all();
+        ])->mapWithKeys(fn ($expected, $string): array => [$string => [$string, $expected]])->all();
     }
 
     #[Test]
@@ -58,6 +58,6 @@ class PatternTest extends TestCase
             '%/' => '^.*\/$',
             '/%' => '^\/.*$',
             '%/%' => '^.*\/.*$',
-        ])->mapWithKeys(fn ($expected, $string) => [$string => [$string, $expected]])->all();
+        ])->mapWithKeys(fn ($expected, $string): array => [$string => [$string, $expected]])->all();
     }
 }

@@ -121,12 +121,12 @@ abstract class IteratorBuilder extends Builder
 
     private function intersectItems($entries, $filteredEntries)
     {
-        if ($filteredEntries->contains(fn ($entry) => ! is_object($entry))) {
+        if ($filteredEntries->contains(fn ($entry): bool => ! is_object($entry))) {
             return $entries->filter(fn ($entry) => $filteredEntries->contains($entry));
         }
 
         // Both are taken from the same items, so an object can be looked up rather than compared with each of the others.
-        $filtered = $filteredEntries->mapWithKeys(fn ($entry) => [spl_object_id($entry) => true])->all();
+        $filtered = $filteredEntries->mapWithKeys(fn ($entry): array => [spl_object_id($entry) => true])->all();
 
         return $entries->filter(fn ($entry) => is_object($entry)
             ? isset($filtered[spl_object_id($entry)])

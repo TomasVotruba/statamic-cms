@@ -15,7 +15,7 @@ class AddonsController extends CpController
         $this->authorize('index', Addon::class);
 
         return Inertia::render('addons/Index', [
-            'addons' => Facades\Addon::all()->map(fn (Addon $addon) => [
+            'addons' => Facades\Addon::all()->map(fn (Addon $addon): array => [
                 'name' => $addon->name(),
                 'version' => $addon->version(),
                 'developer' => $addon->developer() ?? $addon->marketplaceSellerSlug(),

@@ -123,7 +123,7 @@ final class InstallableModule extends Module
     {
         return $this
             ->exportPaths()
-            ->flatMap(fn ($path) => $this->expandExportDirectoriesToFiles($path));
+            ->flatMap(fn ($path): Collection => $this->expandExportDirectoriesToFiles($path));
     }
 
     /**
@@ -142,12 +142,12 @@ final class InstallableModule extends Module
             $paths = collect($this->files->allFiles($from))
                 ->map
                 ->getPathname()
-                ->mapWithKeys(fn ($path) => [
+                ->mapWithKeys(fn ($path): array => [
                     $path => str_replace($from, $to, $path),
                 ]);
         }
 
-        return $paths->mapWithKeys(fn ($to, $from) => [
+        return $paths->mapWithKeys(fn ($to, $from): array => [
             Path::tidy($from) => Path::tidy($this->convertInstallableToDestinationPath($to)),
         ]);
     }

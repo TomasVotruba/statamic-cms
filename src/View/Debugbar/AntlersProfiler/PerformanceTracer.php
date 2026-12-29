@@ -148,9 +148,9 @@ class PerformanceTracer implements RuntimeTracerContract
         $report = [];
 
         foreach ($files as $file) {
-            $fileItems = collect($this->nodePerformanceItems)->where(fn (PerformanceObject $item) => $item->path == $file);
+            $fileItems = collect($this->nodePerformanceItems)->where(fn (PerformanceObject $item): bool => $item->path == $file);
 
-            $reportItems = $fileItems->where(fn (PerformanceObject $item) => $item->hasParent == false)->values()->all();
+            $reportItems = $fileItems->where(fn (PerformanceObject $item): bool => $item->hasParent == false)->values()->all();
 
             $rootItem = new PerformanceObject($this->firstSampleTime);
             $rootItem->path = $file;

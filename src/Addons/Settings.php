@@ -88,7 +88,7 @@ abstract class Settings implements Contract
         }
 
         $defaults = $blueprint->fields()->all()
-            ->mapWithKeys(fn ($field) => [$field->handle() => $field->defaultValue()])
+            ->mapWithKeys(fn ($field): array => [$field->handle() => $field->defaultValue()])
             ->whereNotNull()
             ->all();
 

@@ -25,9 +25,9 @@ class DeleteTemporaryAttachments extends DeleteTemporaryFiles
         $basePath = config('statamic.system.file_uploads_path', 'statamic/file-uploads');
 
         $submission->form()->blueprint()->fields()->all()
-            ->filter(fn (Field $field) => $field->type() === 'form_upload' && ! $field->fieldtype()->config('store'))
+            ->filter(fn (Field $field): bool => $field->type() === 'form_upload' && ! $field->fieldtype()->config('store'))
             ->each(fn (Field $field) => Collection::wrap($submission->get($field->handle(), []))
-                ->reject(fn ($path) => str_contains($path, '..'))
+                ->reject(fn ($path): bool => str_contains($path, '..'))
                 ->each(fn ($path) => $disk->delete("{$basePath}/{$path}")));
     }
 }

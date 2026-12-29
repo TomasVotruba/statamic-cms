@@ -453,7 +453,7 @@ class Color
             'dark-chart-4-legend' => self::Orange[500],
             'dark-chart-5-legend' => self::Indigo[200],
         ])
-            ->filter(fn ($color, $name) => str($name)->startsWith('dark-') ? $dark : ! $dark)
+            ->filter(fn ($color, $name): bool => str($name)->startsWith('dark-') ? $dark : ! $dark)
             ->all();
     }
 

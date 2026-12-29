@@ -57,7 +57,7 @@ class CommandPaletteTest extends TestCase
             ->assertStatus(200);
 
         $navigationCommands = collect(CommandPalette::build())
-            ->filter(fn ($item) => $item['category'] === 'Navigation')
+            ->filter(fn ($item): bool => $item['category'] === 'Navigation')
             ->map(fn ($item) => Arr::except($item, 'category'))
             ->all();
 

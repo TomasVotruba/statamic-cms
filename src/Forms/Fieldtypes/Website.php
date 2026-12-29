@@ -42,7 +42,7 @@ class Website extends FormFieldtype
     {
         $rules = (array) $this->config('validate', []);
 
-        $hasRule = collect($rules)->contains(fn ($rule) => is_string($rule) && ($rule === 'url' || str_starts_with($rule, 'url:')));
+        $hasRule = collect($rules)->contains(fn ($rule): bool => is_string($rule) && ($rule === 'url' || str_starts_with($rule, 'url:')));
 
         return $hasRule ? array_values($rules) : [...array_values($rules), 'url'];
     }

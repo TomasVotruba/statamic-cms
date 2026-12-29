@@ -54,7 +54,7 @@ trait ManagesFormFields
             ->map(fn ($class) => app($class))
             ->filter->selectableInForms()
             ->reject(fn ($fieldtype) => $fieldtypesPortedToFormFieldtypes->contains($fieldtype->handle()))
-            ->map(fn ($fieldtype) => (new Fallback)->wrapping($fieldtype))
+            ->map(fn ($fieldtype): Fallback => (new Fallback)->wrapping($fieldtype))
             ->values();
 
         return $formFieldtypes->merge($legacySelectableFieldtypes)->sortBy->title()->values();
@@ -163,13 +163,13 @@ trait ManagesFormFields
                     ->map(function (array $rule) {
                         $rule['conditions'] = collect($rule['conditions'] ?? [])
                             ->map(fn (array $condition) => Arr::only($condition, ['join', 'field', 'operator', 'value']))
-                            ->filter(fn (array $condition) => $condition['field'] && $condition['value'] !== null && $condition['value'] !== '')
+                            ->filter(fn (array $condition): bool => $condition['field'] && $condition['value'] !== null && $condition['value'] !== '')
                             ->values()
                             ->all();
 
                         return $rule;
                     })
-                    ->reject(fn (array $rule) => empty($rule['conditions']) || empty($rule['destination']))
+                    ->reject(fn (array $rule): bool => empty($rule['conditions']) || empty($rule['destination']))
                     ->values()
                     ->all(),
                 'sections' => collect($page['sections'])->map(function (array $section) {
@@ -177,7 +177,7 @@ trait ManagesFormFields
                         'display' => $section['display'] ?? null,
                         ...Arr::except($section, ['_id', 'collapsed', 'display', 'fields']),
                         'fields' => collect($section['fields'])
-                            ->reject(fn (array $field) => $field['type'] === 'link_fields')
+                            ->reject(fn (array $field): bool => $field['type'] === 'link_fields')
                             ->map(fn (array $field) => FormFieldTransformer::fromVue($field))
                             ->all(),
                     ]);

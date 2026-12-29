@@ -212,6 +212,6 @@ class AcmeConnector extends Connector
 
     public function routes(Router $router): void
     {
-        $router->post('/', fn () => 'processed')->name('process');
+        $router->post('/', fn (): string => 'processed')->name('process');
     }
 }

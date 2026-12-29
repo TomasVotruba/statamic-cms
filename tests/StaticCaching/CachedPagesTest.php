@@ -20,9 +20,9 @@ class CachedPagesTest extends TestCase
         $two = 'http://localhost/two';
         $this->mock(WarmableUrls::class)->shouldReceive('all')->twice()->andReturn(collect([$one, $two]));
         $cacher = $this->mock(Cacher::class);
-        $cacher->shouldReceive('hasCachedPage')->withArgs(fn ($request) => $request->getUri() === $one)
+        $cacher->shouldReceive('hasCachedPage')->withArgs(fn ($request): bool => $request->getUri() === $one)
             ->twice()->andReturn(true, false);
-        $cacher->shouldReceive('hasCachedPage')->withArgs(fn ($request) => $request->getUri() === $two)
+        $cacher->shouldReceive('hasCachedPage')->withArgs(fn ($request): bool => $request->getUri() === $two)
             ->twice()->andReturn(false, true);
 
         $this->assertSame(['cached' => 1, 'total' => 2, 'uncached' => 1], (new CachedPages($cacher))->coverage());

@@ -12,7 +12,7 @@ trait RedirectsToFirstAssetContainer
     public function redirectToFirstContainer()
     {
         $firstContainerInNav = Nav::build()->pluck('items')->flatten()
-            ->filter(fn (NavItem $navItem) => $navItem->url() === cp_route('assets.index'))
+            ->filter(fn (NavItem $navItem): bool => $navItem->url() === cp_route('assets.index'))
             ->map(fn (NavItem $navItem) => $navItem->resolveChildren()->children()?->first())
             ->first();
 

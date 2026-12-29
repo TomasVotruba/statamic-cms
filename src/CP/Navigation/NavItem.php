@@ -480,8 +480,8 @@ class NavItem
         }
 
         return collect($active)
-            ->map(fn ($pattern) => preg_quote(config('statamic.cp.route'), '#').'/'.$pattern)
-            ->filter(fn ($pattern) => preg_match('#'.$pattern.'#', request()->decodedPath()) === 1)
+            ->map(fn ($pattern): string => preg_quote(config('statamic.cp.route'), '#').'/'.$pattern)
+            ->filter(fn ($pattern): bool => preg_match('#'.$pattern.'#', request()->decodedPath()) === 1)
             ->isNotEmpty();
     }
 

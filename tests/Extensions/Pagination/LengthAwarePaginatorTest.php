@@ -31,7 +31,7 @@ class LengthAwarePaginatorTest extends TestCase
     #[Test]
     public function it_uses_the_query_string_resolver()
     {
-        LengthAwarePaginator::queryStringResolver(fn () => [
+        LengthAwarePaginator::queryStringResolver(fn (): array => [
             '__recache' => 'test-token',
             'filter' => 'news',
         ]);

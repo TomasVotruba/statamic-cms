@@ -15,7 +15,7 @@ class ClientTest extends TestCase
     {
         Guzzle::shouldReceive('request')
             ->once()
-            ->withArgs(fn ($method, $endpoint, $options) => $options['headers']['user-agent'] === 'Statamic/3.0.0-testing')
+            ->withArgs(fn ($method, $endpoint, $options): bool => $options['headers']['user-agent'] === 'Statamic/3.0.0-testing')
             ->andReturn(new Response(200, [], '{}'));
 
         (new Client)->get('packages');

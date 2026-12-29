@@ -54,7 +54,7 @@ class FormUpload extends Fieldtype
 
         $values = Arr::wrap($values);
 
-        $ids = collect($values)->map(fn ($value) => $this->container()->handle().'::'.$value)->all();
+        $ids = collect($values)->map(fn ($value): string => $this->container()->handle().'::'.$value)->all();
 
         $query = new OrderedQueryBuilder($this->container()->queryAssets()->whereIn('path', $values), $ids);
 

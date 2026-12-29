@@ -343,7 +343,7 @@ class FormFieldsTest extends TestCase
 
         $this->assertEveryItemIsInstanceOf(FormField::class, $fields->all());
         $this->assertEquals(['imported_field', 'prefixed_imported_field', 'renamed_imported_field'], $fields->keys()->all());
-        $this->assertEveryItem($fields->map->type()->values()->all(), fn (string $type) => $type === 'text');
+        $this->assertEveryItem($fields->map->type()->values()->all(), fn (string $type): bool => $type === 'text');
     }
 
     #[Test]

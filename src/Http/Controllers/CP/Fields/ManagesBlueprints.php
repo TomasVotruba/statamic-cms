@@ -75,7 +75,7 @@ trait ManagesBlueprints
         $fields = $blueprint->fields();
 
         $handles = $fields->items()
-            ->flatMap(fn ($config) => array_values($fields->createFields($config)))
+            ->flatMap(fn ($config): array => array_values($fields->createFields($config)))
             ->map->handle();
 
         if ($handle = $handles->duplicates()->first()) {

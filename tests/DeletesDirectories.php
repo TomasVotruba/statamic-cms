@@ -38,7 +38,7 @@ trait DeletesDirectories
     // `@`. Pest reports warnings that `@` silenced, which would flood every run.
     protected function removePath(string $path): bool
     {
-        set_error_handler(fn () => true);
+        set_error_handler(fn (): true => true);
 
         try {
             return unlink($path) || rmdir($path);

@@ -46,7 +46,7 @@ class EmailConnectionAddress implements ValidationRule
         }
 
         collect(explode(',', $value))
-            ->map(fn ($address) => trim($address))
+            ->map(fn ($address): string => trim($address))
             ->filter()
             ->each(function ($email) use ($fail) {
                 if (Str::contains($email, '<') && preg_match('/^(.*) \<(.*)\>$/', $email, $matches)) {

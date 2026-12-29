@@ -168,7 +168,7 @@ EOT;
 
         $this->mock(Session::class, fn ($mock) => $mock
             ->shouldReceive('pushRegion')
-            ->withArgs(fn ($arg1, $arg2, $arg3) => array_keys($arg2) === $expectedFields)
+            ->withArgs(fn ($arg1, $arg2, $arg3): bool => array_keys($arg2) === $expectedFields)
             ->once()->andReturn($region));
 
         $this->assertEquals('the placeholder', $this->tag($template, $context));
@@ -194,7 +194,7 @@ EOT;
 
         $this->mock(Session::class, fn ($mock) => $mock
             ->shouldReceive('pushRegion')
-            ->withArgs(fn ($arg1, $arg2, $arg3) => array_keys($arg2) === $expectedFields)
+            ->withArgs(fn ($arg1, $arg2, $arg3): bool => array_keys($arg2) === $expectedFields)
             ->once()->andReturn($region));
 
         $this->assertEquals('the placeholder', $this->tag($template, $context));

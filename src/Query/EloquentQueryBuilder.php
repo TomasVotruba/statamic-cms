@@ -87,7 +87,7 @@ abstract class EloquentQueryBuilder implements Builder
             return $items->map(fn ($item) => $resolver($item, $column))->values();
         }
 
-        return $items->mapWithKeys(fn ($item) => [$resolver($item, $key) => $resolver($item, $column)]);
+        return $items->mapWithKeys(fn ($item): array => [$resolver($item, $key) => $resolver($item, $column)]);
     }
 
     public function first()

@@ -91,7 +91,7 @@ class Manager
         );
 
         return collect($presets)
-            ->flatMap(fn ($size, $name) => [
+            ->flatMap(fn ($size, $name): array => [
                 "cp_thumbnail_{$name}_landscape" => ['w' => $size, 'h' => $size, 'fit' => 'contain'],
                 "cp_thumbnail_{$name}_portrait" => ['h' => $size, 'fit' => 'contain'],
                 "cp_thumbnail_{$name}_square" => ['w' => $size, 'h' => $size],

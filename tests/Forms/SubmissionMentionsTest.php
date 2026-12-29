@@ -29,7 +29,7 @@ class SubmissionMentionsTest extends TestCase
         $this->makeGlobalSet('company', 'Company', [
             'name' => ['type' => 'text', 'display' => 'Name'],
         ]);
-        Form::addMention('shop.owner', 'Owner', fn () => 'x');
+        Form::addMention('shop.owner', 'Owner', fn (): string => 'x');
 
         $form = $this->makeForm();
 
@@ -139,7 +139,7 @@ class SubmissionMentionsTest extends TestCase
     {
         foreach (['owner', 'shop owner.name', 'shop.na!me', 'site.custom', 'form.custom', 'globals.company.name', 'config.custom'] as $handle) {
             try {
-                Form::addMention($handle, 'Label', fn () => 'x');
+                Form::addMention($handle, 'Label', fn (): string => 'x');
                 $this->fail("Handle [{$handle}] should have been rejected.");
             } catch (InvalidArgumentException $e) {
                 $this->assertStringContainsString($handle, $e->getMessage());

@@ -55,7 +55,7 @@ class FormFieldTest extends TestCase
 
         FormFieldtypeRepository::shouldReceive('find')
             ->with('the_fieldtype')
-            ->andReturnUsing(fn () => clone $fieldtype);
+            ->andReturnUsing(fn (): object => clone $fieldtype);
         $field = new FormField('test', ['type' => 'the_fieldtype', 'foo' => 'bar']);
 
         // The fieldtype from the repository should not have the field attached.

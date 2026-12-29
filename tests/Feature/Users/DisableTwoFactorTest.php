@@ -39,7 +39,7 @@ class DisableTwoFactorTest extends TestCase
         $this->assertNull($user->two_factor_recovery_codes);
         $this->assertNull($user->two_factor_secret);
 
-        Event::assertDispatched(TwoFactorAuthenticationDisabled::class, fn ($event) => $event->user->id === $user->id);
+        Event::assertDispatched(TwoFactorAuthenticationDisabled::class, fn ($event): bool => $event->user->id === $user->id);
     }
 
     #[Test]
@@ -65,7 +65,7 @@ class DisableTwoFactorTest extends TestCase
         $this->assertNull($user->two_factor_recovery_codes);
         $this->assertNull($user->two_factor_secret);
 
-        Event::assertDispatched(TwoFactorAuthenticationDisabled::class, fn ($event) => $event->user->id === $user->id);
+        Event::assertDispatched(TwoFactorAuthenticationDisabled::class, fn ($event): bool => $event->user->id === $user->id);
     }
 
     #[Test]
@@ -86,7 +86,7 @@ class DisableTwoFactorTest extends TestCase
         $this->assertNotNull($user->two_factor_recovery_codes);
         $this->assertNotNull($user->two_factor_secret);
 
-        Event::assertNotDispatched(TwoFactorAuthenticationDisabled::class, fn ($event) => $event->user->id === $user->id);
+        Event::assertNotDispatched(TwoFactorAuthenticationDisabled::class, fn ($event): bool => $event->user->id === $user->id);
     }
 
     private function user()

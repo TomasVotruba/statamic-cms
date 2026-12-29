@@ -115,8 +115,8 @@ class DefaultInvalidator implements Invalidator
         // The route can reference any field, e.g. {year}/{month}/{day}/{slug}.
         $original = collect(Antlers::identifiers($this->convertToAntlers($route)))
             ->filter(fn ($identifier) => $this->routeIdentifierIsDirty($entry, $identifier))
-            ->mapWithKeys(fn ($identifier) => [$identifier => $this->originalRouteValue($entry, $identifier)])
-            ->filter(fn ($value) => ! is_null($value));
+            ->mapWithKeys(fn ($identifier): array => [$identifier => $this->originalRouteValue($entry, $identifier)])
+            ->filter(fn ($value): bool => ! is_null($value));
 
         if ($original->isEmpty()) {
             return [];
@@ -292,7 +292,7 @@ class DefaultInvalidator implements Invalidator
         // includes the current site's path and never matches the host-only cached domains.
         $prefixedRelativeUrls = collect($sites)->flatMap(fn ($site) => $rules
             ->reject(fn (string $rule) => URL::isAbsolute($rule))
-            ->map(fn (string $rule) => $site->absoluteUrl().'/'.$rule));
+            ->map(fn (string $rule): string => $site->absoluteUrl().'/'.$rule));
 
         // The cacher removes the final character of wildcard rules, so keep the asterisk last.
         return $absoluteUrls->concat($prefixedRelativeUrls)
@@ -316,7 +316,7 @@ class DefaultInvalidator implements Invalidator
 
                 return true;
             })
-            ->map(fn (string $rule) => (string) Antlers::parse($rule, $context))
+            ->map(fn (string $rule): string => (string) Antlers::parse($rule, $context))
             ->filter();
     }
 

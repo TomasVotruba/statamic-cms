@@ -23,6 +23,6 @@ class CollectionsQuery extends Query
     {
         $allowed = ResourceAuthorizer::allowedSubResources('graphql', 'collections');
 
-        return Collection::all()->filter(fn ($collection) => in_array($collection->handle(), $allowed));
+        return Collection::all()->filter(fn ($collection): bool => in_array($collection->handle(), $allowed));
     }
 }

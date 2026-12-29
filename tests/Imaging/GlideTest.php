@@ -223,7 +223,7 @@ class GlideTest extends TestCase
             'statamic.assets.image_manipulation.cache_path' => public_path('imgcache'),
         ]);
 
-        Log::shouldReceive('warning')->once()->withArgs(fn ($message) => str_contains($message, 'hybrid'));
+        Log::shouldReceive('warning')->once()->withArgs(fn ($message): bool => str_contains($message, 'hybrid'));
 
         (new GlideServiceProvider($this->app))->boot();
         (new GlideServiceProvider($this->app))->boot();
@@ -266,14 +266,14 @@ class GlideTest extends TestCase
     public static function hybridItemProvider()
     {
         return [
-            'asset' => [fn ($test) => [$test->createAsset(), ['w' => 100]]],
+            'asset' => [fn ($test): array => [$test->createAsset(), ['w' => 100]]],
             'asset with auto crop' => [function ($test) {
                 config(['statamic.assets.auto_crop' => true]);
 
                 return [$test->createAsset(), ['w' => 100, 'h' => 50]];
             }],
-            'asset with reserved characters in its filename' => [fn ($test) => [$test->createAsset('foo/photo #1.jpg'), ['w' => 100]]],
-            'asset id' => [fn ($test) => [$test->createAsset()->id(), ['w' => 100]]],
+            'asset with reserved characters in its filename' => [fn ($test): array => [$test->createAsset('foo/photo #1.jpg'), ['w' => 100]]],
+            'asset id' => [fn ($test): array => [$test->createAsset()->id(), ['w' => 100]]],
             'asset on a subdirectory site' => [function ($test) {
                 $test->setSites([
                     'english' => ['url' => '/', 'locale' => 'en_US'],
@@ -289,7 +289,7 @@ class GlideTest extends TestCase
 
                 return [$test->createAsset('foo/clip.mp4'), ['w' => 100]];
             }],
-            'path' => [fn ($test) => [$test->createPublicImage('test-path.jpg'), ['w' => 100]]],
+            'path' => [fn ($test): array => [$test->createPublicImage('test-path.jpg'), ['w' => 100]]],
             'remote url' => [function ($test) {
                 $test->bindRemoteImage();
 
@@ -305,8 +305,8 @@ class GlideTest extends TestCase
 
                 return ['https://example.com/foo/photo%23one.jpg', ['w' => 100]];
             }],
-            'asset watermark' => [fn ($test) => [$test->createAsset(), ['w' => 100, 'mark' => $test->createAsset('foo/mark.png')]]],
-            'path watermark' => [fn ($test) => [$test->createAsset(), ['w' => 100, 'mark' => $test->createPublicImage('mark.png')]]],
+            'asset watermark' => [fn ($test): array => [$test->createAsset(), ['w' => 100, 'mark' => $test->createAsset('foo/mark.png')]]],
+            'path watermark' => [fn ($test): array => [$test->createAsset(), ['w' => 100, 'mark' => $test->createPublicImage('mark.png')]]],
             'remote url watermark' => [function ($test) {
                 $test->bindRemoteImage();
 
@@ -336,7 +336,7 @@ class GlideTest extends TestCase
         $image = UploadedFile::fake()->image('image.jpg', 10, 10);
         Glide::cacheDisk()->put($fakePath, file_get_contents($image->getPathname()));
 
-        Log::shouldReceive('warning')->once()->withArgs(fn ($message) => str_contains($message, 'served by PHP'));
+        Log::shouldReceive('warning')->once()->withArgs(fn ($message): bool => str_contains($message, 'served by PHP'));
 
         $this->get('/img/'.$fakePath)->assertOk();
         $this->get('/img/'.$fakePath)->assertOk();
@@ -413,7 +413,7 @@ class GlideTest extends TestCase
     #[DefineEnvironment('hybridCaching')]
     public function hybrid_caching_generates_image_on_first_request_by_url()
     {
-        $this->app->bind(RemoteUrlValidator::class, fn () => new RemoteUrlValidator(function () {
+        $this->app->bind(RemoteUrlValidator::class, fn (): RemoteUrlValidator => new RemoteUrlValidator(function () {
             throw new \Exception('The host should not be resolved when building a URL.');
         }));
 
@@ -622,7 +622,7 @@ class GlideTest extends TestCase
     private function generatedImagePaths()
     {
         return File::getFilesRecursively($this->glideCachePath())
-            ->map(fn ($path) => (string) Str::of($path)->after($this->glideCachePath().'/'))
+            ->map(fn ($path): string => (string) Str::of($path)->after($this->glideCachePath().'/'))
             ->all();
     }
 
@@ -679,7 +679,7 @@ class GlideTest extends TestCase
 
     private function bindRemoteImage()
     {
-        $this->app->bind(RemoteUrlValidator::class, fn () => new RemoteUrlValidator(fn () => [['ip' => '93.184.216.34']]));
+        $this->app->bind(RemoteUrlValidator::class, fn (): RemoteUrlValidator => new RemoteUrlValidator(fn (): array => [['ip' => '93.184.216.34']]));
 
         $this->app->bind('statamic.imaging.guzzle', function () {
             $file = UploadedFile::fake()->image('', 30, 60);
@@ -696,7 +696,7 @@ class GlideTest extends TestCase
             $mock->shouldReceive('extractThumbnail')->andReturnUsing(function ($input, $output) {
                 $thumbnail = UploadedFile::fake()->image('thumbnail.jpg', 30, 60);
 
-                return tap($output, fn () => file_put_contents($output, file_get_contents($thumbnail->getPathname())));
+                return tap($output, fn (): int|false => file_put_contents($output, file_get_contents($thumbnail->getPathname())));
             });
         });
     }

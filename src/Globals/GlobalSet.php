@@ -142,7 +142,7 @@ class GlobalSet implements ContainsQueryableValues, Contract
             ->each(fn ($site) => $this->makeLocalization($site)->save());
 
         $localizations
-            ->filter(fn ($localization) => ! $this->sites()->contains($localization->locale()))
+            ->filter(fn ($localization): bool => ! $this->sites()->contains($localization->locale()))
             ->each->delete();
     }
 

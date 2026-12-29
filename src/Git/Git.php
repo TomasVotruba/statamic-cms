@@ -301,7 +301,7 @@ class Git
     protected function shellQuotePaths(Collection $paths): string
     {
         return collect($paths)
-            ->map(fn ($path) => '"'.$path.'"')
+            ->map(fn ($path): string => '"'.$path.'"')
             ->implode(' ');
     }
 }

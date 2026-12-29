@@ -143,7 +143,7 @@ class ReplicatorSetController extends CpController
                 if (isset($field['import']) || (isset($field['field']) && is_string($field['field']))) {
                     return (new Fields([$field]))
                         ->all()
-                        ->map(fn (Field $field) => [
+                        ->map(fn (Field $field): array => [
                             'handle' => $field->handle(),
                             'field' => $field->config(),
                         ])

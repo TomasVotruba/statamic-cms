@@ -254,7 +254,7 @@ class OAuthCallbackTest extends TestCase
         $response->assertSessionHas('login.id', 'user-1');
         // The provider is remembered through the challenge so re-auth-on-expiry still works.
         $response->assertSessionHas('oauth-provider', 'test');
-        Event::assertDispatched(TwoFactorAuthenticationChallenged::class, fn ($event) => $event->user->id() === 'user-1');
+        Event::assertDispatched(TwoFactorAuthenticationChallenged::class, fn ($event): bool => $event->user->id() === 'user-1');
     }
 
     #[Test]
@@ -322,7 +322,7 @@ class OAuthCallbackTest extends TestCase
         $user->merge([
             'two_factor_confirmed_at' => now()->timestamp,
             'two_factor_secret' => encrypt(app(TwoFactorAuthenticationProvider::class)->generateSecretKey()),
-            'two_factor_recovery_codes' => encrypt(json_encode(Collection::times(8, fn () => RecoveryCode::generate())->all())),
+            'two_factor_recovery_codes' => encrypt(json_encode(Collection::times(8, fn (): string => RecoveryCode::generate())->all())),
         ])->save();
 
         return $user;

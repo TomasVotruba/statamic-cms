@@ -108,7 +108,7 @@ class Collection implements Arrayable, ArrayAccess, AugmentableContract, Contain
                     return [$site => $siteRoute];
                 });
             })
-            ->afterSetter(fn () => $this->cachedRoutes = null)
+            ->afterSetter(fn (): null => $this->cachedRoutes = null)
             ->args(func_get_args());
     }
 
@@ -430,7 +430,7 @@ class Collection implements Arrayable, ArrayAccess, AugmentableContract, Contain
 
                 return collect($sites);
             })
-            ->afterSetter(fn () => $this->cachedRoutes = null)
+            ->afterSetter(fn (): null => $this->cachedRoutes = null)
             ->args(func_get_args());
     }
 

@@ -124,7 +124,7 @@ class BardItemsTest extends TestCase
         ];
 
         $items = $this->modify($data);
-        $mark = Arr::first(Arr::where($items, fn ($item) => $item['type'] === 'bold'));
+        $mark = Arr::first(Arr::where($items, fn ($item): bool => $item['type'] === 'bold'));
         $this->assertEquals($node, $mark['node']);
     }
 

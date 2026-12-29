@@ -15,7 +15,7 @@ class AuthorizeFilters extends Middleware
 
         $forbidden = collect($args['filter'] ?? [])
             ->keys()
-            ->filter(fn ($filter) => ! $allowedFilters->contains($filter));
+            ->filter(fn ($filter): bool => ! $allowedFilters->contains($filter));
 
         if ($forbidden->isNotEmpty()) {
             throw ValidationException::withMessages([

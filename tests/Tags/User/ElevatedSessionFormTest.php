@@ -126,7 +126,7 @@ class ElevatedSessionFormTest extends TestCase
     public function it_sends_verification_code_when_method_is_verification_code()
     {
         Notification::fake();
-        Str::createRandomStringsUsing(fn () => 'abc');
+        Str::createRandomStringsUsing(fn (): string => 'abc');
 
         $user = User::make()->email('foo@bar.com');
         $user->save();
@@ -200,7 +200,7 @@ class ElevatedSessionFormTest extends TestCase
     {
         $this->freezeTime();
         Notification::fake();
-        Str::createRandomStringsUsing(fn () => 'abc123');
+        Str::createRandomStringsUsing(fn (): string => 'abc123');
 
         $user = User::make()->email('foo@bar.com');
         $user->save();
@@ -220,7 +220,7 @@ class ElevatedSessionFormTest extends TestCase
     public function it_cannot_confirm_with_incorrect_verification_code()
     {
         Notification::fake();
-        Str::createRandomStringsUsing(fn () => 'abc123');
+        Str::createRandomStringsUsing(fn (): string => 'abc123');
 
         $user = User::make()->email('foo@bar.com');
         $user->save();

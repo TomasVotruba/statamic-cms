@@ -132,7 +132,7 @@ class ElevatedSessionTest extends TestCase
     public function it_can_get_status_of_elevated_session_when_session_has_expired_and_user_doesnt_have_a_password()
     {
         Notification::fake();
-        Str::createRandomStringsUsing(fn () => 'abc');
+        Str::createRandomStringsUsing(fn (): string => 'abc');
         $user = tap(User::make()->email('foo@bar.com')->makeSuper())->save();
         config(['statamic.users.elevated_session_duration' => 15]);
 
@@ -160,7 +160,7 @@ class ElevatedSessionTest extends TestCase
     public function when_getting_status_for_user_without_password_it_only_sends_notification_once()
     {
         Notification::fake();
-        Str::createRandomStringsUsing(fn () => 'abc');
+        Str::createRandomStringsUsing(fn (): string => 'abc');
         $user = tap(User::make()->email('foo@bar.com')->makeSuper())->save();
         config(['statamic.users.elevated_session_duration' => 15]);
 
@@ -333,7 +333,7 @@ class ElevatedSessionTest extends TestCase
     public static function nonStringConfirmationPayloads(): array
     {
         $file = fn () => UploadedFile::fake()->create('file.txt');
-        $array = fn () => ['secret'];
+        $array = fn (): array => ['secret'];
 
         $payloads = [];
 
@@ -532,7 +532,7 @@ class ElevatedSessionTest extends TestCase
     public function the_verification_code_will_be_sent_for_passwordless_user_when_loading_the_form()
     {
         Notification::fake();
-        Str::createRandomStringsUsing(fn () => 'abc');
+        Str::createRandomStringsUsing(fn (): string => 'abc');
 
         $this
             ->actingAs($user = tap(User::make()->email('foo@bar.com')->makeSuper())->save())
@@ -551,7 +551,7 @@ class ElevatedSessionTest extends TestCase
     public function the_verification_code_will_be_sent_for_passwordless_user_when_loading_the_form_once()
     {
         Notification::fake();
-        Str::createRandomStringsUsing(fn () => 'abc');
+        Str::createRandomStringsUsing(fn (): string => 'abc');
         $user = tap(User::make()->email('foo@bar.com')->makeSuper())->save();
 
         $request = function () use ($user) {
@@ -574,7 +574,7 @@ class ElevatedSessionTest extends TestCase
     public function the_verification_code_can_be_resent()
     {
         Notification::fake();
-        Str::createRandomStringsUsing(fn () => 'abc');
+        Str::createRandomStringsUsing(fn (): string => 'abc');
 
         $this
             ->actingAs($user = User::make()->email('foo@bar.com')->makeSuper())
@@ -642,7 +642,7 @@ class ElevatedSessionTest extends TestCase
     public function the_verification_code_will_not_be_sent_if_the_user_has_a_password()
     {
         Notification::fake();
-        Str::createRandomStringsUsing(fn () => 'abc');
+        Str::createRandomStringsUsing(fn (): string => 'abc');
 
         $this
             ->actingAs($this->user)
@@ -920,7 +920,7 @@ class ElevatedSessionTest extends TestCase
     public function frontend_verification_code_will_be_sent_for_passwordless_user_when_loading_the_form()
     {
         Notification::fake();
-        Str::createRandomStringsUsing(fn () => 'abc');
+        Str::createRandomStringsUsing(fn (): string => 'abc');
         config(['statamic.users.elevated_sessions_url' => null]);
 
         $this
@@ -940,7 +940,7 @@ class ElevatedSessionTest extends TestCase
     public function frontend_verification_code_can_be_resent()
     {
         Notification::fake();
-        Str::createRandomStringsUsing(fn () => 'abc');
+        Str::createRandomStringsUsing(fn (): string => 'abc');
 
         $this
             ->actingAs($user = User::make()->email('foo@bar.com')->makeSuper())

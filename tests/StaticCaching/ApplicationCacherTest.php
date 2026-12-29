@@ -457,7 +457,7 @@ class ApplicationCacherTest extends TestCase
     {
         $cache = app(Repository::class);
         $cacher = new ApplicationCacher($cache, ['base_url' => 'http://example.com']);
-        $urls = collect(range(1, 50))->mapWithKeys(fn ($i) => ["key{$i}" => "/page/{$i}"])->all();
+        $urls = collect(range(1, 50))->mapWithKeys(fn ($i): array => ["key{$i}" => "/page/{$i}"])->all();
         $cache->forever('static-cache:'.md5('http://example.com').'.urls', $urls);
         $cache->forever('static-cache:'.md5('http://another.com').'.urls', $urls);
 
@@ -467,7 +467,7 @@ class ApplicationCacherTest extends TestCase
         });
 
         $cacher->invalidateUrls([
-            ...collect(range(1, 40))->map(fn ($i) => "/page/{$i}")->all(),
+            ...collect(range(1, 40))->map(fn ($i): string => "/page/{$i}")->all(),
             '/page/4*',
             'http://another.com/page/1',
             'http://another.com/page/2',
@@ -498,7 +498,7 @@ class ApplicationCacherTest extends TestCase
 
         Event::assertDispatchedTimes(UrlInvalidated::class, 4);
         foreach (['http://base.com/foo', 'http://another.com/bar', 'http://base.com/blog/one', 'http://base.com/blog/two'] as $url) {
-            Event::assertDispatched(UrlInvalidated::class, fn ($event) => $event->url === $url);
+            Event::assertDispatched(UrlInvalidated::class, fn ($event): bool => $event->url === $url);
         }
     }
 
@@ -548,8 +548,8 @@ class ApplicationCacherTest extends TestCase
 
             return [
                 'events' => $events,
-                'urls' => collect($indexes)->keys()->mapWithKeys(fn ($domain) => [$domain => $cacher->getUrls($domain)->all()])->all(),
-                'responses' => collect($indexes)->flatMap(fn ($urls) => array_keys($urls))->filter(fn ($key) => $cache->has('static-cache:responses:'.$key))->values()->all(),
+                'urls' => collect($indexes)->keys()->mapWithKeys(fn ($domain): array => [$domain => $cacher->getUrls($domain)->all()])->all(),
+                'responses' => collect($indexes)->flatMap(fn ($urls): array => array_keys($urls))->filter(fn ($key) => $cache->has('static-cache:responses:'.$key))->values()->all(),
             ];
         };
 

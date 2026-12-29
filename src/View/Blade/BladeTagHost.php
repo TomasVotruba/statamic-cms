@@ -178,7 +178,7 @@ class BladeTagHost
     protected function addValueKey(array $value): array
     {
         return collect($value)
-            ->map(fn ($value) => ['value' => $value])
+            ->map(fn ($value): array => ['value' => $value])
             ->all();
     }
 

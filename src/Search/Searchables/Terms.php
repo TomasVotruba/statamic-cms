@@ -77,7 +77,7 @@ class Terms extends Provider
             ->keys()->all();
 
         // References are provided to this method without the prefix.
-        $refs = collect($refs)->map(fn ($ref) => $this->referencePrefix().'::'.$ref);
+        $refs = collect($refs)->map(fn ($ref): string => $this->referencePrefix().'::'.$ref);
 
         $terms = Term::query()->whereIn('id', $ids)->get();
 

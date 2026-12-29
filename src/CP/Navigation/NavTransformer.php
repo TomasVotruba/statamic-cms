@@ -54,7 +54,7 @@ class NavTransformer
         $coreSections = $this->coreNav->pluck('display');
 
         return collect($submitted)
-            ->filter(fn ($section) => Arr::get($section, 'items', []) || $coreSections->contains($section['display_original']))
+            ->filter(fn ($section): bool => Arr::get($section, 'items', []) || $coreSections->contains($section['display_original']))
             ->all();
     }
 
@@ -136,7 +136,7 @@ class NavTransformer
     protected function transformItems($items, $parentId, $transformingChildItems = false)
     {
         return collect($items)
-            ->map(fn ($item) => array_merge($item, ['id' => $this->transformItemId($item, $item['id'], $parentId, $items)]))
+            ->map(fn ($item): array => array_merge($item, ['id' => $this->transformItemId($item, $item['id'], $parentId, $items)]))
             ->keyBy('id')
             ->map(fn ($item, $itemId) => $this->transformItem($item, $itemId, $transformingChildItems))
             ->all();
@@ -163,7 +163,7 @@ class NavTransformer
         }
 
         $itemsWithSameId = collect($items)
-            ->filter(fn ($item) => $item['id'] === $id)
+            ->filter(fn ($item): bool => $item['id'] === $id)
             ->count();
 
         if ($itemsWithSameId > 1) {
@@ -200,7 +200,7 @@ class NavTransformer
         $children = $this->transformItems(Arr::get($item, 'children', []), $itemId, true);
 
         $childrenHaveModifications = collect($children)
-            ->reject(fn ($item) => $item['action'] === '@inherit')
+            ->reject(fn ($item): bool => $item['action'] === '@inherit')
             ->isNotEmpty();
 
         if ($childrenHaveModifications && $transformed['action'] === '@inherit') {
@@ -267,8 +267,8 @@ class NavTransformer
             ->intersect($newList)
             ->values()
             ->zip($newList)
-            ->reject(fn ($pair) => is_null($pair->first()))
-            ->reject(fn ($pair) => $pair->first() === $pair->last())
+            ->reject(fn ($pair): bool => is_null($pair->first()))
+            ->reject(fn ($pair): bool => $pair->first() === $pair->last())
             ->isNotEmpty();
 
         if (! $itemsAreReordered) {
@@ -353,7 +353,7 @@ class NavTransformer
             ->pipe(fn ($sections) => $this->rejectInherits($sections));
 
         $reorder = collect(Arr::get($this->config, 'reorder') ?: [])
-            ->reject(fn ($section) => $section === 'top_level')
+            ->reject(fn ($section): bool => $section === 'top_level')
             ->values()
             ->all();
 
@@ -450,7 +450,7 @@ class NavTransformer
      */
     protected function rejectInherits($items)
     {
-        $items = collect($items)->reject(fn ($item) => $item === '@inherit');
+        $items = collect($items)->reject(fn ($item): bool => $item === '@inherit');
 
         if ($items->count() === 0) {
             return null;

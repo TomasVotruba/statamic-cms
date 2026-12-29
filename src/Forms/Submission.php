@@ -77,7 +77,7 @@ class Submission implements Augmentable, ContainsQueryableValues, SubmissionCont
             return $this->traitData();
         }
 
-        [$internal, $data] = collect($data)->partition(fn ($value, $key) => $this->isInternalKey($key));
+        [$internal, $data] = collect($data)->partition(fn ($value, $key): bool => $this->isInternalKey($key));
 
         // A full data replacement would otherwise drop the internal lifecycle
         // keys, so carry over the existing _partial, _marked_spam_at, _site and _fake values
@@ -262,7 +262,7 @@ class Submission implements Augmentable, ContainsQueryableValues, SubmissionCont
         $fields = $this->fields();
 
         return collect($uploadedFiles)
-            ->filter(fn ($files, $handle) => in_array($fields->get($handle)['type'] ?? null, ['assets', 'files', 'form_upload']))
+            ->filter(fn ($files, $handle): bool => in_array($fields->get($handle)['type'] ?? null, ['assets', 'files', 'form_upload']))
             ->map(fn ($files, $handle) => match ($fields->get($handle)['type']) {
                 'form_upload' => FormFileUpload::field($fields->get($handle), $this->id())->upload($files),
                 'assets' => AssetsUploader::field($fields->get($handle))->upload($files),
@@ -377,7 +377,7 @@ class Submission implements Augmentable, ContainsQueryableValues, SubmissionCont
         // Jobs that can't report success are treated as done once dispatched, so they go
         // first and the temporary files they may need survive until they've been handed off.
         [$countable, $uncountable] = collect($this->connectionJobs())
-            ->partition(fn ($job) => RecordConnectionSuccess::isAttachable($job))
+            ->partition(fn ($job): bool => RecordConnectionSuccess::isAttachable($job))
             ->map->values()
             ->map->all();
 
@@ -417,7 +417,7 @@ class Submission implements Augmentable, ContainsQueryableValues, SubmissionCont
     private function shouldDeleteTemporaryFiles(): bool
     {
         return $this->form()->blueprint()->fields()->all()
-            ->contains(fn (Field $field) => in_array($field->type(), ['files', 'form_upload']));
+            ->contains(fn (Field $field): bool => in_array($field->type(), ['files', 'form_upload']));
     }
 
     public function deleteQuietly()

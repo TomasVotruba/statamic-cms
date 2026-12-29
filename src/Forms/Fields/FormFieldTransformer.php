@@ -183,7 +183,7 @@ class FormFieldTransformer extends FieldTransformer
         }
 
         return collect($fieldset->fields()->all())
-            ->mapWithKeys(fn (Field $field) => [$field->handle() => [
+            ->mapWithKeys(fn (Field $field): array => [$field->handle() => [
                 ...static::fieldPreview($field),
                 'icon' => $field->fieldtype()->icon(),
             ]])

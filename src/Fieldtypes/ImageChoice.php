@@ -43,7 +43,7 @@ class ImageChoice extends Fieldtype
     private function normalizedOptions(): array
     {
         return collect($this->config('options'))
-            ->filter(fn ($option) => is_array($option))
+            ->filter(fn ($option): bool => is_array($option))
             ->reject(fn (array $option): bool => $option['hidden'] ?? false)
             ->values()
             ->map(function (array $option, int $index): ?array {

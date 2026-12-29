@@ -84,7 +84,7 @@ class NavPreferencesNormalizer
             ->normalizeToInheritsFromReorder($sections, $reorder)
             ->prepend($sections->pull('top_level') ?? '@inherit', 'top_level')
             ->map(fn ($config, $section) => $this->normalizeSectionConfig($config, $section))
-            ->reject(fn ($config) => $config['action'] === '@inherit' && ! $reorder)
+            ->reject(fn ($config): bool => $config['action'] === '@inherit' && ! $reorder)
             ->map(fn ($config) => $this->removeInheritFromConfig($config))
             ->all();
 
@@ -133,7 +133,7 @@ class NavPreferencesNormalizer
             ->map(fn ($config, $itemId) => $this->normalizeItemConfig($itemId, $config, $sectionKey))
             ->keyBy(fn ($config, $itemId) => $this->normalizeItemId($itemId, $config))
             ->filter()
-            ->reject(fn ($config) => $config['action'] === '@inherit' && ! $reorder)
+            ->reject(fn ($config): bool => $config['action'] === '@inherit' && ! $reorder)
             ->all();
 
         $normalized->put('items', $items);
@@ -301,7 +301,7 @@ class NavPreferencesNormalizer
 
         return collect($reorder)
             ->flip()
-            ->map(fn () => '@inherit')
+            ->map(fn (): string => '@inherit')
             ->merge($items);
     }
 

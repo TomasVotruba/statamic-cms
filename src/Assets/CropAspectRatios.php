@@ -20,7 +20,7 @@ class CropAspectRatios
         }
 
         return collect($ratios)
-            ->map(fn ($entry, $key) => self::parse($entry, $key))
+            ->map(fn ($entry, $key): ?array => self::parse($entry, $key))
             ->filter()
             ->values()
             ->all();

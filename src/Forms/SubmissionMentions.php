@@ -140,8 +140,8 @@ class SubmissionMentions
 
         if (is_iterable($value)) {
             return collect($value)
-                ->map(fn ($item) => static::mentionValue($item))
-                ->filter(fn ($item) => $item !== '')
+                ->map(fn ($item): string => static::mentionValue($item))
+                ->filter(fn ($item): bool => $item !== '')
                 ->implode(', ');
         }
 
@@ -173,7 +173,7 @@ class SubmissionMentions
             $value = $value->value();
         }
 
-        return collect(Arr::wrap($value))->map(fn ($path) => basename($path))->all();
+        return collect(Arr::wrap($value))->map(fn ($path): string => basename($path))->all();
     }
 
     private static function isGlobalFieldOffered($fieldtype, string $type): bool

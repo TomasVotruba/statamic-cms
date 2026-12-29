@@ -88,7 +88,7 @@ class Exporter
     protected function instantiateModules(): self
     {
         $this->modules = collect(['top_level' => $this->config()->all()])
-            ->map(fn ($config, $key) => $this->instantiateModuleRecursively($config, $key))
+            ->map(fn ($config, $key): ExportableModule|array => $this->instantiateModuleRecursively($config, $key))
             ->flatten()
             ->filter()
             ->each(fn ($module) => $module->validate());
@@ -105,7 +105,7 @@ class Exporter
 
         if ($modules = Arr::get($config, 'modules')) {
             $instantiated = collect($modules)
-                ->map(fn ($config, $childKey) => $this->instantiateModule($config, $this->normalizeModuleKey($key, $childKey)))
+                ->map(fn ($config, $childKey): ExportableModule|array => $this->instantiateModule($config, $this->normalizeModuleKey($key, $childKey)))
                 ->prepend($instantiated, $key)
                 ->filter()
                 ->all();
@@ -132,7 +132,7 @@ class Exporter
     protected function instantiateSelectModule(array $config, string $key): ExportableModule|array
     {
         return collect($config['options'])
-            ->map(fn ($option, $optionKey) => $this->instantiateModuleRecursively($option, "{$key}.options.{$optionKey}"))
+            ->map(fn ($option, $optionKey): ExportableModule|array => $this->instantiateModuleRecursively($option, "{$key}.options.{$optionKey}"))
             ->all();
     }
 

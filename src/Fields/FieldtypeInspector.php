@@ -23,7 +23,7 @@ class FieldtypeInspector
             'statamic_version' => Statamic::version(),
             'fieldtypes' => $this->fieldtypes->classes()
                 ->sortKeys()
-                ->map(fn ($class, $handle) => $this->metadata($handle, app($class)))
+                ->map(fn ($class, $handle): array => $this->metadata($handle, app($class)))
                 ->values()->all(),
         ];
     }
@@ -62,7 +62,7 @@ class FieldtypeInspector
     private function definitions(Fields $fields, array $path): array
     {
         return $fields->all()
-            ->map(fn (Field $field, $handle) => $this->definition($field, [...$path, $handle]))
+            ->map(fn (Field $field, $handle): array => $this->definition($field, [...$path, $handle]))
             ->all();
     }
 

@@ -100,11 +100,11 @@ class AutocompleteEditor extends Fieldtype
         $options = $this->config('options') ?? [];
 
         if (array_is_list($options) && ! is_array(Arr::first($options))) {
-            $options = collect($options)->map(fn ($value) => ['key' => $value, 'value' => $value])->all();
+            $options = collect($options)->map(fn ($value): array => ['key' => $value, 'value' => $value])->all();
         }
 
         if (Arr::isAssoc($options)) {
-            $options = collect($options)->map(fn ($value, $key) => ['key' => $key, 'value' => $value])->all();
+            $options = collect($options)->map(fn ($value, $key): array => ['key' => $key, 'value' => $value])->all();
         }
 
         return collect($options)
@@ -171,7 +171,7 @@ class AutocompleteEditor extends Fieldtype
         $html = str_replace('[[', '&#91;&#91;', $html);
         $html = preg_replace_callback(
             '/(?<!\\\\)\\\\++(?=\[*mention'.$nonce.'n\d+e)/',
-            fn ($matches) => str_repeat('&#92;', strlen($matches[0])),
+            fn ($matches): string => str_repeat('&#92;', strlen($matches[0])),
             $html
         );
 
@@ -179,7 +179,7 @@ class AutocompleteEditor extends Fieldtype
         // destination, is restored as a literal so a value can never end up in an
         // attribute, where escaping alone can't stop a `javascript:` URL.
         $literals = array_map(fn ($token) => str_replace('[[', '&#91;&#91;', $token), $mentions);
-        $html = preg_replace_callback('/<[^>]*>/', fn ($matches) => strtr($matches[0], $literals), $html);
+        $html = preg_replace_callback('/<[^>]*>/', fn ($matches): string => strtr($matches[0], $literals), $html);
 
         $html = strtr($html, $mentions);
 

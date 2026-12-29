@@ -325,7 +325,7 @@ class URL
         $urlDomain = self::getDomainFromAbsolute($urlWithoutQuery);
 
         $isExternalToSites = self::getAbsoluteSiteUrls()
-            ->filter(fn ($siteUrl) => $urlDomain === $siteUrl)
+            ->filter(fn ($siteUrl): bool => $urlDomain === $siteUrl)
             ->isEmpty();
 
         if (! $this->hasRelativeSite()) {
@@ -456,8 +456,8 @@ class URL
 
         self::$absoluteSiteUrlsCache = $sites
             ->map(fn ($site) => $site->url())
-            ->filter(fn ($siteUrl) => self::isAbsolute($siteUrl))
-            ->map(fn ($siteUrl) => self::getDomainFromAbsolute($siteUrl));
+            ->filter(fn ($siteUrl): bool => self::isAbsolute($siteUrl))
+            ->map(fn ($siteUrl): string => self::getDomainFromAbsolute($siteUrl));
 
         self::$siteCachesLoaded = true;
     }

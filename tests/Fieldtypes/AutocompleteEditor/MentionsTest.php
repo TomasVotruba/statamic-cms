@@ -293,7 +293,7 @@ class MentionsTest extends TestCase
 
         $this->assertSame(
             'Doe',
-            Mentions::replace('[[ a ]] [[ b ]]', $values, using: fn ($template) => explode(' ', $template)[1])
+            Mentions::replace('[[ a ]] [[ b ]]', $values, using: fn ($template): string => explode(' ', $template)[1])
         );
 
         $this->assertSame(
@@ -309,7 +309,7 @@ class MentionsTest extends TestCase
     #[Test]
     public function the_callback_return_value_is_cast_to_a_string()
     {
-        $this->assertSame('', Mentions::replace('[[ a ]]', ['a' => 'John'], using: fn () => null));
+        $this->assertSame('', Mentions::replace('[[ a ]]', ['a' => 'John'], using: fn (): null => null));
     }
 
     #[Test]
@@ -320,7 +320,7 @@ class MentionsTest extends TestCase
             $values["h$i"] = "v$i";
         }
 
-        $content = implode(' ', array_map(fn ($handle) => "[[ $handle ]]", array_keys($values)));
+        $content = implode(' ', array_map(fn ($handle): string => "[[ $handle ]]", array_keys($values)));
 
         $this->assertSame(
             implode(' ', $values),
@@ -338,7 +338,7 @@ class MentionsTest extends TestCase
             Mentions::replace(
                 'Hi {{ name }} from [[ who ]]',
                 ['who' => 'Jane', 'secret' => 'TOPSECRET'],
-                using: fn ($template) => (string) Antlers::parse($template, $data)
+                using: fn ($template): string => (string) Antlers::parse($template, $data)
             )
         );
     }
@@ -355,7 +355,7 @@ class MentionsTest extends TestCase
             Mentions::replace(
                 $html,
                 ['who' => 'Jane', 'secret' => 'TOPSECRET'],
-                using: fn ($template) => (string) Antlers::parse($template, $data)
+                using: fn ($template): string => (string) Antlers::parse($template, $data)
             )
         );
     }

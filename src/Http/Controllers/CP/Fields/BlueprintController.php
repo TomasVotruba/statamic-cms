@@ -42,11 +42,11 @@ class BlueprintController extends CpController
 
     public function collections()
     {
-        return Collection::all()->map(fn ($collection) => [
+        return Collection::all()->map(fn ($collection): array => [
             'title' => $collection->title(),
             'handle' => $collection->handle(),
             'create_url' => cp_route('blueprints.collections.create', $collection),
-            'blueprints' => $collection->entryBlueprints()->map(fn ($blueprint) => [
+            'blueprints' => $collection->entryBlueprints()->map(fn ($blueprint): array => [
                 'title' => $blueprint->title(),
                 'handle' => $blueprint->handle(),
                 'hidden' => $blueprint->hidden(),
@@ -57,11 +57,11 @@ class BlueprintController extends CpController
 
     public function taxonomies()
     {
-        return Taxonomy::all()->map(fn ($taxonomy) => [
+        return Taxonomy::all()->map(fn ($taxonomy): array => [
             'title' => $taxonomy->title(),
             'handle' => $taxonomy->handle(),
             'create_url' => cp_route('blueprints.taxonomies.create', $taxonomy),
-            'blueprints' => $taxonomy->termBlueprints()->map(fn ($blueprint) => [
+            'blueprints' => $taxonomy->termBlueprints()->map(fn ($blueprint): array => [
                 'title' => $blueprint->title(),
                 'handle' => $blueprint->handle(),
                 'hidden' => $blueprint->hidden(),
@@ -72,7 +72,7 @@ class BlueprintController extends CpController
 
     public function navs()
     {
-        return Nav::all()->map(fn ($nav) => [
+        return Nav::all()->map(fn ($nav): array => [
             'title' => $nav->title(),
             'handle' => $nav->handle(),
             'edit_url' => cp_route('blueprints.navigation.edit', $nav->handle()),
@@ -81,7 +81,7 @@ class BlueprintController extends CpController
 
     public function assets()
     {
-        return AssetContainer::all()->map(fn ($container) => [
+        return AssetContainer::all()->map(fn ($container): array => [
             'title' => $container->title(),
             'handle' => $container->handle(),
             'edit_url' => cp_route('blueprints.asset-containers.edit', $container->handle()),
@@ -90,7 +90,7 @@ class BlueprintController extends CpController
 
     public function globals()
     {
-        return GlobalSet::all()->map(fn ($set) => [
+        return GlobalSet::all()->map(fn ($set): array => [
             'title' => $set->title(),
             'handle' => $set->handle(),
             'edit_url' => cp_route('blueprints.globals.edit', $set->handle()),

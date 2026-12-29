@@ -371,7 +371,7 @@ class NavPreferencesNormalizerTest extends TestCase
 
     public static function modifiersProvider()
     {
-        return collect(NavPreferencesNormalizer::ALLOWED_NAV_ITEM_MODIFICATIONS)->map(fn ($key) => [$key]);
+        return collect(NavPreferencesNormalizer::ALLOWED_NAV_ITEM_MODIFICATIONS)->map(fn ($key): array => [$key]);
     }
 
     #[Test]

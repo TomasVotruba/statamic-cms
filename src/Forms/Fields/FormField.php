@@ -88,7 +88,7 @@ class FormField
                 'instructions' => __('statamic::messages.form_fields_instructions_instructions'),
                 'type' => 'textarea',
             ],
-        ])->map(fn ($field, $handle) => compact('handle', 'field'))->values()->all();
+        ])->map(fn ($field, $handle): array => compact('handle', 'field'))->values()->all();
 
         return new ConfigFields($fields);
     }

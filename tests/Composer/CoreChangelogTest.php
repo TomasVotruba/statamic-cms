@@ -27,7 +27,7 @@ class CoreChangelogTest extends TestCase
     public function it_returns_an_empty_changelog_when_the_marketplace_times_out()
     {
         Client::shouldReceive('request')
-            ->withArgs(fn ($method, $uri, $options) => $options['timeout'] === 5)
+            ->withArgs(fn ($method, $uri, $options): bool => $options['timeout'] === 5)
             ->once()
             ->andThrow(new ConnectException('', new Request('GET', '/api/v1/marketplace/packages/statamic/cms/releases')));
 

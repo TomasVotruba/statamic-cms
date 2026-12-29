@@ -26,6 +26,6 @@ class GlobalSetsQuery extends Query
 
         $site = Site::default()->handle();
 
-        return GlobalSet::all()->map->in($site)->filter(fn ($set) => in_array($set->handle(), $allowed));
+        return GlobalSet::all()->map->in($site)->filter(fn ($set): bool => in_array($set->handle(), $allowed));
     }
 }

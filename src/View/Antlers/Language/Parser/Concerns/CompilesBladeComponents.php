@@ -58,7 +58,7 @@ trait CompilesBladeComponents
     protected function getBoundParameterNames(ComponentNode $component): array
     {
         return collect($component->parameters)
-            ->filter(fn ($parameter) => in_array($parameter->type, [ParameterType::DynamicVariable, ParameterType::ShorthandDynamicVariable]))
+            ->filter(fn ($parameter): bool => in_array($parameter->type, [ParameterType::DynamicVariable, ParameterType::ShorthandDynamicVariable]))
             ->map(fn ($parameter) => $parameter->materializedName)
             ->values()
             ->all();

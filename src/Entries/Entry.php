@@ -906,7 +906,7 @@ class Entry implements Arrayable, ArrayAccess, Augmentable, BulkAugmentable, Con
                     ->get()
                     // Guard against cyclic or duplicate origin data, which would
                     // otherwise loop forever as the same entries reappear.
-                    ->reject(fn ($entry) => in_array($entry->id(), $seen, true));
+                    ->reject(fn ($entry): bool => in_array($entry->id(), $seen, true));
 
                 if ($children->isEmpty()) {
                     break;

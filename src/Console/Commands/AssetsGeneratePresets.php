@@ -96,7 +96,7 @@ class AssetsGeneratePresets extends Command
             $cpPresets = config('statamic.cp.enabled') ? 1 : 0;
             $steps = (count($container->warmPresets()) + $cpPresets) * count($assets);
         } else {
-            $steps = $assets->sum(fn ($asset) => count($this->filterPresets($asset->warmPresets(), $filterPreset)));
+            $steps = $assets->sum(fn ($asset): int => count($this->filterPresets($asset->warmPresets(), $filterPreset)));
         }
 
         if ($steps > 0) {
@@ -151,7 +151,7 @@ class AssetsGeneratePresets extends Command
         }
 
         if ($filterPreset === 'cp_thumbnail') {
-            return array_values(array_filter($presets, fn ($p) => str_starts_with($p, 'cp_thumbnail_small_')));
+            return array_values(array_filter($presets, fn ($p): bool => str_starts_with($p, 'cp_thumbnail_small_')));
         }
 
         return in_array($filterPreset, $presets) ? [$filterPreset] : [];

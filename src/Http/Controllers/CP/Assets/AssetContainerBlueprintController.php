@@ -31,8 +31,8 @@ class AssetContainerBlueprintController extends CpController
             url: request()->url(),
             icon: 'assets',
             links: AssetContainer::all()
-                ->reject(fn ($c) => $c->handle() === $container->handle())
-                ->map(fn ($c) => [
+                ->reject(fn ($c): bool => $c->handle() === $container->handle())
+                ->map(fn ($c): array => [
                     'text' => $c->title(),
                     'icon' => 'assets',
                     'url' => cp_route('blueprints.asset-containers.edit', $c->handle()),

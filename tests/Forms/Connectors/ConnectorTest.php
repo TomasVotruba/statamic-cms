@@ -370,7 +370,7 @@ class ConnectorTest extends TestCase
             protected function connectionRules(): array
             {
                 return [
-                    'rows.*.label' => Rule::forEach(fn ($value, $attribute, $data, $row) => ($row['strict'] ?? false) ? ['required'] : []),
+                    'rows.*.label' => Rule::forEach(fn ($value, $attribute, $data, $row): array => ($row['strict'] ?? false) ? ['required'] : []),
                 ];
             }
         };

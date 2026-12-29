@@ -23,6 +23,6 @@ class AssetContainersQuery extends Query
     {
         $allowed = ResourceAuthorizer::allowedSubResources('graphql', 'assets');
 
-        return AssetContainer::all()->filter(fn ($container) => in_array($container->handle(), $allowed));
+        return AssetContainer::all()->filter(fn ($container): bool => in_array($container->handle(), $allowed));
     }
 }

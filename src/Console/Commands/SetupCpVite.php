@@ -189,7 +189,7 @@ PHP);
         $useLines = array_unique($useLines);
 
         // Sort the imports alphabetically.
-        usort($useLines, fn ($a, $b) => strcasecmp(substr($a, 4), substr($b, 4)));
+        usort($useLines, fn ($a, $b): int => strcasecmp(substr($a, 4), substr($b, 4)));
 
         // Get the position of the first and last "use " lines.
         $firstUseLine = array_key_first($originalUseLines);

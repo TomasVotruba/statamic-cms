@@ -34,18 +34,18 @@ trait HasSelectOptions
 
         if (array_is_list($options) && ! is_array(Arr::first($options))) {
             $options = collect($options)
-                ->map(fn ($value) => ['key' => $value, 'value' => $value])
+                ->map(fn ($value): array => ['key' => $value, 'value' => $value])
                 ->all();
         }
 
         if (Arr::isAssoc($options)) {
             $options = collect($options)
-                ->map(fn ($value, $key) => ['key' => $key, 'value' => $value])
+                ->map(fn ($value, $key): array => ['key' => $key, 'value' => $value])
                 ->all();
         }
 
         return collect($options)
-            ->map(fn ($item) => ['value' => $item['key'], 'label' => $item['value']])
+            ->map(fn ($item): array => ['value' => $item['key'], 'label' => $item['value']])
             ->values()
             ->all();
     }
@@ -76,7 +76,7 @@ trait HasSelectOptions
 
             // Front-end form submissions store numeric keys as strings, e.g. '1' for an option key of 1.
             if (is_string($value) && ! $keys->containsStrict($value)) {
-                $value = $keys->first(fn ($key) => is_int($key) && (string) $key === $value) ?? $value;
+                $value = $keys->first(fn ($key): bool => is_int($key) && (string) $key === $value) ?? $value;
             }
 
             return $value;
@@ -219,7 +219,7 @@ trait HasSelectOptions
     {
         return [
             'options' => collect($this->getOptions())
-                ->mapWithKeys(fn ($option) => [$option['value'] => $option['label']])
+                ->mapWithKeys(fn ($option): array => [$option['value'] => $option['label']])
                 ->all(),
         ];
     }

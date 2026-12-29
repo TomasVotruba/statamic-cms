@@ -44,7 +44,7 @@ class OutpostScheduleTest extends TestCase
     private function outpostEvent()
     {
         $event = collect($this->app->make(Schedule::class)->events())
-            ->first(fn ($event) => $event->description === 'statamic-outpost');
+            ->first(fn ($event): bool => $event->description === 'statamic-outpost');
 
         $this->assertNotNull($event);
 

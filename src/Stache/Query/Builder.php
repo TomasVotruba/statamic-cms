@@ -168,7 +168,7 @@ abstract class Builder extends BaseBuilder
             // What's being looked for is the same for every value, so it's lowercased once rather than for each of them.
             $needle = strtolower($where['value'] ?? '');
 
-            return $values->filter(fn ($value) => strtolower($value ?? '') === $needle);
+            return $values->filter(fn ($value): bool => strtolower($value ?? '') === $needle);
         }
 
         return $values->filter(function ($value) use ($where) {
@@ -199,7 +199,7 @@ abstract class Builder extends BaseBuilder
         $lookup = array_flip(array_map($this->normalizeLookupValue(...), $where['values']));
 
         return $values->filter(
-            fn ($value) => ! is_array($value) && isset($lookup[$this->normalizeLookupValue($value)])
+            fn ($value): bool => ! is_array($value) && isset($lookup[$this->normalizeLookupValue($value)])
         );
     }
 
@@ -208,7 +208,7 @@ abstract class Builder extends BaseBuilder
         $lookup = array_flip(array_map($this->normalizeLookupValue(...), $where['values']));
 
         return $values->filter(
-            fn ($value) => is_array($value) || ! isset($lookup[$this->normalizeLookupValue($value)])
+            fn ($value): bool => is_array($value) || ! isset($lookup[$this->normalizeLookupValue($value)])
         );
     }
 

@@ -67,7 +67,7 @@ class Ranking extends FormFieldtype
     public function chartOptions(FieldResponses $responses): ?Collection
     {
         return collect($this->enabledOptions())
-            ->map(fn ($label, $key) => new ChartOption($key, $label))
+            ->map(fn ($label, $key): ChartOption => new ChartOption($key, $label))
             ->values();
     }
 

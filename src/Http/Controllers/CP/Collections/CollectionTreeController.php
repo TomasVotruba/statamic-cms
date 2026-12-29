@@ -86,7 +86,7 @@ class CollectionTreeController extends CpController
 
             // Moved pages under the same parent share siblings, so build that list once.
             $siblingUris[$key] ??= ($isTopLevel ? $tree->pages()->all()->slice(1) : $parent->pages()->all())
-                ->mapWithKeys(fn ($sibling) => [$sibling->reference() => $sibling->uri()]);
+                ->mapWithKeys(fn ($sibling): array => [$sibling->reference() => $sibling->uri()]);
 
             // The root is sliced off the top-level siblings, so it won't be in the list.
             $uri = $siblingUris[$key][$id] ?? $page->uri();

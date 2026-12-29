@@ -73,7 +73,7 @@ class ReportThemeUsageTest extends TestCase
 
         $job->handle($outpost);
 
-        Http::assertSent(fn (Request $request) => $request->header('User-Agent') === ['Statamic/3.0.0-testing']);
+        Http::assertSent(fn (Request $request): bool => $request->header('User-Agent') === ['Statamic/3.0.0-testing']);
     }
 
     #[Test]

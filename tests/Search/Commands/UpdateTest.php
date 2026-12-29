@@ -60,7 +60,7 @@ class UpdateTest extends TestCase
     {
         // When a custom resolver prefixes the name, the resolved name can no longer be
         // reversed back into the configured handle by string manipulation.
-        Index::resolveNameUsing(fn ($name, $locale) => 'local_'.$name.'_'.$locale);
+        Index::resolveNameUsing(fn ($name, $locale): string => 'local_'.$name.'_'.$locale);
 
         $this->setUpIndexes();
 

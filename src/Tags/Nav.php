@@ -23,7 +23,7 @@ class Nav extends Structure
 
         if (! $this->params->bool('include_home', true)) {
             array_shift($segments);
-            $segments = array_values(array_filter($segments, fn ($segment) => $segment !== ''));
+            $segments = array_values(array_filter($segments, fn ($segment): bool => $segment !== ''));
         }
 
         $crumbs = collect($segments)->map(function () use (&$segments) {
@@ -44,7 +44,7 @@ class Nav extends Structure
         }
 
         $crumbs = $crumbs->values()
-            ->reject(fn ($crumb) => $crumb instanceof Taxonomy && ! view()->exists($crumb->template()))
+            ->reject(fn ($crumb): bool => $crumb instanceof Taxonomy && ! view()->exists($crumb->template()))
             ->map(function ($crumb) {
                 $crumb->setSupplement('is_current', URL::getCurrent() === $crumb->urlWithoutRedirect());
 

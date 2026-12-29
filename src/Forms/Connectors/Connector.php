@@ -101,7 +101,7 @@ abstract class Connector
     public static function normalizeConnections(mixed $config): array
     {
         return collect(is_array($config) && array_is_list($config) ? $config : [$config])
-            ->filter(fn ($connection) => is_array($connection))
+            ->filter(fn ($connection): bool => is_array($connection))
             ->values()
             ->all();
     }
@@ -119,8 +119,8 @@ abstract class Connector
     public function finalized(Submission $submission): object|array
     {
         return collect($this->connections())
-            ->filter(fn (array $connection) => ConnectionLogic::passes($connection, $submission))
-            ->map(fn (array $connection) => $this->job($submission, $connection))
+            ->filter(fn (array $connection): bool => ConnectionLogic::passes($connection, $submission))
+            ->map(fn (array $connection): ?object => $this->job($submission, $connection))
             ->filter()
             ->values()
             ->all();
@@ -184,14 +184,14 @@ abstract class Connector
         $connectionRules = collect($this->connectionRules());
 
         // Laravel only compiles rules like Rule::forEach() when they're the key's entire value, so they can't be merged.
-        [$compilable, $connectionRules] = $connectionRules->partition(fn ($rules) => $rules instanceof CompilableRules);
+        [$compilable, $connectionRules] = $connectionRules->partition(fn ($rules): bool => $rules instanceof CompilableRules);
 
         return [
             '*' => ['array'],
             ...collect($this->blueprintRules())
                 ->mergeRecursive($connectionRules->map(fn ($rules) => is_object($rules) ? [$rules] : Validator::explodeRules($rules)))
                 ->merge($compilable)
-                ->mapWithKeys(fn ($rules, $key) => ['*.'.$key => $rules])
+                ->mapWithKeys(fn ($rules, $key): array => ['*.'.$key => $rules])
                 ->all(),
             '*.enabled' => ['nullable', 'boolean'],
             '*.conditions' => ['nullable', 'array'],

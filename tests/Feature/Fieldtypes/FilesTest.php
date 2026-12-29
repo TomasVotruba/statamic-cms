@@ -48,7 +48,7 @@ class FilesTest extends TestCase
     #[DataProvider('uploadProvider')]
     public function it_uploads_a_file($container, $isImage, $expectedPath, $expectedWidth, $expectedHeight)
     {
-        Str::createRandomStringsUsing(fn () => 'random');
+        Str::createRandomStringsUsing(fn (): string => 'random');
 
         $glideDir = storage_path('statamic/glide/tmp');
         app('files')->deleteDirectory($glideDir);
@@ -93,7 +93,7 @@ class FilesTest extends TestCase
     #[DataProvider('unnormalizedSvgExtensionProvider')]
     public function it_sanitizes_svgs_on_upload_regardless_of_how_the_extension_is_written($extension)
     {
-        Str::createRandomStringsUsing(fn () => 'random');
+        Str::createRandomStringsUsing(fn (): string => 'random');
 
         if (trim($extension) !== $extension) {
             $this->markTestSkippedInWindows('Windows does not allow filenames with trailing whitespace.');
@@ -167,7 +167,7 @@ class FilesTest extends TestCase
     #[Test]
     public function it_allows_config_to_narrow_the_allowlist()
     {
-        Str::createRandomStringsUsing(fn () => 'random');
+        Str::createRandomStringsUsing(fn (): string => 'random');
 
         Date::setTestNow(Date::createFromTimestamp(1671484636, config('app.timezone')));
 
@@ -199,7 +199,7 @@ class FilesTest extends TestCase
     #[Test]
     public function it_allows_config_to_use_additional_uploadable_extensions()
     {
-        Str::createRandomStringsUsing(fn () => 'random');
+        Str::createRandomStringsUsing(fn (): string => 'random');
 
         config(['statamic.assets.additional_uploadable_extensions' => ['xyz']]);
 
@@ -293,7 +293,7 @@ class FilesTest extends TestCase
         $file = UploadedFile::fake()->create('test.txt');
 
         Date::setTestNow(Date::createFromTimestamp(1671484636, config('app.timezone')));
-        Str::createRandomStringsUsing(fn () => 'random');
+        Str::createRandomStringsUsing(fn (): string => 'random');
 
         $this
             ->actingAs(tap(User::make()->makeSuper())->save())

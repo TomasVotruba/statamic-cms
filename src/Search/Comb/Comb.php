@@ -757,7 +757,7 @@ class Comb
 
     private function pattern(array $words): string
     {
-        return '#'.implode('|', array_map(fn (string $word) => preg_quote($word, '#'), $words)).'#iu';
+        return '#'.implode('|', array_map(fn (string $word): string => preg_quote($word, '#'), $words)).'#iu';
     }
 
     /**
@@ -1070,7 +1070,7 @@ class Comb
         $length = $this->snippet_length;
 
         $escaped_chunks = collect($chunks)
-            ->map(fn ($chunk) => preg_quote($chunk, '#'))
+            ->map(fn ($chunk): string => preg_quote($chunk, '#'))
             ->join('|');
         $regex = '#(.*?)('.$escaped_chunks.')(.{0,'.$length.'}(?:\s|$))#iu';
         if (! preg_match_all($regex, $value, $matches, PREG_SET_ORDER)) {

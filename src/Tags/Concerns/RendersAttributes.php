@@ -47,7 +47,7 @@ trait RendersAttributes
      */
     protected function renderAttributesFromParams(array $except = [])
     {
-        $params = $this->params->reject(fn ($v, $attr) => in_array($attr, $except))->all();
+        $params = $this->params->reject(fn ($v, $attr): bool => in_array($attr, $except))->all();
 
         return $this->renderAttributes($params);
     }

@@ -135,7 +135,7 @@ class StaticWarm extends Command
 
         $headers = $this->parseHeaders($this->option('header'));
 
-        $requests = $urls->map(fn (string $url) => new Request('GET', $url, $headers))->all();
+        $requests = $urls->map(fn (string $url): Request => new Request('GET', $url, $headers))->all();
 
         $pool = new Pool($this->client(), $requests, [
             'concurrency' => $this->concurrency(),
@@ -206,10 +206,10 @@ class StaticWarm extends Command
             $cachedAs = $cacher->getUrl(HttpRequest::create($url));
 
             return collect(range($currentPage, $totalPages))
-                ->map(fn ($page) => $url.(str_contains($url, '?') ? '&' : '?')."{$pageName}={$page}")
+                ->map(fn ($page): string => $url.(str_contains($url, '?') ? '&' : '?')."{$pageName}={$page}")
                 // When query strings are ignored, a page is cached under the same URL
                 // as the one that has just been warmed, so there's nothing left to warm.
-                ->reject(fn ($pageUrl) => $cacher->getUrl(HttpRequest::create($pageUrl)) === $cachedAs)
+                ->reject(fn ($pageUrl): bool => $cacher->getUrl(HttpRequest::create($pageUrl)) === $cachedAs)
                 ->map(function ($pageUrl) {
                     return config('statamic.static_caching.background_recache', false)
                         ? RecacheToken::addToUrl($pageUrl)
@@ -279,9 +279,9 @@ class StaticWarm extends Command
             ->merge($this->customRouteUris())
             ->merge($this->additionalUris())
             ->unique()
-            ->filter(fn ($uri) => $this->shouldInclude($uri))
-            ->reject(fn ($uri) => $this->shouldExclude($uri))
-            ->reject(fn ($uri) => $this->exceedsMaxDepth($uri))
+            ->filter(fn ($uri): bool => $this->shouldInclude($uri))
+            ->reject(fn ($uri): bool => $this->shouldExclude($uri))
+            ->reject(fn ($uri): bool => $this->exceedsMaxDepth($uri))
             ->reject(function ($uri) use ($cacher) {
                 if ($this->option('uncached') && $cacher->hasCachedPage(HttpRequest::create($uri))) {
                     return true;
@@ -304,7 +304,7 @@ class StaticWarm extends Command
 
         $inclusions = explode(',', $inclusions);
 
-        return collect($inclusions)->contains(fn ($included) => $this->uriMatches($uri, $included));
+        return collect($inclusions)->contains(fn ($included): bool => $this->uriMatches($uri, $included));
     }
 
     private function shouldExclude($uri): bool
@@ -315,7 +315,7 @@ class StaticWarm extends Command
 
         $exclusions = explode(',', $exclusions);
 
-        return collect($exclusions)->contains(fn ($excluded) => $this->uriMatches($uri, $excluded));
+        return collect($exclusions)->contains(fn ($excluded): bool => $this->uriMatches($uri, $excluded));
     }
 
     private function uriMatches($uri, $pattern): bool

@@ -90,7 +90,7 @@ class NavBuilder
     protected function trackChildrenClosures()
     {
         collect($this->items)
-            ->filter(fn ($item) => is_callable($item->children()))
+            ->filter(fn ($item): bool => is_callable($item->children()))
             ->each(fn ($item) => $this->itemsWithChildrenClosures[] = $item->id());
 
         return $this;
@@ -104,7 +104,7 @@ class NavBuilder
     protected function resolveChildrenClosures()
     {
         collect($this->items)
-            ->filter(fn ($item) => $item->isActive() || $this->withHidden)
+            ->filter(fn ($item): bool => $item->isActive() || $this->withHidden)
             ->each(fn ($item) => $item->resolveChildren());
 
         return $this;
@@ -140,7 +140,7 @@ class NavBuilder
     {
         collect($this->items)
             ->flatMap(fn ($item) => $item->children())
-            ->reject(fn ($item) => is_null($item->view()))
+            ->reject(fn ($item): bool => is_null($item->view()))
             ->whenNotEmpty(function ($item) {
                 throw new Exception('Nav children cannot specify views.');
             });
@@ -192,7 +192,7 @@ class NavBuilder
     protected function authorizeChildren()
     {
         collect($this->items)
-            ->reject(fn ($item) => is_callable($item->children()))
+            ->reject(fn ($item): bool => is_callable($item->children()))
             ->each(fn ($item) => $item->children(
                 items: $this->filterAuthorizedNavItems($item->children()),
                 generateNewIds: false,
@@ -308,7 +308,7 @@ class NavBuilder
         $section = $sectionNav['display'];
 
         collect($sectionNav['items'])
-            ->filter(fn ($config) => $config['action'] === '@create')
+            ->filter(fn ($config): bool => $config['action'] === '@create')
             ->each(fn ($config) => $this->userCreatePendingItem($config, $section));
 
         collect($sectionNav['items'])
@@ -338,7 +338,7 @@ class NavBuilder
             : $section.'::'.$parentKey;
 
         collect($children)
-            ->filter(fn ($config) => $config['action'] === '@create' && isset($config['display']))
+            ->filter(fn ($config): bool => $config['action'] === '@create' && isset($config['display']))
             ->keyBy(fn ($config) => $this->generateNewItemId($parentKey, $config['display']))
             ->each(fn ($config, $id) => $this->userCreatePendingItem($config, $section, $id));
     }
@@ -473,7 +473,7 @@ class NavBuilder
         $displayNew = $this->sectionsManipulations[$sectionKey]['display'];
 
         collect($this->items)
-            ->filter(fn ($item) => $item->section() === $displayOriginal)
+            ->filter(fn ($item): bool => $item->section() === $displayOriginal)
             ->each(fn ($item) => $item->preserveCurrentId()->section($displayNew));
 
         $this->sections[$sectionKey] = $displayNew;
@@ -500,7 +500,7 @@ class NavBuilder
             ->merge($unconfiguredCoreSections)
             ->unique()
             ->values()
-            ->mapWithKeys(fn ($section, $index) => [$section => $index + 1])
+            ->mapWithKeys(fn ($section, $index): array => [$section => $index + 1])
             ->all();
     }
 
@@ -523,7 +523,7 @@ class NavBuilder
 
         // Get unconfigured item IDs...
         $unconfiguredItemIds = collect($this->items)
-            ->filter(fn ($item) => $item->section() === $section)
+            ->filter(fn ($item): bool => $item->section() === $section)
             ->map
             ->id();
 
@@ -715,8 +715,8 @@ class NavBuilder
 
         collect(NavPreferencesNormalizer::ALLOWED_NAV_ITEM_MODIFICATIONS)
             ->filter(fn ($setter) => $config->has($setter))
-            ->mapWithKeys(fn ($setter) => [$setter => $config->get($setter)])
-            ->reject(fn ($value, $setter) => in_array($setter, ['children', 'reorder']))
+            ->mapWithKeys(fn ($setter): array => [$setter => $config->get($setter)])
+            ->reject(fn ($value, $setter): bool => in_array($setter, ['children', 'reorder']))
             ->each(fn ($value, $setter) => $item->{$setter}($value));
 
         if ($children = $config->get('children')) {
@@ -737,7 +737,7 @@ class NavBuilder
     protected function userModifyItemChildren($item, $childrenOverrides, $section, $reorder)
     {
         $itemChildren = collect($item->original()->resolveChildren()->children())
-            ->reject(fn ($child) => in_array($child->id(), $this->itemsRemovedFromChildren))
+            ->reject(fn ($child): bool => in_array($child->id(), $this->itemsRemovedFromChildren))
             ->each(fn ($item, $index) => $item->order($index + 1000))
             ->keyBy
             ->id();
@@ -868,7 +868,7 @@ class NavBuilder
         $this->userRemoveItemFromChildren($item);
 
         $this->items = collect($this->items)
-            ->reject(fn ($registeredItem) => $registeredItem->id() === $item->id())
+            ->reject(fn ($registeredItem): bool => $registeredItem->id() === $item->id())
             ->all();
         $this->itemsKeyedById = null;
     }
@@ -890,7 +890,7 @@ class NavBuilder
 
         if ($this->urlsUnresolvedChildren->has($parent->id())) {
             $this->urlsUnresolvedChildren[$parent->id()] = collect($this->urlsUnresolvedChildren[$parent->id()])
-                ->reject(fn ($url) => $url === $item->url())
+                ->reject(fn ($url): bool => $url === $item->url())
                 ->all();
         }
 
@@ -913,7 +913,7 @@ class NavBuilder
     {
         // Create sections...
         $sections = collect($this->sections)
-            ->mapWithKeys(fn ($section) => [$section => []])
+            ->mapWithKeys(fn ($section): array => [$section => []])
             ->all();
 
         // Organize items by section...
@@ -932,8 +932,8 @@ class NavBuilder
 
         // Collect and order each section's items...
         $built = collect($sections)
-            ->reject(fn ($items, $section) => $this->withHidden ? false : Arr::get($manipulations, "{$section}.action") === '@hide')
-            ->filter(fn ($items, $section) => $items || ($this->withHidden && ! in_array($section, $this->sectionsEmptiedByAuthorization)))
+            ->reject(fn ($items, $section): bool => $this->withHidden ? false : Arr::get($manipulations, "{$section}.action") === '@hide')
+            ->filter(fn ($items, $section): bool => $items || ($this->withHidden && ! in_array($section, $this->sectionsEmptiedByAuthorization)))
             ->map(function ($items, $section) {
                 return collect($this->sectionsWithReorderedItems)->contains($section)
                     ? collect($items)->sortBy(fn ($item) => $item->order())->values()
@@ -1024,9 +1024,9 @@ class NavBuilder
     {
         $updated = collect($this->items)
             ->filter(fn ($item) => collect($this->itemsWithChildrenClosures)->contains($item->id()))
-            ->filter(fn ($item) => $item->isActive() || $this->withHidden)
-            ->mapWithKeys(fn ($item) => [$item->id() => $item->resolveChildren()->children()?->map->url()->all() ?? []])
-            ->filter(fn ($urls, $id) => $this->urlsUnresolvedChildren->get($id) != $urls)
+            ->filter(fn ($item): bool => $item->isActive() || $this->withHidden)
+            ->mapWithKeys(fn ($item): array => [$item->id() => $item->resolveChildren()->children()?->map->url()->all() ?? []])
+            ->filter(fn ($urls, $id): bool => $this->urlsUnresolvedChildren->get($id) != $urls)
             ->each(fn ($urls, $id) => $this->trackChangedChildren($id, $urls))
             ->isNotEmpty();
 

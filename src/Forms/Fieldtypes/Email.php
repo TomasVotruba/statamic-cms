@@ -41,7 +41,7 @@ class Email extends FormFieldtype
     {
         $rules = (array) $this->config('validate', []);
 
-        $hasRule = collect($rules)->contains(fn ($rule) => is_string($rule) && ($rule === 'email' || str_starts_with($rule, 'email:')));
+        $hasRule = collect($rules)->contains(fn ($rule): bool => is_string($rule) && ($rule === 'email' || str_starts_with($rule, 'email:')));
 
         return $hasRule ? array_values($rules) : [...array_values($rules), 'email'];
     }

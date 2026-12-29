@@ -87,7 +87,7 @@ class DuplicateTermTest extends TestCase
     private function termData()
     {
         return Term::all()
-            ->mapWithKeys(fn ($term) => [$term->slug() => $term->data()->all()])
+            ->mapWithKeys(fn ($term): array => [$term->slug() => $term->data()->all()])
             ->all();
     }
 }

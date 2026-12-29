@@ -58,7 +58,7 @@ class EnableTwoFactorTest extends TestCase
         $this->assertNotNull($user->two_factor_secret);
         $this->assertNotNull($user->two_factor_recovery_codes);
 
-        Event::assertDispatched(TwoFactorAuthenticationEnabled::class, fn ($event) => $event->user->id === $user->id);
+        Event::assertDispatched(TwoFactorAuthenticationEnabled::class, fn ($event): bool => $event->user->id === $user->id);
     }
 
     #[Test]
@@ -81,7 +81,7 @@ class EnableTwoFactorTest extends TestCase
         $this->assertNull($user->two_factor_secret);
         $this->assertNull($user->two_factor_recovery_codes);
 
-        Event::assertNotDispatched(TwoFactorAuthenticationEnabled::class, fn ($event) => $event->user->id === $user->id);
+        Event::assertNotDispatched(TwoFactorAuthenticationEnabled::class, fn ($event): bool => $event->user->id === $user->id);
     }
 
     #[Test]
@@ -98,7 +98,7 @@ class EnableTwoFactorTest extends TestCase
             ->postJson($url())
             ->assertForbidden();
 
-        Event::assertNotDispatched(TwoFactorAuthenticationEnabled::class, fn ($event) => $event->user->id === $user->id);
+        Event::assertNotDispatched(TwoFactorAuthenticationEnabled::class, fn ($event): bool => $event->user->id === $user->id);
     }
 
     #[Test]
@@ -122,7 +122,7 @@ class EnableTwoFactorTest extends TestCase
         $this->assertEquals($originalSecret, $user->fresh()->two_factor_secret);
         $this->assertEquals($originalRecoveryCodes, $user->fresh()->two_factor_recovery_codes);
 
-        Event::assertNotDispatched(TwoFactorAuthenticationEnabled::class, fn ($event) => $event->user->id === $user->id);
+        Event::assertNotDispatched(TwoFactorAuthenticationEnabled::class, fn ($event): bool => $event->user->id === $user->id);
     }
 
     #[Test]

@@ -99,11 +99,11 @@ class FormFieldsController extends CpController
         $handle = $request->values['handle'] ?? null;
 
         $siblingHandles = collect($request->fields)
-            ->when($request->filled('id'), fn ($siblings) => $siblings->reject(fn ($field) => ($field['_id'] ?? null) === $request->id))
+            ->when($request->filled('id'), fn ($siblings) => $siblings->reject(fn ($field): bool => ($field['_id'] ?? null) === $request->id))
             ->flatMap(function ($field) {
                 if (($field['type'] ?? null) === 'import') {
                     return Fieldset::find($field['fieldset'] ?? null)?->fields()->all()
-                        ->map(fn ($imported) => ($field['prefix'] ?? '').$imported->handle())
+                        ->map(fn ($imported): string => ($field['prefix'] ?? '').$imported->handle())
                         ->values()
                         ->all() ?? [];
                 }
@@ -148,7 +148,7 @@ class FormFieldsController extends CpController
         $commonFields = collect(FormField::commonFieldOptions()->items());
 
         if ($nested) {
-            $commonFields = $commonFields->map(fn (array $item) => $item['handle'] === 'handle'
+            $commonFields = $commonFields->map(fn (array $item): array => $item['handle'] === 'handle'
                 ? $this->withoutFormOnlyReservedHandles($item)
                 : $item);
         }

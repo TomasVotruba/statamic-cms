@@ -493,7 +493,7 @@ class ExtensionServiceProvider extends ServiceProvider
 
     protected function registerUpdateScripts()
     {
-        $this->app->instance('statamic.update-scripts', collect($this->updateScripts)->map(fn ($class) => [
+        $this->app->instance('statamic.update-scripts', collect($this->updateScripts)->map(fn ($class): array => [
             'class' => $class,
             'package' => Statamic::PACKAGE,
         ]));

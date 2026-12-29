@@ -16,7 +16,7 @@ class PieTest extends TestCase
     public function it_keeps_the_pie_intact_while_drilled_in()
     {
         $props = (new Pie)->props($this->weightedValues(range('a', 'f')), $this->chartOptions(
-            collect(range('a', 'f'))->mapWithKeys(fn ($key) => [$key => strtoupper($key)])->all()
+            collect(range('a', 'f'))->mapWithKeys(fn ($key): array => [$key => strtoupper($key)])->all()
         ));
 
         $this->assertEquals($props['items'], $props['drilldown']['segments']);
@@ -25,12 +25,12 @@ class PieTest extends TestCase
 
     private function weightedValues(array $keys): FieldResponses
     {
-        return $this->responses(collect($keys)->flatMap(fn ($key, $index) => array_fill(0, count($keys) + 2 - $index, $key)));
+        return $this->responses(collect($keys)->flatMap(fn ($key, $index): array => array_fill(0, count($keys) + 2 - $index, $key)));
     }
 
     private function chartOptions(array $options): Collection
     {
-        return collect($options)->map(fn ($label, $key) => new ChartOption((string) $key, $label))->values();
+        return collect($options)->map(fn ($label, $key): ChartOption => new ChartOption((string) $key, $label))->values();
     }
 
     private function responses(iterable $values): FieldResponses

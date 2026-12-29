@@ -164,7 +164,7 @@ class GenerateFakeSubmissionTest extends TestCase
 
         Bus::assertDispatchedTimes(SendEmail::class, 1);
         Bus::assertDispatchedTimes(FakeSubmissionConnectorJob::class, 1);
-        Bus::assertDispatched(FakeSubmissionConnectorJob::class, fn ($job) => $job->id === 'one');
+        Bus::assertDispatched(FakeSubmissionConnectorJob::class, fn ($job): bool => $job->id === 'one');
     }
 
     #[Test]

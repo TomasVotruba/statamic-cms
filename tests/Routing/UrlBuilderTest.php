@@ -206,7 +206,7 @@ class UrlBuilderTest extends TestCase
             ->merge(app('statamic.modifiers')->keys())
             ->merge($words)
             ->unique()
-            ->filter(fn ($name) => preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/', $name))
+            ->filter(fn ($name): int|false => preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/', $name))
             ->values();
 
         $this->assertGreaterThan(300, $names->count());

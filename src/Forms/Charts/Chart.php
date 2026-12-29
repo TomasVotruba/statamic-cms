@@ -75,7 +75,7 @@ abstract class Chart
             'percent' => $this->percent($count, $total),
             'icon' => $icons->count() === 1 ? $icons->first() : null,
             'other' => true,
-        ], fn ($value) => $value !== null));
+        ], fn ($value): bool => $value !== null));
 
         return [$items->values(), $other->values()];
     }
@@ -88,7 +88,7 @@ abstract class Chart
 
         $options ??= $this->optionsFromValues($counts);
 
-        return $options->map(fn (ChartOption $option) => array_filter([
+        return $options->map(fn (ChartOption $option): array => array_filter([
             'key' => $option->key,
             'label' => $option->label,
             'count' => $count = $counts->get($option->key, 0),
@@ -96,32 +96,32 @@ abstract class Chart
             'icon' => $option->icon,
             'image' => $option->image,
             'badge' => $option->badge,
-        ], fn ($value) => $value !== null));
+        ], fn ($value): bool => $value !== null));
     }
 
     private function shouldBin(Collection $counts): bool
     {
-        return $counts->count() > 10 && $counts->keys()->every(fn ($key) => is_numeric($key));
+        return $counts->count() > 10 && $counts->keys()->every(fn ($key): bool => is_numeric($key));
     }
 
     private function binnedItems(Collection $counts, int $total): Collection
     {
         $decimals = $this->binDecimals($counts->keys());
         $scale = 10 ** $decimals;
-        $scaled = $counts->keys()->mapWithKeys(fn ($key) => [$key => round((float) $key * $scale, 6)]);
+        $scaled = $counts->keys()->mapWithKeys(fn ($key): array => [$key => round((float) $key * $scale, 6)]);
         $min = (int) floor($scaled->min());
         $max = (int) ceil($scaled->max());
         $step = max(1, (int) ceil(($max - $min + 1) / 8));
-        $format = fn (int $value) => number_format($value / $scale, $decimals, '.', '');
+        $format = fn (int $value): string => number_format($value / $scale, $decimals, '.', '');
 
         // When the decimals were capped, values can fall between the inclusive ends of
         // neighbouring ranges, so each range ends where the next one starts instead.
-        $continuous = $scaled->contains(fn ($value) => $value != floor($value));
+        $continuous = $scaled->contains(fn ($value): bool => $value != floor($value));
 
         return collect(range($min, (int) floor($scaled->max()), $step))->map(function ($start) use ($counts, $total, $step, $max, $scaled, $format, $continuous) {
             $end = min($continuous ? $start + $step : $start + $step - 1, $max);
             $count = $counts
-                ->filter(fn ($count, $key) => $scaled[$key] >= $start && $scaled[$key] < $start + $step)
+                ->filter(fn ($count, $key): bool => $scaled[$key] >= $start && $scaled[$key] < $start + $step)
                 ->sum();
 
             return [
@@ -135,8 +135,8 @@ abstract class Chart
 
     private function binDecimals(Collection $keys): int
     {
-        $decimals = $keys->map(fn ($key) => $this->decimalPlaces((string) $key))->max();
-        $values = $keys->map(fn ($key) => (float) $key);
+        $decimals = $keys->map(fn ($key): int => $this->decimalPlaces((string) $key))->max();
+        $values = $keys->map(fn ($key): float => (float) $key);
 
         // No more decimals than it takes to split the range into about 8 ranges.
         $needed = max(0, (int) ceil(-log10(($values->max() - $values->min()) / 8)));
@@ -155,11 +155,11 @@ abstract class Chart
     {
         $keys = $counts->keys();
 
-        $keys = $keys->every(fn ($key) => is_numeric($key))
-            ? $keys->sortBy(fn ($key) => (float) $key)
+        $keys = $keys->every(fn ($key): bool => is_numeric($key))
+            ? $keys->sortBy(fn ($key): float => (float) $key)
             : $keys->sortByDesc(fn ($key) => $counts->get($key));
 
-        return $keys->map(fn ($value) => new ChartOption((string) $value));
+        return $keys->map(fn ($value): ChartOption => new ChartOption((string) $value));
     }
 
     protected function drilldown(Collection $items, Collection $other, int $total): array

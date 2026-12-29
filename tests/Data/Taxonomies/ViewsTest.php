@@ -83,7 +83,7 @@ class ViewsTest extends TestCase
         // Query builders like the Eloquent driver's use the site as a localization key, so it must be a handle.
         $builder = Mockery::mock(TermQueryBuilder::class);
         $builder->shouldReceive('where')->with('taxonomy', 'tags')->andReturnSelf();
-        $builder->shouldReceive('where')->with('site', Mockery::on(fn ($site) => $site === 'fr'))->once()->andReturnSelf();
+        $builder->shouldReceive('where')->with('site', Mockery::on(fn ($site): bool => $site === 'fr'))->once()->andReturnSelf();
 
         $repository = Mockery::mock(Term::getFacadeRoot())->makePartial();
         $repository->shouldReceive('query')->andReturn($builder);

@@ -84,7 +84,7 @@ class UserProfileRequest extends FormRequest
     private function valuesWithoutAssetFields($fields)
     {
         $assets = $fields->all()
-            ->filter(fn ($field) => $field->fieldtype()->handle() === 'assets')
+            ->filter(fn ($field): bool => $field->fieldtype()->handle() === 'assets')
             ->keys()->all();
 
         return $this->except($assets);

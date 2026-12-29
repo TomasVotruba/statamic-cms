@@ -236,7 +236,7 @@ class Preferences
     {
         return collect($this->fields)
             ->groupBy->tab()
-            ->map(fn ($fields, $tab) => [
+            ->map(fn ($fields, $tab): array => [
                 'display' => $this->tabs[$tab] ?? __('General'),
                 'fields' => $fields->keyBy->handle()->map->field()->all(),
             ]);

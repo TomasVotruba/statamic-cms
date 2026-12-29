@@ -170,10 +170,10 @@ EOT;
         GlobalVariables::shouldReceive('find')->with('test::fr');
         // when it saves
         GlobalVariables::shouldReceive('save')
-            ->withArgs(fn ($arg) => $arg->locale() === 'en')
+            ->withArgs(fn ($arg): bool => $arg->locale() === 'en')
             ->once();
         GlobalVariables::shouldReceive('save')
-            ->withArgs(fn ($arg) => $arg->locale() === 'fr')
+            ->withArgs(fn ($arg): bool => $arg->locale() === 'fr')
             ->once();
 
         $set = GlobalSet::make('test')->sites(['en', 'fr']);
@@ -200,17 +200,17 @@ EOT;
         ]));
 
         // The English variables shouldn't be saved or deleted.
-        GlobalVariables::shouldReceive('save')->withArgs(fn ($arg) => $arg->locale() === 'en')->never();
-        GlobalVariables::shouldReceive('delete')->withArgs(fn ($arg) => $arg->locale() === 'en')->never();
+        GlobalVariables::shouldReceive('save')->withArgs(fn ($arg): bool => $arg->locale() === 'en')->never();
+        GlobalVariables::shouldReceive('delete')->withArgs(fn ($arg): bool => $arg->locale() === 'en')->never();
 
         // French variables should be created.
         GlobalVariables::shouldReceive('find')->with('test::fr');
-        GlobalVariables::shouldReceive('save')->withArgs(fn ($arg) => $arg->locale() === 'fr')->once();
-        GlobalVariables::shouldReceive('delete')->withArgs(fn ($arg) => $arg->locale() === 'fr')->never();
+        GlobalVariables::shouldReceive('save')->withArgs(fn ($arg): bool => $arg->locale() === 'fr')->once();
+        GlobalVariables::shouldReceive('delete')->withArgs(fn ($arg): bool => $arg->locale() === 'fr')->never();
 
         // German variables should be deleted.
-        GlobalVariables::shouldReceive('save')->withArgs(fn ($arg) => $arg->locale() === 'de')->never();
-        GlobalVariables::shouldReceive('delete')->withArgs(fn ($arg) => $arg->locale() === 'de')->once();
+        GlobalVariables::shouldReceive('save')->withArgs(fn ($arg): bool => $arg->locale() === 'de')->never();
+        GlobalVariables::shouldReceive('delete')->withArgs(fn ($arg): bool => $arg->locale() === 'de')->once();
 
         Event::fake();
 
